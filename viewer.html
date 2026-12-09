@@ -16,8 +16,8 @@
     border:1px solid rgba(159,232,212,.22);box-shadow:0 24px 70px rgba(0,0,0,.45) inset,0 10px 40px rgba(0,0,0,.35);overflow:hidden;touch-action:none}
   #c{width:100%;height:100%;display:block;cursor:grab}
   #c:active{cursor:grabbing}
-  #lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .lbl{position:absolute;max-width:190px;background:rgba(7,21,35,.85);border:1px solid rgba(159,232,212,.5);
+  #lines{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .lbl{display:none;position:absolute;max-width:190px;background:rgba(7,21,35,.85);border:1px solid rgba(159,232,212,.5);
     border-radius:12px;padding:7px 11px;font-size:12.5px;line-height:1.5;color:#dff5ee;pointer-events:none;
     box-shadow:0 6px 18px rgba(0,0,0,.4);backdrop-filter:blur(3px)}
   .lbl b{color:#9fe8d4;display:block;font-size:13px;margin-bottom:1px}
@@ -43,20 +43,21 @@
 <div id="stage">
   <canvas id="c"></canvas>
   <svg id="lines"></svg>
-  <div class="lbl" id="lb0"><b>الغطاء المنزلق</b>يتحرك يمين ويسار بسلاسة — جرّب زر الفتح والإغلاق</div>
-  <div class="lbl" id="lb1"><b>فتحة الكاميرا</b>تكشف العدسة وقت الاستخدام وتغطيها تماماً بعده</div>
-  <div class="lbl" id="lb2"><b>حافة رفيعة جداً</b>سماكة 0.7مم بس — اللابتوب ينقفل طبيعي</div>
-  <div class="lbl" id="lb3"><b>لاصق قوي</b>يثبت على الجوال واللابتوب والتابلت بدون أثر</div>
-  <div id="hint">اسحب بالماوس أو بإصبعك لتدوير المنتج</div>
+  <div class="lbl" id="lb0"><b>الغطاء المنزلق</b>افتحه واقفله بلمسة</div>
+  <div class="lbl" id="lb1"><b>فتحة الكاميرا</b>تغطي العدسة تماماً</div>
+  <div class="lbl" id="lb2"><b>رفيع جداً</b>0.7مم بس</div>
+  <div class="lbl" id="lb3"><b>لاصق قوي</b>يثبت بدون أثر</div>
+  <div id="hint">اسحب للتدوير • المس الغطاء لفتحه وإغلاقه</div>
   <div id="err"></div>
 </div>
 <div id="bar">
   <button id="bSlide">فتح الغطاء</button>
+  <button id="bLbl" class="ghost">إظهار الشرح</button>
   <button id="bRot" class="ghost">إيقاف الدوران التلقائي</button>
 </div>
 <footer>طيّحناها — نموذج معاينة ثلاثية الأبعاد</footer>
 <script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
 </script>
 <script type="module">
 import * as THREE from 'three';
@@ -165,8 +166,27 @@ const bSlide=document.getElementById('bSlide');
 const bRot=document.getElementById('bRot');
 let slideTarget=CLOSED, isOpen=false, rotOn=true;
 bSlide.onclick=()=>{isOpen=!isOpen;slideTarget=isOpen?OPEN:CLOSED;bSlide.textContent=isOpen?'إغلاق الغطاء':'فتح الغطاء';};
+const bLbl=document.getElementById('bLbl');
+let lblOn=false;
+bLbl.onclick=()=>{
+  lblOn=!lblOn;
+  document.getElementById('lines').style.display=lblOn?'block':'none';
+  anchors.forEach(a=>{a.el.style.display=lblOn?'block':'none';});
+  bLbl.textContent=lblOn?'إخفاء الشرح':'إظهار الشرح';
+};
 bRot.onclick=()=>{rotOn=!rotOn;controls.autoRotate=rotOn;bRot.textContent=rotOn?'إيقاف الدوران التلقائي':'تشغيل الدوران التلقائي';};
 controls.addEventListener('start',()=>{if(rotOn){rotOn=false;controls.autoRotate=false;bRot.textContent='تشغيل الدوران التلقائي';}});
+
+// لمسة على المجسم = فتح/إغلاق (بدون سحب)
+let pd=null;
+renderer.domElement.addEventListener('pointerdown',e=>{pd={x:e.clientX,y:e.clientY};});
+renderer.domElement.addEventListener('pointerup',e=>{
+  if(!pd)return;
+  const dx=e.clientX-pd.x, dy=e.clientY-pd.y; pd=null;
+  if(dx*dx+dy*dy>36)return; // كان سحب وليس لمسة
+  isOpen=!isOpen; slideTarget=isOpen?OPEN:CLOSED;
+  bSlide.textContent=isOpen?'إغلاق الغطاء':'فتح الغطاء';
+});
 
 function resize(){
   const w=stage.clientWidth,h=stage.clientHeight;
