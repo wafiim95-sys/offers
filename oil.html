@@ -212,22 +212,6 @@ for(let i=0;i<4;i++){
   model.add(ringB);
 }
 
-/* embossed shoulder ribs (front-right and back-left, as on the real bottle) */
-function ribSet(sign){
-  const g=new THREE.Group();
-  for(let i=0;i<4;i++){
-    const rib=new THREE.Mesh(new THREE.BoxGeometry(1.9,0.12,0.34),
-      new THREE.MeshStandardMaterial({color:0xf8c40e,roughness:.34}));
-    const y=17.6+i*0.35, rr=profileR(y);
-    const zc=rr*FLAT*Math.sqrt(Math.max(1-(2.2/rr)*(2.2/rr),0.02))-0.05;
-    rib.position.set(2.2,y,sign*zc);
-    rib.rotation.set(sign*(0.62+i*0.05),0,sign*0.22);
-    g.add(rib);
-  }
-  return g;
-}
-model.add(ribSet(1));
-model.add(ribSet(-1));
 
 /* ---------- cap (yellow, ridged, red tamper ring) ---------- */
 function ridgeTexture(){
