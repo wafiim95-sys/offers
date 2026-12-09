@@ -151,7 +151,7 @@ function mkTex(b64){const t=texLoader.load('data:image/jpeg;base64,'+b64);t.colo
 const labelTex=mkTex(LABEL_B64), labelTexB=mkTex(LABEL_B64B);
 function makeLabel(sign){
   // real label artwork from the owner's own bottle photos (front and back)
-  const Rc=14, arc=sign>0?0.61:0.36, h=sign>0?12.8:7.6, cy=sign>0?7.6:7.7;
+  const Rc=14, arc=sign>0?0.61:0.42, h=sign>0?12.8:9.0, cy=sign>0?7.6:8.2;
   const g=new THREE.CylinderGeometry(Rc,Rc,h,24,1,true,-arc/2,arc);
   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:sign>0?labelTex:labelTexB,roughness:.42,metalness:0,transparent:true,polygonOffset:true,polygonOffsetFactor:-1}));
   m.position.set(0,cy,-sign*(Rc-3.59));
@@ -184,22 +184,22 @@ stripG.rotation.y=Math.PI/2;   /* local +z faces the +x side */
   const Rc=14, arc=0.23;
   const panel=new THREE.Mesh(new THREE.CylinderGeometry(Rc,Rc,13.4,16,1,true,-arc/2,arc),
     new THREE.MeshStandardMaterial({map:scaleTexture(),roughness:.45,metalness:0,polygonOffset:true,polygonOffsetFactor:-1}));
-  panel.position.set(0,9.0,-(Rc-5.74));
+  panel.position.set(0,9.0,-(Rc-5.55));
   stripG.add(panel);
   const win=new THREE.Mesh(new THREE.BoxGeometry(0.5,12.8,0.06),
     new THREE.MeshPhysicalMaterial({color:0xe9e9dd,roughness:.18,metalness:0,transparent:true,opacity:.42,clearcoat:.6}));
-  win.position.set(-0.62,9.0,5.74);
+  win.position.set(-0.62,9.0,5.58);
   stripG.add(win);
   const rec=new THREE.Mesh(new THREE.CapsuleGeometry(0.62,9.4,6,18),
     new THREE.MeshStandardMaterial({color:0xe6ac00,roughness:.5,metalness:0}));
-  rec.scale.set(1,1,0.28);rec.position.set(1.35,8.6,5.42);
+  rec.scale.set(1,1,0.28);rec.position.set(1.35,8.6,5.20);
   stripG.add(rec);
 }
 model.add(stripG);
 {
   const rec2=new THREE.Mesh(new THREE.CapsuleGeometry(0.62,9.4,6,18),
     new THREE.MeshStandardMaterial({color:0xe6ac00,roughness:.5,metalness:0}));
-  rec2.scale.set(1,1,0.28);rec2.rotation.y=Math.PI/2;rec2.position.set(-5.42,8.6,0);
+  rec2.scale.set(1,1,0.28);rec2.rotation.y=Math.PI/2;rec2.position.set(-5.20,8.6,0);
   model.add(rec2);
 }
 
