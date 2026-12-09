@@ -98,6 +98,7 @@ h2.section{color:#0a1e32;border-right:5px solid #8fd3c7;padding-right:12px;margi
 .price{display:inline-block;align-self:flex-start;background:#0a1e32;color:#8fd3c7;font-weight:700;font-size:1.2rem;padding:4px 16px;border-radius:12px}
 .ord .btn.pay{background:#f5b301;color:#2d2200}
 #bar{position:sticky;top:55px;z-index:40;background:#f3f9fa;padding:10px 0 8px}
+[id]{scroll-margin-top:175px}
 #q{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid #cdd6df;border-radius:12px;background:#fff}
 #q:focus{outline:2px solid #8fd3c7;border-color:#8fd3c7}
 #pills{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
@@ -795,7 +796,8 @@ const pills=document.getElementById('pills');
 function mk(txt,fn,on){const b=document.createElement('button');b.textContent=txt;if(on)b.className='on';b.onclick=()=>{pills.querySelectorAll('button').forEach(x=>x.className='');b.className='on';fn();};pills.appendChild(b);}
 function groupOf(h){const r=[];let n=h.nextElementSibling;while(n&&n.tagName!=='H2'&&n.tagName!=='FOOTER'){r.push(n);n=n.nextElementSibling;}return r;}
 function show(i){secs.forEach((s,j)=>{const v=(i<0||i===j);s.style.display=v?'':'none';groupOf(s).forEach(g=>g.style.display=v?'':'none');});document.getElementById('q').value='';cards.forEach(c=>c.style.display='');document.getElementById('empty').style.display='none';
-  cards.forEach(c=>{if(c.dataset.end&&new Date(c.dataset.end+'T23:59:59+03:00')<new Date())c.style.display='none';});}
+  cards.forEach(c=>{if(c.dataset.end&&new Date(c.dataset.end+'T23:59:59+03:00')<new Date())c.style.display='none';});
+  if(i>=0&&secs[i]){window.scrollTo({top:secs[i].getBoundingClientRect().top+window.pageYOffset-170,behavior:'smooth'});}}
 mk('الكل',()=>show(-1),true);
 secs.forEach((s,i)=>{const n=s.textContent.replace(/\(.*?\)/g,'').replace('عرض خاص من صاحب الموقع','منتجاتنا').replace('عروض المتاجر الكبرى','المتاجر').replace('أكواد خصم وتطبيقات','أكواد خصم').replace('صيدات المنتجات','صيدات').trim();mk(n,()=>show(i));});
 document.getElementById('q').addEventListener('input',e=>{
@@ -815,9 +817,9 @@ document.getElementById('q').addEventListener('input',e=>{
     while(n&&n!==document.body){if(n.style&&n.style.display==='none'){hid=true;break;}n=n.parentElement;}
     if(hid){var p0=document.querySelector('#pills button');if(p0)p0.click();}
     c.classList.add('in');c.style.transitionDelay='0ms';
-    window.scrollTo({top:c.getBoundingClientRect().top+window.pageYOffset-88,behavior:'smooth'});
+    window.scrollTo({top:c.getBoundingClientRect().top+window.pageYOffset-175,behavior:'smooth'});
     c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');
-    setTimeout(function(){var r=c.getBoundingClientRect();if(r.top<60||r.top>innerHeight*0.6){window.scrollTo({top:c.getBoundingClientRect().top+window.pageYOffset-88});}},700);
+    setTimeout(function(){var r=c.getBoundingClientRect();if(r.top<170||r.top>innerHeight*0.6){window.scrollTo({top:c.getBoundingClientRect().top+window.pageYOffset-175});}},700);
   };
   var spotEl=document.getElementById('spot');
   if(spotEl){
