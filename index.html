@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="طيّحناها: عروض وتخفيضات السعودية في مكان واحد، واطلب منتجات صاحب الموقع مباشرة عبر واتساب.">
 <title>طيّحناها - عروض السعودية</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a1e32">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="طيّحناها">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -974,6 +981,47 @@ document.getElementById('q').addEventListener('input',e=>{
   }
   btn.addEventListener('click',go);
   inp.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
+})();
+</script>
+<div id="installbox" style="display:none">
+<style>
+#installbox{position:fixed;bottom:74px;right:14px;left:14px;z-index:90;background:linear-gradient(160deg,#0d2540,#071627);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 16px 40px rgba(4,16,30,.5),0 0 0 1px rgba(143,211,199,.4);display:flex;align-items:center;gap:12px;flex-wrap:wrap;animation:ibin .5s ease both}
+@keyframes ibin{from{transform:translateY(24px);opacity:0}}
+#installbox img{width:40px;height:40px;border-radius:10px;flex:none}
+#installbox .ibtxt{flex:1;min-width:180px;font-size:.92rem;line-height:1.7;color:#d8ece7}
+#installbox .ibtxt b{color:#8fd3c7;display:block;font-size:1rem}
+#ibbtn{border:none;background:#8fd3c7;color:#071627;font:inherit;font-weight:700;border-radius:10px;padding:10px 22px;cursor:pointer;font-size:.95rem;box-shadow:0 0 18px rgba(143,211,199,.45)}
+#ibbtn:hover{background:#a3e0d5}
+#ibx{border:none;background:transparent;color:#93ada6;font-size:1.2rem;cursor:pointer;padding:4px 8px;line-height:1}
+</style>
+<img src="icon-192.png" alt="طيّحناها">
+<div class="ibtxt"><b>تطبيق طيّحناها</b><span id="ibtext">ثبّت التطبيق على جهازك لتصفح أسرع.</span></div>
+<button id="ibbtn" type="button">تثبيت</button>
+<button id="ibx" type="button" aria-label="إغلاق">×</button>
+</div>
+<script>
+(function(){
+var deferredPrompt=null;
+var ib=document.getElementById('installbox');
+var ibtext=document.getElementById('ibtext');
+var ibbtn=document.getElementById('ibbtn');
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent);}
+function inStandalone(){return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone;}
+function show(ios){
+ if(inStandalone())return;
+ ib.style.display='flex';
+ if(ios){ibtext.textContent='للتثبيت على جهازك: اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية».';ibbtn.style.display='none';}
+}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;show(false);});
+if(isIOS()){setTimeout(function(){show(true);},4000);}
+ibbtn.addEventListener('click',function(){
+ if(!deferredPrompt)return;
+ deferredPrompt.prompt();
+ deferredPrompt.userChoice.finally(function(){ib.style.display='none';deferredPrompt=null;});
+});
+document.getElementById('ibx').addEventListener('click',function(){ib.style.display='none';});
+window.addEventListener('appinstalled',function(){ib.style.display='none';});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 })();
 </script>
 </body>
