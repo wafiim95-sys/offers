@@ -219,7 +219,7 @@ function ribSet(sign){
     const rib=new THREE.Mesh(new THREE.CapsuleGeometry(0.085,1.7,4,12),
       new THREE.MeshStandardMaterial({color:0xf5b800,roughness:.38}));
     const y=18.55+i*0.42;
-    rib.position.set(sign*1.25,y,sign*(profileR(y)*FLAT+0.02));
+    rib.position.set(1.25,y,sign*(profileR(y)*FLAT+0.02));
     rib.rotation.set(sign*0.55,0,Math.PI/2+sign*0.25);
     g.add(rib);
   }
