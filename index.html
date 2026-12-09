@@ -7,81 +7,147 @@
 <title>طيّحناها - عروض السعودية</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,"Noto Sans Arabic","Noto Naskh Arabic",sans-serif;background:#f4f6f8;color:#1d2733}
-header{background:linear-gradient(135deg,#0b4f8a,#1a7fc4);color:#fff;text-align:center;padding:52px 16px 40px}
-header h1{margin:0 0 10px;font-size:2.2rem}
-header p{margin:0;opacity:.92;font-size:1.05rem}
-.badge{display:inline-block;background:#f5b301;color:#3a2c00;font-weight:bold;padding:6px 18px;border-radius:999px;margin-top:16px;font-size:.95rem}
-main{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
-h2.section{color:#0b4f8a;border-right:5px solid #f5b301;padding-right:12px;margin:34px 0 16px;font-size:1.35rem}
-.note{background:#fff8e1;border:1px solid #f0d778;border-radius:10px;padding:10px 14px;font-size:.9rem;color:#6b5300;margin-bottom:18px}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,"Noto Sans Arabic",system-ui,sans-serif;background:#f3f9fa;color:#12263a;padding-bottom:64px}
+
+/* ===== top nav ===== */
+.topnav{position:sticky;top:0;z-index:70;background:#0a1e32;color:#fff;display:flex;align-items:center;gap:12px;padding:8px 18px;box-shadow:0 2px 16px rgba(4,16,30,.4)}
+.topnav img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #8fd3c7}
+.topnav .brand{font-weight:700;font-size:1.1rem;letter-spacing:.2px}
+.topnav nav{margin-inline-start:auto;display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.topnav nav a{color:#c7dcd7;text-decoration:none;font-size:.88rem;padding:7px 11px;border-radius:999px;white-space:nowrap}
+.topnav nav a:hover{background:rgba(143,211,199,.14);color:#fff}
+.topnav nav a.wanav{background:#8fd3c7;color:#071627;font-weight:700}
+@media(max-width:640px){.topnav nav a:not(.wanav){display:none}}
+
+/* ===== hero ===== */
+header{background:none;color:#fff;text-align:inherit;padding:0}
+.hero{background:radial-gradient(900px 420px at 88% -8%,rgba(143,211,199,.16),transparent),linear-gradient(165deg,#0d2540 0%,#071627 100%);color:#fff;overflow:hidden}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;padding:56px 20px 34px}
+@media(max-width:860px){.hero-inner{grid-template-columns:1fr;padding-top:40px}}
+.hero h1{margin:0 0 14px;font-size:clamp(2.1rem,5.5vw,3.4rem);line-height:1.3;font-weight:700}
+.hero h1 .mint{color:#8fd3c7}
+.hero p.sub{margin:0 0 6px;color:#b9d2cc;font-size:1.05rem;line-height:1.9;opacity:1}
+.badge{display:inline-block;background:#8fd3c7;color:#071627;font-weight:700;padding:6px 18px;border-radius:999px;margin-top:14px;font-size:.9rem}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;border-radius:12px;padding:12px 22px;font-size:1rem;min-height:46px}
+.btn.wa{background:#8fd3c7;color:#071627}
+.btn.wa:hover{background:#a3e0d5}
+.btn.call{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35)}
+.btn.call:hover{border-color:#8fd3c7;color:#8fd3c7}
+.stats{display:flex;gap:36px;margin-top:30px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;flex-wrap:wrap}
+.stats b{display:block;font-size:1.6rem;color:#8fd3c7;line-height:1.2}
+.stats span{color:#93ada6;font-size:.85rem}
+
+/* ===== playing-card fan (entry animation) ===== */
+.fan{position:relative;height:330px;min-width:280px}
+.pcard{position:absolute;left:50%;top:26px;width:180px;height:258px;margin-left:-90px;border-radius:16px;background:#fff;color:#0a1e32;box-shadow:0 20px 44px rgba(0,0,0,.4);padding:16px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;transform-origin:50% 130%;opacity:0}
+.fan.play .pcard{animation:deal .85s cubic-bezier(.18,.9,.24,1.15) both}
+.pcard.c1{--r:-16deg;--x:-74px;animation-delay:.05s}
+.pcard.c2{--r:0deg;--x:0px;animation-delay:.22s}
+.pcard.c3{--r:16deg;--x:74px;animation-delay:.39s}
+@keyframes deal{0%{opacity:0;transform:translate(-200px,260px) rotate(-52deg)}60%{opacity:1}100%{opacity:1;transform:translate(var(--x),0) rotate(var(--r))}}
+.fan.play .pcard.c2{animation:deal .85s cubic-bezier(.18,.9,.24,1.15) .22s both,pop .45s ease 1.25s both}
+@keyframes pop{0%{transform:translate(var(--x),0) rotate(var(--r))}100%{transform:translate(var(--x),-16px) rotate(var(--r)) scale(1.05)}}
+.pcard .suit{font-size:1.5rem;color:#6fbfae}
+.pcard .suit.red{color:#d66}
+.pcard .lbl{font-size:1.05rem;line-height:1.6}
+.pcard.back{background:#0a1e32;overflow:hidden}
+.pcard.back .pat{position:absolute;inset:-40%;background:repeating-conic-gradient(#8fd3c7 0% 25%,#0a1e32 0% 50%);background-size:44px 44px;transform:rotate(45deg)}
+.pcard.back .patb{position:absolute;inset:8px;border:3px solid #fff;border-radius:10px}
+.fanbtn{position:absolute;left:50%;transform:translateX(-50%);bottom:-6px;background:transparent;color:#dcebe8;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 18px;font:inherit;font-size:.82rem;cursor:pointer;white-space:nowrap}
+.fanbtn:hover{border-color:#8fd3c7;color:#8fd3c7}
+@media(max-width:860px){.fan{height:290px}.pcard{width:150px;height:216px;top:20px;margin-left:-75px}}
+
+/* argyle strip */
+.argyle{height:24px;background:#0a1e32;position:relative;overflow:hidden}
+.argyle::before{content:"";position:absolute;inset:-150% -10%;background:repeating-conic-gradient(#8fd3c7 0% 25%,#0a1e32 0% 50%);background-size:30px 30px;transform:rotate(45deg)}
+
+/* ===== content ===== */
+main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+h2.section{color:#0a1e32;border-right:5px solid #8fd3c7;padding-right:12px;margin:34px 0 16px;font-size:1.35rem}
+.note{background:#e7f4f1;border:1px solid #bfe3db;border-radius:12px;padding:10px 14px;font-size:.9rem;color:#135043;margin-bottom:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(10,40,70,.08);padding:18px;display:flex;flex-direction:column;gap:10px}
-.card h3{margin:0;font-size:1.08rem;color:#0b4f8a;line-height:1.5}
-.card p{margin:0;font-size:.93rem;line-height:1.8;color:#33475c}
+.grid+.grid{margin-top:16px}
+.card{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(10,30,50,.07);padding:18px;display:flex;flex-direction:column;gap:10px;border-top:4px solid #0a1e32;transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(10,30,50,.13)}
+.card h3{margin:0;font-size:1.08rem;color:#0a1e32;line-height:1.55}
+.card p{margin:0;font-size:.93rem;line-height:1.85;color:#33475c}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:.75rem;padding:3px 10px;border-radius:999px;background:#e8f1fa;color:#0b4f8a;font-weight:bold}
+.chip{font-size:.75rem;padding:3px 10px;border-radius:999px;background:#e2f2ee;color:#0d4a3e;font-weight:700}
 .chip.end{background:#fdecea;color:#b3261e}
 .chip.soon{background:#fff3e0;color:#a05a00}
 .src{margin-top:auto;padding-top:8px}
-.src a{display:inline-block;background:#0b4f8a;color:#fff;text-decoration:none;padding:8px 16px;border-radius:8px;font-size:.88rem}
+.src a{display:inline-block;background:#0a1e32;color:#fff;text-decoration:none;padding:8px 16px;border-radius:10px;font-size:.88rem}
 .src a.x{background:#111}
 .meta{font-size:.8rem;color:#7c8a99}
-.cta-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:bold;border-radius:10px;padding:12px 22px;font-size:1rem}
-.btn.wa{background:#1faa53;color:#fff}
-.btn.call{background:#fff;color:#0b4f8a}
 .ord{display:flex;gap:8px;margin-top:auto;padding-top:10px}
 .ord .btn{flex:1;justify-content:center;padding:11px 8px;font-size:.92rem;text-align:center}
-.ord .btn.call{background:#0b4f8a;color:#fff}
-.howto{background:#e9f7ef;border:1px solid #b7e4c7;border-radius:10px;padding:12px 16px;font-size:.95rem;color:#14532d;margin-bottom:16px}
-.orderbar{position:fixed;bottom:0;right:0;left:0;background:#0b4f8a;color:#fff;display:flex;align-items:center;gap:10px;justify-content:center;padding:10px 12px;box-shadow:0 -2px 12px rgba(0,0,0,.25);z-index:50;flex-wrap:wrap}
-.orderbar span{font-size:.92rem;font-weight:bold}
-.orderbar .btn{padding:8px 16px;font-size:.9rem}
-.orderbar .btn.call{background:#fff;color:#0b4f8a}
-body{padding-bottom:64px}
-footer{text-align:center;color:#7c8a99;font-size:.85rem;padding:24px}
-
-.cta-row{flex-wrap:nowrap}.cta-row .btn{padding:10px 14px;font-size:.92rem;min-height:42px}
-.orderbar{flex-wrap:nowrap;padding:8px 10px}.orderbar span{font-size:.8rem}.orderbar .btn{padding:8px 12px;min-height:38px;font-size:.85rem}
-.howto{display:none}
-
-/*v2*/
-header{padding:26px 16px 22px}
-header h1{font-size:1.7rem;margin:8px 0 4px}
-header p{font-size:.95rem}
-header .badge{margin-top:10px;font-size:.8rem;padding:4px 14px}
-.cta-row{margin-top:12px}
-.btn{min-height:46px}
-main{padding-top:14px}
-h2.section{font-size:1.2rem;margin:26px 0 12px}
-.card h3{font-size:1.02rem}
-.price{display:inline-block;align-self:flex-start;background:#fff3cd;color:#7a4b00;font-weight:bold;font-size:1.25rem;padding:4px 14px;border-radius:10px}
+.ord .btn.call{background:#0a1e32;color:#fff;border:none}
+.howto{background:#e9f7ef;border:1px solid #b7e4c7;border-radius:12px;padding:12px 16px;font-size:.95rem;color:#14532d;margin-bottom:16px}
+.price{display:inline-block;align-self:flex-start;background:#0a1e32;color:#8fd3c7;font-weight:700;font-size:1.2rem;padding:4px 16px;border-radius:12px}
 .ord .btn.pay{background:#f5b301;color:#2d2200}
-#bar{position:sticky;top:0;z-index:40;background:#f4f6f8;padding:10px 0 8px}
-#q{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid #cdd6df;border-radius:10px;background:#fff}
+#bar{position:sticky;top:55px;z-index:40;background:#f3f9fa;padding:10px 0 8px}
+#q{width:100%;font:inherit;font-size:1rem;padding:12px 14px;border:1px solid #cdd6df;border-radius:12px;background:#fff}
+#q:focus{outline:2px solid #8fd3c7;border-color:#8fd3c7}
 #pills{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
-#pills button{flex:none;font:inherit;font-size:.88rem;border:1px solid #cdd6df;background:#fff;color:#0b4f8a;border-radius:999px;padding:7px 14px}
-#pills button.on{background:#0b4f8a;color:#fff;border-color:#0b4f8a}
+#pills button{flex:none;font:inherit;font-size:.88rem;border:1px solid #cdd6df;background:#fff;color:#0a1e32;border-radius:999px;padding:7px 14px;cursor:pointer}
+#pills button.on{background:#0a1e32;color:#fff;border-color:#0a1e32}
 #empty{display:none;text-align:center;color:#7c8a99;padding:30px}
-.grid+.grid{margin-top:16px}
+.orderbar{position:fixed;bottom:0;right:0;left:0;background:#0a1e32;color:#fff;display:flex;align-items:center;gap:10px;justify-content:center;padding:10px 12px;box-shadow:0 -2px 14px rgba(0,0,0,.35);z-index:50;flex-wrap:nowrap}
+.orderbar span{font-size:.85rem;font-weight:700}
+.orderbar .btn{padding:8px 16px;font-size:.9rem;min-height:38px}
+.orderbar .btn.call{background:#fff;color:#0a1e32;border:none}
+footer{text-align:center;color:#7c8a99;font-size:.85rem;padding:24px}
+@media(max-width:640px){.cta-row{flex-wrap:nowrap}.cta-row .btn{padding:10px 14px;font-size:.92rem;min-height:42px}.howto{display:none}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <header>
+<div class="topnav">
 <img src="data:image/jpeg;base64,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" alt="طيّحناها" style="width:130px;height:130px;border-radius:50%;object-fit:cover">
-<h1>طيّحناها</h1>
-<p>عروض وتخفيضات كل يوم في مكان واحد</p>
+<span class="brand">طيّحناها</span>
+<nav>
+<a href="#s1">منتجاتنا</a>
+<a href="#s2">المتاجر</a>
+<a href="#s3">أكواد خصم</a>
+<a href="#s4">صيدات</a>
+<a class="wanav" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D9%88%D8%B6%D9%83%D9%85" target="_blank" rel="noopener">اطلب واتساب</a>
+</nav>
+</div>
+<div class="hero">
+<div class="hero-inner">
+<div>
+<h1>كل عروض اليوم…<br><span class="mint">طيّحناها</span> لك في مكان واحد</h1>
+<p class="sub">عروض وتخفيضات وأكواد وصيدات أسعار، محدّثة كل صباح من مصادرها المباشرة، لجميع المناطق. اختر عرضك واطلبه في ثوانٍ.</p>
 <div class="badge">آخر تحديث: الأربعاء 9 ديسمبر 2026</div>
 <div class="cta-row">
 <a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D9%88%D8%B6%D9%83%D9%85" target="_blank" rel="noopener">اطلب عبر واتساب</a>
 <a class="btn call" href="tel:0506037875">اتصال 0506037875</a>
 </div>
+<div class="stats">
+<div><b id="stat-offers">+50</b><span>عرض نشط اليوم</span></div>
+<div><b>4</b><span>مصادر عروض مباشرة</span></div>
+<div><b>8<span style="font-size:.9rem"> صباحاً</span></b><span>موعد التحديث اليومي</span></div>
+</div>
+</div>
+<div class="fan play" id="fan">
+<div class="pcard back c1"><div class="pat"></div><div class="patb"></div></div>
+<div class="pcard c3"><span class="suit">♠</span><span class="lbl">صيدات الأسعار<br>قبل ما تطير</span><span class="suit" style="align-self:flex-end;transform:rotate(180deg)">♠</span></div>
+<div class="pcard c2"><span class="suit red">♥</span><span class="lbl">أكواد خصم<br>فعّالة ومجرّبة</span><span class="suit red" style="align-self:flex-end;transform:rotate(180deg)">♥</span></div>
+<button class="fanbtn" id="fanreplay" type="button">ارمِ الكروت مرة ثانية</button>
+</div>
+</div>
+<div class="argyle"></div>
+</div>
 </header>
 <main>
 <div id="bar"><input id="q" type="search" placeholder="ابحث عن منتج أو عرض..." aria-label="بحث"><div id="pills"></div></div><div id="empty">ما لقينا شيء بهذا الاسم</div>
 
-<h2 class="section">عرض خاص من صاحب الموقع</h2>
+<h2 class="section" id="s1">عرض خاص من صاحب الموقع</h2>
 <div class="howto">اختر المنتج واضغط «اطلب»، وتفتح لك محادثة واتساب جاهزة.</div>
 <div class="grid">
 
@@ -159,7 +225,7 @@ h2.section{font-size:1.2rem;margin:26px 0 12px}
 
 </div>
 
-<h2 class="section">عروض المتاجر الكبرى (العروض الأسبوعية)</h2>
+<h2 class="section" id="s2">عروض المتاجر الكبرى (العروض الأسبوعية)</h2>
 <div class="grid">
 
 <div class="card" data-end="2026-12-08">
@@ -234,7 +300,7 @@ h2.section{font-size:1.2rem;margin:26px 0 12px}
 
 </div>
 
-<h2 class="section">أكواد خصم وتطبيقات (من حسابات العروض في إكس)</h2>
+<h2 class="section" id="s3">أكواد خصم وتطبيقات (من حسابات العروض في إكس)</h2>
 <div class="grid">
 
 <div class="card">
@@ -448,7 +514,7 @@ h2.section{font-size:1.2rem;margin:26px 0 12px}
 
 </div>
 
-<h2 class="section">صيدات المنتجات (من حسابات العروض في إكس)</h2>
+<h2 class="section" id="s4">صيدات المنتجات (من حسابات العروض في إكس)</h2>
 <div class="grid">
 
 <div class="card">
@@ -580,6 +646,14 @@ document.getElementById('q').addEventListener('input',e=>{
   cards.forEach(c=>{const expired=c.dataset.end&&new Date(c.dataset.end+'T23:59:59+03:00')<new Date();const ok=!expired&&(!v||c.textContent.toLowerCase().includes(v));c.style.display=ok?'':'none';if(ok)any=true;});
   document.getElementById('empty').style.display=any?'none':'block';
 });
+</script>
+<script>
+(function(){
+  var n=[...document.querySelectorAll('.card')].filter(c=>c.style.display!=='none').length;
+  var el=document.getElementById('stat-offers'); if(el) el.textContent=n;
+  var fan=document.getElementById('fan'),btn=document.getElementById('fanreplay');
+  if(btn){btn.addEventListener('click',function(){fan.classList.remove('play');void fan.offsetWidth;fan.classList.add('play');});}
+})();
 </script>
 </body>
   </html>
