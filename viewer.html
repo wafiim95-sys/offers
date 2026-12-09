@@ -118,20 +118,16 @@ const model=new THREE.Group();
 
 // القاعدة: مستطيل مستدير بفتحة كاميرا
 const baseShape=rr(30,12,5.5);
-baseShape.holes.push(oval(3.5,0,3.3,3.3));
+baseShape.holes.push(oval(4.2,0,4.8,3.6));   /* oblong slot, as on the real cover */
 const base=new THREE.Mesh(
   new THREE.ExtrudeGeometry(baseShape,{depth:.8,bevelEnabled:true,bevelThickness:.15,bevelSize:.15,bevelSegments:3,curveSegments:56}),
   matBase);
 model.add(base);
 
 // حلقة داخلية داكنة حول الفتحة (تفصيلة شكلية)
-const rimShape=new THREE.Shape();rimShape.absarc(0,0,3.75,0,Math.PI*2,false);
-rimShape.holes.push(oval(0,0,3.3,3.3));
-const rim=new THREE.Mesh(new THREE.ExtrudeGeometry(rimShape,{depth:.22,bevelEnabled:false,curveSegments:56}),matInner);
-rim.position.set(3.5,0,.8);model.add(rim);
 
 // الغطاء المنزلق
-const slShape=rr(13,9.2,4.4);
+const slShape=rr(13.5,10.6,5.0);
 const slider=new THREE.Mesh(
   new THREE.ExtrudeGeometry(slShape,{depth:.55,bevelEnabled:true,bevelThickness:.12,bevelSize:.12,bevelSegments:3,curveSegments:56}),
   matSlider);
@@ -140,9 +136,6 @@ slider.position.set(CLOSED,0,.97);
 model.add(slider);
 
 // نتوء الإصبع على الغطاء
-const grip=new THREE.Mesh(new THREE.SphereGeometry(1.05,24,16),matAccent);
-grip.scale.set(1.7,1.05,.62);grip.position.set(3.2,0,.62);
-slider.add(grip);
 
 // طبقة اللاصق في الخلف
 const ringShape=new THREE.Shape();ringShape.absarc(0,0,5.6,0,Math.PI*2,false);
