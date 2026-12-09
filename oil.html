@@ -146,12 +146,20 @@ const texLoader=new THREE.TextureLoader();
 function mkTex(b64){const t=texLoader.load('data:image/jpeg;base64,'+b64);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;}
 const labelTex=mkTex(LABEL_B64), labelTexB=mkTex(LABEL_B64B);
 function makeLabel(sign){
-  // real label artwork from the owner's own bottle photos (front and back)
-  const Rc=21, arc=sign>0?0.54:0.36, h=sign>0?15.4:13.0, cy=sign>0?9.6:10.0;
-  const g=new THREE.CylinderGeometry(Rc,Rc,h,24,1,true,-arc/2,arc);
-  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:sign>0?labelTex:labelTexB,roughness:.42,metalness:0,transparent:true,polygonOffset:true,polygonOffsetFactor:-1}));
-  m.position.set(0,cy,-sign*(Rc-3.95));
-  if(sign<0){m.rotation.y=Math.PI;}
+  // real label artwork from the owner's own bottle photos, wrapped onto the
+  // bottle surface itself so it follows the body's curves (front ~80% width)
+  const d=sign>0?0.92:0.66;                       // half-angle of the wrap
+  const y0=sign>0?2.3:1.5, y1=sign>0?17.0:9.8;    // vertical span (measured)
+  const thC=sign>0?Math.PI/2:-Math.PI/2;          // front +z, back -z
+  const g=new ParametricGeometry((u,v,t)=>{
+    const th=sign>0?thC+(0.5-u)*2*d:thC+(u-0.5)*2*d;
+    const y=y0+v*(y1-y0);
+    const r=profileR(y)+0.045;
+    t.set(r*Math.cos(th), y, r*Math.sin(th)*FLAT);
+  },40,28);
+  let tex=sign>0?labelTex:labelTexB;
+  if(sign<0){tex=labelTexB.clone();tex.wrapS=THREE.RepeatWrapping;tex.repeat.x=-1;tex.needsUpdate=true;}
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:tex,roughness:.42,metalness:0,transparent:true,polygonOffset:true,polygonOffsetFactor:-2,side:THREE.DoubleSide}));
   return m;
 }
 model.add(makeLabel(1));
