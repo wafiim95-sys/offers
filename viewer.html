@@ -192,6 +192,13 @@ function resize(){
   const w=stage.clientWidth,h=stage.clientHeight;
   renderer.setSize(w,h,false);
   camera.aspect=w/h;camera.updateProjectionMatrix();
+  // ملاءمة المجسم كاملاً داخل الشاشة حسب نسبة العرض (مهم للجوال)
+  const R=17.5;
+  const t=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+  const d=Math.max(R/t, R/(t*camera.aspect));
+  camera.position.setLength(d);
+  controls.maxDistance=Math.max(60,d+15);
+  controls.minDistance=Math.min(18,d*0.4);
 }
 addEventListener('resize',resize);resize();
 
