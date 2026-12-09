@@ -98,7 +98,7 @@ const d3=new THREE.DirectionalLight(0xffe9b0,.6);d3.position.set(-8,18,10);scene
 /* ---------- bottle profile (Shell Helix 1L) ---------- */
 const H=21;                 // total height
 /* silhouette measured from the real HX5 1L bottle photo: [y, half-width] pairs */
-const PROF=[[0,5.30],[0.5,5.36],[1.5,5.45],[3,5.55],[6,5.62],[9,5.66],[12,5.68],[14,5.68],[15,5.62],[16,5.45],[16.8,5.10],[17.6,4.55],[18.3,3.85],[18.9,3.05],[19.4,2.30],[19.8,1.95],[20.4,1.92],[21,1.90]];
+const PROF=[[0,5.32],[0.5,5.38],[1.5,5.47],[3,5.57],[6,5.66],[9,5.72],[12,5.75],[14,5.75],[15.5,5.72],[16,5.62],[16.8,5.32],[17.6,4.72],[18.3,4.05],[18.9,3.25],[19.4,2.45],[19.8,2.00],[20.4,1.94],[21,1.92]];
 function profileR(y){       // radius at height y (smooth interpolation of the measured silhouette)
   if(y<=PROF[0][0])return PROF[0][1];
   for(let i=1;i<PROF.length;i++){
@@ -216,12 +216,12 @@ for(let i=0;i<4;i++){
 function ribSet(sign){
   const g=new THREE.Group();
   for(let i=0;i<4;i++){
-    const rib=new THREE.Mesh(new THREE.CapsuleGeometry(0.085,1.7,4,12),
-      new THREE.MeshStandardMaterial({color:0xf5b800,roughness:.38}));
-    const y=18.1+i*0.30, rr=profileR(y);
-    const zc=rr*FLAT*Math.sqrt(Math.max(1-(2.6/rr)*(2.6/rr),0.02))+0.03;
-    rib.position.set(2.6,y,sign*zc);
-    rib.rotation.set(sign*0.70,0,Math.PI/2+sign*0.25);
+    const rib=new THREE.Mesh(new THREE.BoxGeometry(1.9,0.12,0.34),
+      new THREE.MeshStandardMaterial({color:0xf8c40e,roughness:.34}));
+    const y=17.6+i*0.35, rr=profileR(y);
+    const zc=rr*FLAT*Math.sqrt(Math.max(1-(2.2/rr)*(2.2/rr),0.02))-0.05;
+    rib.position.set(2.2,y,sign*zc);
+    rib.rotation.set(sign*(0.62+i*0.05),0,sign*0.22);
     g.add(rib);
   }
   return g;
