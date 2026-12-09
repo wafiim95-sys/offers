@@ -166,8 +166,9 @@ function scaleTexture(){
   const cv=document.createElement('canvas');cv.width=160;cv.height=1024;
   const g=cv.getContext('2d');
   g.fillStyle='#ffc61a';g.fillRect(0,0,160,1024);
-  g.fillStyle='rgba(238,238,226,.5)';g.fillRect(44,28,28,968);
-  g.strokeStyle='#d9a400';g.fillStyle='#d9a400';
+  g.fillStyle='rgba(243,243,233,.78)';g.fillRect(44,28,28,968);
+  g.strokeStyle='#c89400';g.lineWidth=5;g.strokeRect(3,3,154,1018);
+  g.strokeStyle='#a87400';g.fillStyle='#a87400';
   g.font='bold 38px Arial';g.textAlign='left';
   const marks=[900,800,700,600,500,400,300,200,100];
   marks.forEach((v,i)=>{
@@ -190,15 +191,15 @@ stripG.rotation.y=Math.PI/2;   /* local +z faces the +x side */
     new THREE.MeshStandardMaterial({map:scaleTexture(),roughness:.45,metalness:0,polygonOffset:true,polygonOffsetFactor:-1}));
   stripG.add(panel);
   const rec=new THREE.Mesh(new THREE.CapsuleGeometry(0.62,9.4,6,18),
-    new THREE.MeshStandardMaterial({color:0xe6ac00,roughness:.5,metalness:0}));
-  rec.scale.set(1,1,0.28);rec.position.set(1.35,8.6,5.20);
+    new THREE.MeshStandardMaterial({color:0xd89a00,roughness:.55,metalness:0}));
+  rec.scale.set(1,1,0.28);rec.position.set(1.35,8.6,5.30);
   stripG.add(rec);
 }
 model.add(stripG);
 {
   const rec2=new THREE.Mesh(new THREE.CapsuleGeometry(0.62,9.4,6,18),
-    new THREE.MeshStandardMaterial({color:0xe6ac00,roughness:.5,metalness:0}));
-  rec2.scale.set(1,1,0.28);rec2.rotation.y=Math.PI/2;rec2.position.set(-5.20,8.6,0);
+    new THREE.MeshStandardMaterial({color:0xd89a00,roughness:.55,metalness:0}));
+  rec2.scale.set(1,1,0.28);rec2.rotation.y=Math.PI/2;rec2.position.set(-5.30,8.6,0);
   model.add(rec2);
 }
 
