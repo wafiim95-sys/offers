@@ -1084,7 +1084,7 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
    prod.style.display='none';
    price.value='';
    view.style.display='block';
-   view.innerHTML='<div style="width:100%"><div style="font-weight:800;color:#eaf6f2;margin-bottom:6px">'+p.name+'</div><ul style="margin:0;padding:0 18px 0 0;color:#b9d2cc;font-size:.88rem;line-height:1.9">'+p.specs.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul></div>';
+   view.innerHTML='<div style="width:100%;background:rgba(7,21,35,.6);border:1px solid rgba(143,211,199,.3);border-radius:18px;padding:14px 16px"><div style="font-weight:800;color:#eaf6f2;margin-bottom:6px">'+p.name+'</div><ul style="margin:0;padding:0 18px 0 0;color:#b9d2cc;font-size:.88rem;line-height:1.9">'+p.specs.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul></div>';
    wa(p.name);
   });
   box.appendChild(b);
