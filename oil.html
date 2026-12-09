@@ -151,10 +151,10 @@ labelTex.colorSpace=THREE.SRGBColorSpace;
 labelTex.anisotropy=4;
 function makeLabel(sign){
   // gently curved plane hugging the front face
-  const Rc=14, arc=0.38;
+  const Rc=14, arc=0.42;
   const g=new THREE.CylinderGeometry(Rc,Rc,13.8,24,1,true,-arc/2,arc);
   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:labelTex,roughness:.42,metalness:0,transparent:true,polygonOffset:true,polygonOffsetFactor:-1}));
-  m.position.set(0,10.6,-sign*(Rc-2.30));
+  m.position.set(0,10.6,-sign*(Rc-2.48));
   if(sign<0){m.rotation.y=Math.PI;}
   return m;
 }
