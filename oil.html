@@ -166,30 +166,29 @@ function scaleTexture(){
   const cv=document.createElement('canvas');cv.width=160;cv.height=1024;
   const g=cv.getContext('2d');
   g.fillStyle='#ffc61a';g.fillRect(0,0,160,1024);
+  g.fillStyle='rgba(238,238,226,.5)';g.fillRect(44,28,28,968);
   g.strokeStyle='#d9a400';g.fillStyle='#d9a400';
-  g.font='bold 44px Arial';g.textAlign='left';
+  g.font='bold 38px Arial';g.textAlign='left';
   const marks=[900,800,700,600,500,400,300,200,100];
   marks.forEach((v,i)=>{
     const y=78+i*104;
-    g.lineWidth=6;g.beginPath();g.moveTo(8,y);g.lineTo(46,y);g.stroke();
-    g.fillText(String(v),62,y+15);
-    if(i<marks.length-1){g.lineWidth=3;for(let k=1;k<4;k++){const yy=y+k*104/4;g.beginPath();g.moveTo(8,yy);g.lineTo(30,yy);g.stroke();}}
+    g.lineWidth=6;g.beginPath();g.moveTo(6,y);g.lineTo(38,y);g.stroke();
+    g.fillText(String(v),80,y+13);
+    if(i<marks.length-1){g.lineWidth=3;for(let k=1;k<4;k++){const yy=y+k*104/4;g.beginPath();g.moveTo(6,yy);g.lineTo(26,yy);g.stroke();}}
   });
-  g.font='bold 32px Arial';g.fillText('ml',66,1010);
+  g.font='bold 30px Arial';g.fillText('ml',84,1008);
   const t=new THREE.CanvasTexture(cv);t.colorSpace=THREE.SRGBColorSpace;return t;
 }
 const stripG=new THREE.Group();
 stripG.rotation.y=Math.PI/2;   /* local +z faces the +x side */
 {
-  const Rc=14, arc=0.23;
-  const panel=new THREE.Mesh(new THREE.CylinderGeometry(Rc,Rc,13.4,16,1,true,-arc/2,arc),
+  const stripGeo=new ParametricGeometry((u,v,t)=>{
+    const a=(u-0.5)*0.24, y=3.0+v*13.0, r=profileR(y)+0.05;
+    t.set(r*Math.sin(a), y, r*Math.cos(a));
+  },12,24);
+  const panel=new THREE.Mesh(stripGeo,
     new THREE.MeshStandardMaterial({map:scaleTexture(),roughness:.45,metalness:0,polygonOffset:true,polygonOffsetFactor:-1}));
-  panel.position.set(0,9.0,-(Rc-5.55));
   stripG.add(panel);
-  const win=new THREE.Mesh(new THREE.BoxGeometry(0.5,12.8,0.06),
-    new THREE.MeshPhysicalMaterial({color:0xe9e9dd,roughness:.18,metalness:0,transparent:true,opacity:.42,clearcoat:.6}));
-  win.position.set(-0.62,9.0,5.58);
-  stripG.add(win);
   const rec=new THREE.Mesh(new THREE.CapsuleGeometry(0.62,9.4,6,18),
     new THREE.MeshStandardMaterial({color:0xe6ac00,roughness:.5,metalness:0}));
   rec.scale.set(1,1,0.28);rec.position.set(1.35,8.6,5.20);
