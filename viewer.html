@@ -139,9 +139,9 @@ model.add(slider);
 
 // طبقة اللاصق في الخلف
 const ringShape=new THREE.Shape();ringShape.absarc(0,0,5.6,0,Math.PI*2,false);
-ringShape.holes.push(oval(0,0,3.45,3.45));
+ringShape.holes.push(oval(0,0,5.05,3.85));
 const ring=new THREE.Mesh(new THREE.ExtrudeGeometry(ringShape,{depth:.2,bevelEnabled:false,curveSegments:56}),matGlue);
-ring.position.set(3.5,0,-.2);
+ring.position.set(4.2,0,-.2);
 model.add(ring);
 
 model.rotation.x=-.3;model.rotation.y=.55;
