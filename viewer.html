@@ -33,6 +33,10 @@
   #bar button:hover{transform:translateY(-2px)}
   #bar button.ghost{background:transparent;color:#9fe8d4;border:1px solid rgba(159,232,212,.55)}
   footer{text-align:center;color:#7fa39a;font-size:12px;padding-bottom:26px}
+  .embed body{min-height:auto;overflow:hidden}
+  .embed #stage{height:calc(100vh - 82px);margin-top:8px;width:calc(100vw - 12px)}
+  .embed #bar{margin:8px auto 4px}
+  .embed #hint{display:none}
 </style>
 </head>
 <body>
@@ -69,6 +73,7 @@ window.addEventListener('unhandledrejection',e=>{errBox.style.display='block';er
 
 // وضع التضمين داخل الموقع: إخفاء الترويسة والتذييل
 if(location.search.indexOf('embed')>=0){
+  document.documentElement.classList.add('embed');
   document.querySelector('header').style.display='none';
   document.querySelector('footer').style.display='none';
 }
@@ -206,6 +211,8 @@ function resize(){
   controls.minDistance=Math.min(18,d*0.4);
 }
 addEventListener('resize',resize);resize();
+if(window.ResizeObserver){new ResizeObserver(function(){resize();}).observe(stage);}
+addEventListener('load',function(){resize();});
 
 const v=new THREE.Vector3();
 function updateLines(){
