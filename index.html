@@ -240,7 +240,11 @@ h2.section.in{opacity:1;transform:none}
 <div class="howto">اختر المنتج واضغط «اطلب»، وتفتح لك محادثة واتساب جاهزة.</div>
 <div class="pickbox" id="pick">
 <style>
-.pickbox{margin:0 0 18px;background:linear-gradient(160deg,#0d2540,#071627);color:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 18px 44px rgba(4,16,30,.35),0 0 0 1px rgba(143,211,199,.35);position:relative;overflow:hidden}
+.pickbox{margin:0 0 18px;background:linear-gradient(160deg,#0d2540,#071627) padding-box,linear-gradient(115deg,#8fd3c7,#1f6f62,#8fd3c7,#43e0ae,#8fd3c7) border-box;background-size:100% 100%,320% 320%;border:3px solid transparent;color:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 18px 44px rgba(4,16,30,.35),0 0 26px rgba(143,211,199,.22);position:relative;overflow:hidden;animation:borderflow 5.5s linear infinite,pkfloat 6s ease-in-out infinite}
+@keyframes borderflow{to{background-position:0 0,320% 0}}
+@keyframes pkfloat{50%{transform:translateY(-5px);box-shadow:0 26px 54px rgba(4,16,30,.45),0 0 40px rgba(143,211,199,.35)}}
+.pkshine{position:absolute;top:-40%;bottom:-40%;width:90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:shine 3.8s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%{right:-140px}55%,100%{right:calc(100% + 140px)}}
 .pickbox::before{content:"";position:absolute;inset:-60% -20%;background:radial-gradient(420px 200px at 85% 0%,rgba(143,211,199,.22),transparent);pointer-events:none}
 .pickbox h2{margin:0 0 6px;font-size:1.35rem;color:#8fd3c7;border:none;padding:0}
 .pickbox .sub2{margin:0 0 16px;color:#b9d2cc;font-size:.95rem;line-height:1.8}
@@ -249,14 +253,17 @@ h2.section.in{opacity:1;transform:none}
 .pkinput{width:130px;border:2px solid rgba(143,211,199,.5);background:#0a1e32;color:#fff;font:inherit;border-radius:12px;padding:11px 14px;text-align:center}
 .pktext:focus,.pkinput:focus{outline:none;border-color:#8fd3c7}
 .pkchip{border:2px solid rgba(143,211,199,.5);background:transparent;color:#8fd3c7;font:inherit;font-weight:700;border-radius:999px;padding:8px 18px;cursor:pointer;font-size:.92rem;transition:all .2s}
-.pkchip.on{background:#8fd3c7;color:#071627;border-color:#8fd3c7}
+.pkchip.on{background:#8fd3c7;color:#071627;border-color:#8fd3c7;box-shadow:0 0 18px rgba(143,211,199,.7);transform:scale(1.05)}
 .pkview{display:flex;gap:14px;align-items:center;margin:0 0 14px;background:rgba(143,211,199,.08);border:1px solid rgba(143,211,199,.25);border-radius:14px;padding:12px;position:relative}
 .pkview img{width:88px;height:88px;object-fit:cover;border-radius:10px;background:#fff;flex:none}
 .pkview p{margin:0;color:#b9d2cc;font-size:.88rem;line-height:1.8}
-.pkgo{display:inline-flex;align-items:center;gap:8px;background:#8fd3c7;color:#071627;font-weight:700;border-radius:12px;padding:13px 26px;text-decoration:none;font-size:1.02rem;box-shadow:0 0 22px rgba(143,211,199,.45);position:relative}
+.pkgo{display:inline-flex;align-items:center;gap:8px;background:#8fd3c7;color:#071627;font-weight:700;border-radius:12px;padding:13px 26px;text-decoration:none;font-size:1.02rem;position:relative;animation:pkglow 2s ease-in-out infinite}
+@keyframes pkglow{0%,100%{box-shadow:0 0 14px rgba(143,211,199,.45);transform:scale(1)}50%{box-shadow:0 0 38px rgba(143,211,199,.95);transform:scale(1.045)}}
 .pkgo:hover{background:#a3e0d5}
 .pknote{color:#93ada6;font-size:.82rem;margin:12px 0 0}
+@media (prefers-reduced-motion: reduce){.pickbox,.pkshine,.pkgo{animation:none}}
 </style>
+<div class="pkshine"></div>
 <h2>اطلب منتج وحدد سعرك</h2>
 <p class="sub2">اختر المنتج وحدد السعر اللي يناسبك، ويوصل طلبك لصاحب الموقع واتساب مباشرة.</p>
 <div class="pickrow" id="pkprods">
