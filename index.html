@@ -1073,10 +1073,10 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
    {name:"فتاحة قوارير وعلب مغناطيسية",specs:["متعددة الاستخدام", "تثبت على الثلاجة"]}
  ];
  var box=document.getElementById('pkprods');
- if(box){box.style.flexWrap='wrap';}
+ if(box){box.style.flexWrap='nowrap';box.style.overflowX='auto';box.style.paddingBottom='6px';box.style.webkitOverflowScrolling='touch';}
  EXTRA.forEach(function(p){
   var b=document.createElement('button');
-  b.className='pkchip';b.type='button';b.textContent=p.name;
+  b.className='pkchip';b.type='button';b.textContent=p.name;b.style.flex='0 0 auto';b.style.fontSize='.8rem';b.style.padding='6px 13px';
   b.addEventListener('click',function(){
    document.querySelectorAll('#pkprods .pkchip').forEach(function(x){x.classList.remove('on');});
    b.classList.add('on');
