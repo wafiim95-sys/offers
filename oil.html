@@ -150,8 +150,8 @@ labelTexB.anisotropy=labelTex.anisotropy;
 function makeLabel(sign){
   // real label artwork from the owner's own bottle photos, wrapped onto the
   // bottle surface itself so it follows the body's curves (front ~80% width)
-  const d=sign>0?0.92:0.66;                       // half-angle of the wrap
-  const y0=sign>0?2.3:1.5, y1=sign>0?17.0:9.8;    // vertical span (measured)
+  const d=sign>0?0.92:0.86;                       // half-angle of the wrap
+  const y0=sign>0?2.3:1.0, y1=sign>0?17.0:11.8;    // vertical span (measured)
   const thC=sign>0?Math.PI/2:-Math.PI/2;          // front +z, back -z
   const g=new ParametricGeometry((u,v,t)=>{
     const th=sign>0?thC+(0.5-u)*2*d:thC+(u-0.5)*2*d;
