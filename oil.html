@@ -83,7 +83,7 @@ const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;controls.dampingFactor=.08;
 controls.minDistance=14;controls.maxDistance=70;
 controls.autoRotate=false;controls.autoRotateSpeed=2.0;
-controls.target.set(0,4,0);
+controls.target.set(0,6,0);
 
 scene.add(new THREE.HemisphereLight(0xcfe4ff,0x0b1d2e,1.0));
 const d1=new THREE.DirectionalLight(0xffffff,1.9);d1.position.set(12,20,22);scene.add(d1);
@@ -236,8 +236,8 @@ function buildStream(p0,p2,wob){
 
 /* ---------- pivot for the pour tilt ---------- */
 const pourG=new THREE.Group();       // pivot at bottom-right edge
-pourG.position.set(3.6,0.4,0);
-model.position.set(-3.6,-0.4,0);
+pourG.position.set(1.2,13,0);
+model.position.set(-1.2,-13,0);
 pourG.add(model);
 scene.add(pourG);
 
@@ -343,7 +343,7 @@ function loop(){
   capG.rotation.z=capT*.7;
 
   pourT+=((pouring?1:0)-pourT)*.05;
-  pourG.rotation.z=-1.92*pourT;
+  pourG.rotation.z=-1.7*pourT;
 
   /* oil level drops while pouring */
   oil.scale.y=1-.5*pourT;
