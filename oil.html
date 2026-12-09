@@ -221,8 +221,10 @@ function updateLines(){
   });
 }
 const lerp=(a,b,t)=>a+(b-a)*t;
+let _lw=0,_lh=0;
 function loop(){
   requestAnimationFrame(loop);
+  if(stage.clientWidth!==_lw||stage.clientHeight!==_lh){_lw=stage.clientWidth;_lh=stage.clientHeight;resize();}
   controls.update();
   capT+=((capOpen?1:0)-capT)*.12;
   capG.position.set(lerp(CAP_CLOSED.x,CAP_OPEN.x,capT),lerp(CAP_CLOSED.y,CAP_OPEN.y,capT),0);
