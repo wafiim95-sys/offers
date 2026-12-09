@@ -40,24 +40,27 @@ header{background:none;color:#fff;text-align:inherit;padding:0}
 .stats span{color:#93ada6;font-size:.85rem}
 
 /* ===== playing-card fan (entry animation) ===== */
-.fan{position:relative;height:330px;min-width:280px}
-.pcard{position:absolute;left:50%;top:26px;width:180px;height:258px;margin-left:-90px;border-radius:16px;background:#fff;color:#0a1e32;box-shadow:0 20px 44px rgba(0,0,0,.4);padding:16px;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;transform-origin:50% 130%;opacity:0}
-.fan.play .pcard{animation:deal .85s cubic-bezier(.18,.9,.24,1.15) both}
-.pcard.c1{--r:-16deg;--x:-74px;animation-delay:.05s}
-.pcard.c2{--r:0deg;--x:0px;animation-delay:.22s}
-.pcard.c3{--r:16deg;--x:74px;animation-delay:.39s}
-@keyframes deal{0%{opacity:0;transform:translate(-200px,260px) rotate(-52deg)}60%{opacity:1}100%{opacity:1;transform:translate(var(--x),0) rotate(var(--r))}}
-.fan.play .pcard.c2{animation:deal .85s cubic-bezier(.18,.9,.24,1.15) .22s both,pop .45s ease 1.25s both}
-@keyframes pop{0%{transform:translate(var(--x),0) rotate(var(--r))}100%{transform:translate(var(--x),-16px) rotate(var(--r)) scale(1.05)}}
-.pcard .suit{font-size:1.5rem;color:#6fbfae}
-.pcard .suit.red{color:#d66}
-.pcard .lbl{font-size:1.05rem;line-height:1.6}
-.pcard.back{background:#0a1e32;overflow:hidden}
-.pcard.back .pat{position:absolute;inset:-40%;background:repeating-conic-gradient(#8fd3c7 0% 25%,#0a1e32 0% 50%);background-size:44px 44px;transform:rotate(45deg)}
-.pcard.back .patb{position:absolute;inset:8px;border:3px solid #fff;border-radius:10px}
-.fanbtn{position:absolute;left:50%;transform:translateX(-50%);bottom:-6px;background:transparent;color:#dcebe8;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 18px;font:inherit;font-size:.82rem;cursor:pointer;white-space:nowrap}
-.fanbtn:hover{border-color:#8fd3c7;color:#8fd3c7}
-@media(max-width:860px){.fan{height:290px}.pcard{width:150px;height:216px;top:20px;margin-left:-75px}}
+/* ===== hero spotlight ===== */
+.spotwrap{position:relative;min-height:310px;display:flex;align-items:center;justify-content:center}
+.ftag{position:absolute;font-weight:700;color:rgba(143,211,199,.16);font-size:4.2rem;animation:floaty 7s ease-in-out infinite;user-select:none;pointer-events:none}
+.ftag.t1{top:4%;right:6%}
+.ftag.t2{bottom:12%;left:2%;font-size:3rem;animation-delay:1.8s}
+.ftag.t3{top:42%;left:14%;font-size:2.2rem;animation-delay:3.1s;color:rgba(255,255,255,.1)}
+@keyframes floaty{50%{transform:translateY(-14px) rotate(-6deg)}}
+.spot{position:relative;width:min(320px,100%);background:#fff;color:#0a1e32;border-radius:20px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.45);animation:floaty 7s ease-in-out .9s infinite}
+.spotband{background:#0a1e32;color:#8fd3c7;font-weight:700;font-size:.85rem;padding:9px 16px;display:flex;align-items:center;gap:8px}
+.spotband::before{content:"";width:8px;height:8px;border-radius:50%;background:#8fd3c7;animation:blink 1.6s infinite}
+.spotbody{padding:18px 18px 14px}
+.spottitle{font-weight:700;font-size:1.05rem;line-height:1.65;min-height:3.3em;margin-bottom:12px}
+.spotmeta{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.spotprice{background:#8fd3c7;color:#071627;font-weight:700;border-radius:999px;padding:4px 14px;font-size:.95rem}
+.spotsec{color:#5a7184;font-size:.82rem}
+.spotbtn{width:100%;border:none;border-radius:12px;background:#0a1e32;color:#fff;font:inherit;font-weight:700;padding:11px;cursor:pointer;font-size:.95rem}
+.spotbtn:hover{background:#12314f}
+.spotdots{display:flex;gap:6px;justify-content:center;padding:0 0 14px}
+.spotdots i{width:7px;height:7px;border-radius:50%;background:#c8d8d4;transition:background .3s}
+.spotdots i.on{background:#0a1e32}
+.spot.swap .spottitle,.spot.swap .spotmeta{animation:bub .45s ease both}
 
 /* argyle strip */
 .argyle{height:24px;background:#0a1e32;position:relative;overflow:hidden}
@@ -120,6 +123,34 @@ h2.section.in{opacity:1;transform:none}
 @keyframes glow{50%{border-color:#8fd3c7;color:#8fd3c7}}
 .stats b{display:inline-block;min-width:1.2em}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== ask box (smart local search) ===== */
+.askband{max-width:1100px;margin:0 auto;padding:0 20px 42px}
+.askbox{background:rgba(255,255,255,.06);border:1.5px solid rgba(143,211,199,.35);border-radius:20px;padding:18px 20px}
+.askbox label{display:block;color:#8fd3c7;font-weight:700;margin-bottom:10px;font-size:1.02rem}
+.askrow{display:flex;gap:10px}
+.askrow input{flex:1;border:none;border-radius:14px;padding:14px 18px;font:inherit;font-size:1.05rem;background:#fff;color:#0a1e32;outline:none;min-width:0}
+.askrow input:focus{box-shadow:0 0 0 3px rgba(143,211,199,.5)}
+.askrow button{border:none;border-radius:14px;background:#8fd3c7;color:#071627;font:inherit;font-weight:700;padding:0 26px;cursor:pointer;font-size:1rem;min-height:50px;white-space:nowrap}
+.askrow button:hover{background:#a3e0d5}
+.askans{margin-top:14px}
+.bubble{background:#fff;color:#12263a;border-radius:16px;padding:13px 18px;line-height:1.9;font-size:.98rem;animation:bub .35s ease both;display:inline-block;max-width:100%}
+@keyframes bub{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8fd3c7;margin:0 2px;animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:.25}}
+.hits{display:grid;gap:10px;margin-top:10px}
+.hit{background:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;animation:bub .35s ease both}
+.hit b{color:#0a1e32;font-size:.95rem;flex:1;min-width:200px;line-height:1.6}
+.hp{background:#8fd3c7;color:#071627;font-weight:700;border-radius:999px;padding:3px 12px;font-size:.85rem}
+.hbtns{display:flex;gap:8px}
+.hview{border:2px solid #0a1e32;background:#0a1e32;color:#fff;border-radius:10px;padding:7px 16px;font:inherit;font-size:.85rem;cursor:pointer}
+.hsrc{border:2px solid #0a1e32;background:#fff;color:#0a1e32;border-radius:10px;padding:6px 15px;font-size:.85rem;text-decoration:none;font-weight:700}
+.hwa{display:inline-block;background:#25d366;color:#fff;font-weight:700;text-decoration:none;border-radius:12px;padding:12px 22px;animation:bub .35s ease both}
+.hint{color:#bcd6d1;font-size:.85rem;margin-top:8px}
+.card.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 4px #8fd3c7,0 10px 24px rgba(10,30,50,.13)}100%{box-shadow:0 2px 12px rgba(10,30,50,.07)}}
+@media(max-width:640px){.askrow button{padding:0 15px}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,6 +166,7 @@ h2.section.in{opacity:1;transform:none}
 <a href="#s2">المتاجر</a>
 <a href="#s3">أكواد خصم</a>
 <a href="#s4">صيدات</a>
+<a href="#ask">اسألنا</a>
 <a class="wanav" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D9%88%D8%B6%D9%83%D9%85" target="_blank" rel="noopener">اطلب واتساب</a>
 </nav>
 </div>
@@ -142,7 +174,7 @@ h2.section.in{opacity:1;transform:none}
 <div class="hero-inner">
 <div>
 <h1>كل عروض اليوم…<br><span class="mint">طيّحناها</span> لك في مكان واحد</h1>
-<p class="sub">عروض وتخفيضات وأكواد وصيدات أسعار، محدّثة كل صباح من مصادرها المباشرة، لجميع المناطق. اختر عرضك واطلبه في ثوانٍ.</p>
+<p class="sub">عروض وتخفيضات وأكواد وصيدات أسعار، محدّثة كل صباح من مصادرها المباشرة، لجميع المناطق. اختر عرضك في ثوانٍ، وما لقيته اطلبه من صاحب الموقع ويوفره لك.</p>
 <div class="badge">آخر تحديث: الأربعاء 9 ديسمبر 2026</div>
 <div class="cta-row">
 <a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%B9%D8%B1%D9%88%D8%B6%D9%83%D9%85" target="_blank" rel="noopener">اطلب عبر واتساب</a>
@@ -154,11 +186,24 @@ h2.section.in{opacity:1;transform:none}
 <div><b>8<span style="font-size:.9rem"> صباحاً</span></b><span>موعد التحديث اليومي</span></div>
 </div>
 </div>
-<div class="fan" id="fan">
-<div class="pcard back c1"><div class="pat"></div><div class="patb"></div></div>
-<div class="pcard c3"><span class="suit">♠</span><span class="lbl">صيدات الأسعار<br>قبل ما تطير</span><span class="suit" style="align-self:flex-end;transform:rotate(180deg)">♠</span></div>
-<div class="pcard c2"><span class="suit red">♥</span><span class="lbl">أكواد خصم<br>فعّالة ومجرّبة</span><span class="suit red" style="align-self:flex-end;transform:rotate(180deg)">♥</span></div>
-<button class="fanbtn" id="fanreplay" type="button">ارمِ الكروت مرة ثانية</button>
+<div class="spotwrap">
+<span class="ftag t1">%</span><span class="ftag t2">%</span><span class="ftag t3">%</span>
+<div class="spot" id="spot">
+<div class="spotband">عرض مميز من الموقع</div>
+<div class="spotbody">
+<div class="spottitle" id="spottitle"></div>
+<div class="spotmeta"><span class="spotprice" id="spotprice"></span><span class="spotsec" id="spotsec"></span></div>
+<button class="spotbtn" id="spotbtn" type="button">شوف العرض</button>
+</div>
+<div class="spotdots" id="spotdots"></div>
+</div>
+</div>
+</div>
+<div class="askband" id="ask">
+<div class="askbox">
+<label>✦ اسأل طيّحناها — وش تدور اليوم؟</label>
+<div class="askrow"><input id="askq" type="text" placeholder="اكتب المنتج أو العرض… مثل: زيت شل، عطر، قهوة"><button id="askgo" type="button">دُر لي</button></div>
+<div class="askans" id="askans" hidden></div>
 </div>
 </div>
 <div class="argyle"></div>
@@ -671,15 +716,41 @@ document.getElementById('q').addEventListener('input',e=>{
 (function(){
   var n=[...document.querySelectorAll('.card')].filter(c=>c.style.display!=='none').length;
   var so=document.getElementById('stat-offers'); if(so) so.textContent=n;
-  var fan=document.getElementById('fan'),btn=document.getElementById('fanreplay');
-  function deal(){fan.classList.remove('play');void fan.offsetWidth;fan.classList.add('play');}
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting){deal();io.disconnect();}});
-    },{threshold:0.35});
-    io.observe(fan);
-  }else{deal();}
-  if(btn){btn.addEventListener('click',deal);}
+  var spotEl=document.getElementById('spot');
+  if(spotEl){
+    var short=function(t){return t.replace(/\(.*?\)/g,'').replace('عرض خاص من صاحب الموقع','منتجاتنا').replace('عروض المتاجر الكبرى','المتاجر').replace('أكواد خصم وتطبيقات','أكواد خصم').replace('صيدات المنتجات','صيدات').trim();};
+    var feat=[];
+    document.querySelectorAll('h2.section').forEach(function(h){
+      var n=h.nextElementSibling;
+      while(n&&n.tagName!=='H2'&&n.tagName!=='FOOTER'){
+        var cs=n.querySelectorAll?n.querySelectorAll('.card'):[];
+        for(var i=0;i<cs.length;i++){if(cs[i].style.display!=='none'&&cs[i].querySelector('.price')){feat.push({el:cs[i],sec:short(h.textContent)});break;}}
+        n=n.nextElementSibling;
+      }
+    });
+    if(!feat.length){var anyc=document.querySelector('.card');if(anyc)feat=[{el:anyc,sec:''}];}
+    feat=feat.slice(0,3);
+    var dots=document.getElementById('spotdots'),si=0,spotTimer;
+    feat.forEach(function(_,k){var d=document.createElement('i');if(k===0)d.className='on';dots.appendChild(d);});
+    function showSpot(k){
+      si=k;var c=feat[k],h=c.el.querySelector('h3'),p=c.el.querySelector('.price');
+      document.getElementById('spottitle').textContent=(h?h.textContent.trim():c.el.textContent.trim()).slice(0,90);
+      var sp=document.getElementById('spotprice');
+      sp.textContent=p?p.textContent.trim():'عرض';sp.style.display='';
+      document.getElementById('spotsec').textContent=c.sec;
+      [...dots.children].forEach(function(d,j){d.className=j===k?'on':'';});
+      spotEl.classList.remove('swap');void spotEl.offsetWidth;spotEl.classList.add('swap');
+    }
+    showSpot(0);
+    if(feat.length>1){
+      spotTimer=setInterval(function(){showSpot((si+1)%feat.length);},4200);
+      spotEl.addEventListener('mouseenter',function(){clearInterval(spotTimer);});
+    }
+    document.getElementById('spotbtn').onclick=function(){
+      var c=feat[si].el;c.scrollIntoView({behavior:'smooth',block:'center'});
+      c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');
+    };
+  }
   if(so){var tg=n,st=null,dur=1000;
     requestAnimationFrame(function tick(t){if(st===null)st=t;var p=Math.min(1,(t-st)/dur),e=1-Math.pow(1-p,3);
       so.textContent=Math.round(tg*e);if(p<1)requestAnimationFrame(tick);});}
@@ -697,6 +768,59 @@ document.getElementById('q').addEventListener('input',e=>{
   }else{
     document.querySelectorAll('.card,h2.section').forEach(function(t){t.classList.add('in');});
   }
+})();
+</script>
+<script>
+(function(){
+  var inp=document.getElementById('askq'),btn=document.getElementById('askgo'),ans=document.getElementById('askans');
+  if(!inp||!btn||!ans)return;
+  function norm(t){return (t||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\u0600-\u06FFa-z0-9%\s]/g,' ').replace(/\s+/g,' ').trim();}
+  var stop=' في من علي الي الا عن ما وش اي او يا ابي ابغي ابغى اريد عندكم عندك كم بكم سعر اسعار عرض عروض تخفيض تخفيضات خصم هلا مرحبا لو سمحت ممكن هذا هذي ذي حق حقي لي انا و ب ال ذا دور ادور الاقي القي موجود متوفر '.split(' ');
+  var cards=[...document.querySelectorAll('.card')].map(function(c){
+    var h=c.querySelector('h3');
+    var src=c.querySelector('a[href]');
+    var price=c.querySelector('.price');
+    return {el:c,title:h?h.textContent.trim():c.textContent.slice(0,80),titleN:norm(h?h.textContent:''),body:norm(c.textContent),price:price?price.textContent.trim():'',href:src?src.href:''};
+  });
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
+  function go(){
+    var raw=inp.value.trim();
+    if(!raw){inp.focus();return;}
+    var q=norm(raw).split(' ').filter(function(w){return w&&stop.indexOf(w)<0;});
+    ans.hidden=false;
+    if(!q.length){ans.innerHTML='<div class="bubble">اكتب اسم المنتج أو العرض اللي تدوره.</div>';return;}
+    ans.innerHTML='<div class="bubble"><span class="dots"><i></i><i></i><i></i></span></div>';
+    setTimeout(function(){
+      var strong=cards.filter(function(c){return q.every(function(w){return c.body.indexOf(w)>-1;});});
+      var res=strong.slice(0,4);
+      if(!res.length){
+        var scored=cards.map(function(c){var sc=0;q.forEach(function(w){if(c.titleN.indexOf(w)>-1)sc+=3;else if(c.body.indexOf(w)>-1)sc+=1;});return {c:c,s:sc};})
+          .filter(function(x){return x.s>0;}).sort(function(a,b){return b.s-a.s;});
+        if(scored.length&&scored[0].s>=Math.min(3,q.length))res=scored.slice(0,4).map(function(x){return x.c;});
+      }
+      if(res.length){
+        ans.innerHTML='<div class="bubble">موجود! هذي أقرب العروض لطلبك «'+esc(raw)+'»:</div><div class="hits"></div>';
+        var hits=ans.querySelector('.hits');
+        res.forEach(function(c){
+          var d=document.createElement('div');d.className='hit';
+          d.innerHTML='<b>'+esc(c.title.slice(0,90))+'</b>'+(c.price?'<span class="hp">'+esc(c.price)+'</span>':'')+'<span class="hbtns"></span>';
+          var bs=d.querySelector('.hbtns');
+          var v=document.createElement('button');v.className='hview';v.type='button';v.textContent='شوف العرض';
+          v.onclick=function(){c.el.scrollIntoView({behavior:'smooth',block:'center'});c.el.classList.remove('flash');void c.el.offsetWidth;c.el.classList.add('flash');};
+          bs.appendChild(v);
+          if(c.href){var a=document.createElement('a');a.className='hsrc';a.href=c.href;a.target='_blank';a.rel='noopener';a.textContent='المصدر';bs.appendChild(a);}
+          hits.appendChild(d);
+        });
+      }else{
+        var wa='https://wa.me/966506037875?text='+encodeURIComponent('أبي أطلب: '+raw);
+        ans.innerHTML='<div class="bubble">«'+esc(raw)+'» ما هو موجود بالعروض الحالية.<br>لا تشيل هم، صاحب الموقع يوفره لك بسعر إن شاء الله:</div>'
+          +'<div class="hits"><a class="hwa" href="'+wa+'" target="_blank" rel="noopener">اطلبه عبر واتساب 0506037875</a></div>'
+          +'<div class="hint">أو جرّب كلمة أبسط، مثل: زيت، عطر، قهوة</div>';
+      }
+    },650);
+  }
+  btn.addEventListener('click',go);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter')go();});
 })();
 </script>
 </body>
