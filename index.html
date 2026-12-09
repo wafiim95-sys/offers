@@ -100,6 +100,26 @@ h2.section{color:#0a1e32;border-right:5px solid #8fd3c7;padding-right:12px;margi
 .orderbar .btn.call{background:#fff;color:#0a1e32;border:none}
 footer{text-align:center;color:#7c8a99;font-size:.85rem;padding:24px}
 @media(max-width:640px){.cta-row{flex-wrap:nowrap}.cta-row .btn{padding:10px 14px;font-size:.92rem;min-height:42px}.howto{display:none}}
+
+/* ===== motion polish ===== */
+.hero h1,.hero .sub,.hero .badge,.hero .cta-row,.hero .stats{animation:rise .7s cubic-bezier(.2,.7,.3,1) both}
+.hero .sub{animation-delay:.08s}
+.hero .badge{animation-delay:.16s}
+.hero .cta-row{animation-delay:.24s}
+.hero .stats{animation-delay:.34s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.topnav{animation:drop .5s ease both}
+@keyframes drop{from{transform:translateY(-100%)}to{transform:none}}
+.card{opacity:0;transform:translateY(22px);transition:opacity .45s ease,transform .35s ease,box-shadow .18s ease}
+.card.in{opacity:1;transform:none}
+h2.section{opacity:0;transform:translateX(26px);transition:opacity .5s ease,transform .5s ease}
+h2.section.in{opacity:1;transform:none}
+.argyle::before{animation:drift 22s linear infinite}
+@keyframes drift{to{background-position:30px 30px}}
+.fanbtn{animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{50%{border-color:#8fd3c7;color:#8fd3c7}}
+.stats b{display:inline-block;min-width:1.2em}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -134,7 +154,7 @@ footer{text-align:center;color:#7c8a99;font-size:.85rem;padding:24px}
 <div><b>8<span style="font-size:.9rem"> صباحاً</span></b><span>موعد التحديث اليومي</span></div>
 </div>
 </div>
-<div class="fan play" id="fan">
+<div class="fan" id="fan">
 <div class="pcard back c1"><div class="pat"></div><div class="patb"></div></div>
 <div class="pcard c3"><span class="suit">♠</span><span class="lbl">صيدات الأسعار<br>قبل ما تطير</span><span class="suit" style="align-self:flex-end;transform:rotate(180deg)">♠</span></div>
 <div class="pcard c2"><span class="suit red">♥</span><span class="lbl">أكواد خصم<br>فعّالة ومجرّبة</span><span class="suit red" style="align-self:flex-end;transform:rotate(180deg)">♥</span></div>
@@ -650,9 +670,33 @@ document.getElementById('q').addEventListener('input',e=>{
 <script>
 (function(){
   var n=[...document.querySelectorAll('.card')].filter(c=>c.style.display!=='none').length;
-  var el=document.getElementById('stat-offers'); if(el) el.textContent=n;
+  var so=document.getElementById('stat-offers'); if(so) so.textContent=n;
   var fan=document.getElementById('fan'),btn=document.getElementById('fanreplay');
-  if(btn){btn.addEventListener('click',function(){fan.classList.remove('play');void fan.offsetWidth;fan.classList.add('play');});}
+  function deal(){fan.classList.remove('play');void fan.offsetWidth;fan.classList.add('play');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){deal();io.disconnect();}});
+    },{threshold:0.35});
+    io.observe(fan);
+  }else{deal();}
+  if(btn){btn.addEventListener('click',deal);}
+  if(so){var tg=n,st=null,dur=1000;
+    requestAnimationFrame(function tick(t){if(st===null)st=t;var p=Math.min(1,(t-st)/dur),e=1-Math.pow(1-p,3);
+      so.textContent=Math.round(tg*e);if(p<1)requestAnimationFrame(tick);});}
+  if('IntersectionObserver' in window){
+    var ro=new IntersectionObserver(function(es){
+      es.forEach(function(en){if(en.isIntersecting){var t=en.target;
+        t.style.transitionDelay=(t.getAttribute('data-d')||0)+'ms';
+        t.classList.add('in');ro.unobserve(t);}});
+    },{threshold:0.1,rootMargin:'0px 0px -5% 0px'});
+    document.querySelectorAll('.card,h2.section').forEach(function(t){
+      var sib=[...t.parentElement.children].filter(x=>x.classList&&x.classList.contains('card'));
+      t.setAttribute('data-d',(sib.indexOf(t)%3)*70);
+      ro.observe(t);
+    });
+  }else{
+    document.querySelectorAll('.card,h2.section').forEach(function(t){t.classList.add('in');});
+  }
 })();
 </script>
 </body>
