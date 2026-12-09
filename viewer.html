@@ -34,8 +34,9 @@
   #bar button.ghost{background:transparent;color:#9fe8d4;border:1px solid rgba(159,232,212,.55)}
   footer{text-align:center;color:#7fa39a;font-size:12px;padding-bottom:26px}
   .embed body{min-height:auto;overflow:hidden}
-  .embed #stage{height:calc(100vh - 82px);margin-top:8px;width:calc(100vw - 12px)}
-  .embed #bar{margin:8px auto 4px}
+  .embed #stage{height:calc(100vh - 12px);margin-top:6px;width:calc(100vw - 12px)}
+  .embed #bar{position:fixed;bottom:10px;left:0;right:0;margin:0 auto;z-index:5;gap:6px;pointer-events:none}
+  .embed #bar button{pointer-events:auto;padding:7px 13px;font-size:12px}
   .embed #hint{display:none}
 </style>
 </head>
