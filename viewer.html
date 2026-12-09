@@ -176,6 +176,7 @@ const lines=anchors.map((a,i)=>{
 const bSlide=document.getElementById('bSlide');
 const bRot=document.getElementById('bRot');
 let slideTarget=CLOSED, isOpen=false, rotOn=true;
+if(location.search.indexOf('embed')>=0){rotOn=false;controls.autoRotate=false;bRot.textContent='تشغيل الدوران التلقائي';}
 bSlide.onclick=()=>{isOpen=!isOpen;slideTarget=isOpen?OPEN:CLOSED;bSlide.textContent=isOpen?'إغلاق الغطاء':'فتح الغطاء';};
 const bLbl=document.getElementById('bLbl');
 let lblOn=false;
