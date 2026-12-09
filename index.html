@@ -786,7 +786,7 @@ document.getElementById('q').addEventListener('input',e=>{
     var price=c.querySelector('.price');
     return {el:c,title:h?h.textContent.trim():c.textContent.slice(0,80),titleN:norm(h?h.textContent:''),body:norm(c.textContent),price:price?price.textContent.trim():'',href:src?src.href:''};
   });
-  function has(t,w){return new RegExp('(^|[^\\u0600-\\u06FFa-z0-9%])'+w).test(t);}
+  function has(t,w){var tail=/^[0-9]+$/.test(w)?'(?![0-9])':'';return new RegExp('(^|[^\\u0600-\\u06FFa-z0-9%])'+w+tail).test(t);}
   function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
   function go(){
     var raw=inp.value.trim();
@@ -796,12 +796,14 @@ document.getElementById('q').addEventListener('input',e=>{
     if(!q.length){ans.innerHTML='<div class="bubble">اكتب اسم المنتج أو العرض اللي تدوره.</div>';return;}
     ans.innerHTML='<div class="bubble"><span class="dots"><i></i><i></i><i></i></span></div>';
     setTimeout(function(){
-      var strong=cards.filter(function(c){return q.every(function(w){return has(c.body,w);});});
+      var qa=q.filter(function(w){return /[\u0600-\u06FFa-z]/.test(w);});
+      var req=qa.length?qa:q;
+      var strong=cards.filter(function(c){return req.every(function(w){return has(c.body,w);});});
       var res=strong.slice(0,4);
-      if(!res.length){
-        var scored=cards.map(function(c){var sc=0;q.forEach(function(w){if(has(c.titleN,w))sc+=3;else if(has(c.body,w))sc+=1;});return {c:c,s:sc};})
-          .filter(function(x){return x.s>0;}).sort(function(a,b){return b.s-a.s;});
-        if(scored.length&&scored[0].s>=Math.min(3,q.length))res=scored.slice(0,4).map(function(x){return x.c;});
+      if(!res.length&&qa.length){
+        var scored=cards.map(function(c){var sc=0,ah=0;q.forEach(function(w){var isA=/[\u0600-\u06FFa-z]/.test(w);if(has(c.titleN,w)){sc+=3;if(isA)ah++;}else if(has(c.body,w)){sc+=1;if(isA)ah++;}});return {c:c,s:sc,ah:ah};})
+          .filter(function(x){return x.ah>0;}).sort(function(a,b){return b.s-a.s;});
+        if(scored.length)res=scored.slice(0,4).map(function(x){return x.c;});
       }
       if(res.length){
         ans.innerHTML='<div class="bubble">موجود! هذي أقرب العروض لطلبك «'+esc(raw)+'»:</div><div class="hits"></div>';
