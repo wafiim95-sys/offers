@@ -826,7 +826,7 @@ document.getElementById('q').addEventListener('input',e=>{
   if(!inp||!btn||!ans)return;
   function norm(t){return (t||'').toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^\u0600-\u06FFa-z0-9%\s]/g,' ').replace(/\s+/g,' ').trim();}
   function has(t,w){var tail=/^[0-9]+$/.test(w)?'(?![0-9])':'';return new RegExp('(^|[^\\u0600-\\u06FFa-z0-9%])'+w+tail).test(t);}
-  var stop=' في من علي الي الا عن ما وش اي او يا ابي ابغي ابغى اريد عندكم عندك كم بكم سعر اسعار عرض عروض تخفيض تخفيضات خصم هلا مرحبا لو سمحت ممكن هذا هذي ذي حق حقي لي انا و ب ال ذا دور ادور الاقي القي موجود متوفر '.split(' ');
+  var stop=' في من علي الي الا عن ما وش اي او يا ابي ابغي ابغى اريد عندكم عندك كم بكم سعر اسعار عرض عروض تخفيض تخفيضات خصم هلا مرحبا لو سمحت ممكن هذا هذي ذي حق حقي لي انا و ب ال ذا دور ادور الاقي القي موجود متوفر ريال ريالات ميزانيه ميزانيتي بميزانيه بحدود تقريبا تقريبي حدود '.split(' ');
   var cards=[...document.querySelectorAll('.card')].filter(function(c){return c.style.display!=='none';}).map(function(c){
     var h=c.querySelector('h3');
     var src=c.querySelector('a[href]');
