@@ -75,6 +75,7 @@ const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(38,1,.1,200);
 camera.position.set(4,15,36);
 
+const _spc=Element.prototype.setPointerCapture;renderer.domElement.setPointerCapture=function(id){try{_spc.call(this,id);}catch(e){}};
 const controls=new OrbitControls(camera,renderer.domElement);
 controls.enableDamping=true;controls.dampingFactor=.08;
 controls.minDistance=18;controls.maxDistance=60;
@@ -106,7 +107,7 @@ const model=new THREE.Group();
 
 // القاعدة: مستطيل مستدير بفتحة كاميرا
 const baseShape=rr(30,12,5.5);
-baseShape.holes.push(oval(4,0,3.3,3.3));
+baseShape.holes.push(oval(3.5,0,3.3,3.3));
 const base=new THREE.Mesh(
   new THREE.ExtrudeGeometry(baseShape,{depth:.8,bevelEnabled:true,bevelThickness:.15,bevelSize:.15,bevelSegments:3,curveSegments:56}),
   matBase);
@@ -116,28 +117,28 @@ model.add(base);
 const rimShape=new THREE.Shape();rimShape.absarc(0,0,3.75,0,Math.PI*2,false);
 rimShape.holes.push(oval(0,0,3.3,3.3));
 const rim=new THREE.Mesh(new THREE.ExtrudeGeometry(rimShape,{depth:.22,bevelEnabled:false,curveSegments:56}),matInner);
-rim.position.set(4,0,.8);model.add(rim);
+rim.position.set(3.5,0,.8);model.add(rim);
 
 // الغطاء المنزلق
-const slShape=rr(14,9.2,4.4);
-slShape.holes.push(oval(-2.5,0,3.0,3.0));
+const slShape=rr(13,9.2,4.4);
+slShape.holes.push(oval(-4.5,0,3.0,3.0));
 const slider=new THREE.Mesh(
   new THREE.ExtrudeGeometry(slShape,{depth:.55,bevelEnabled:true,bevelThickness:.12,bevelSize:.12,bevelSegments:3,curveSegments:56}),
   matSlider);
-const CLOSED=-4, OPEN=6.5;
+const CLOSED=1.0, OPEN=8.0;
 slider.position.set(CLOSED,0,.97);
 model.add(slider);
 
 // نتوء الإصبع على الغطاء
 const grip=new THREE.Mesh(new THREE.SphereGeometry(1.05,24,16),matAccent);
-grip.scale.set(1.7,1.05,.62);grip.position.set(2.6,0,.62);
+grip.scale.set(1.7,1.05,.62);grip.position.set(3.2,0,.62);
 slider.add(grip);
 
 // طبقة اللاصق في الخلف
 const ringShape=new THREE.Shape();ringShape.absarc(0,0,5.6,0,Math.PI*2,false);
 ringShape.holes.push(oval(0,0,3.45,3.45));
 const ring=new THREE.Mesh(new THREE.ExtrudeGeometry(ringShape,{depth:.2,bevelEnabled:false,curveSegments:56}),matGlue);
-ring.position.set(4,0,-.2);
+ring.position.set(3.5,0,-.2);
 model.add(ring);
 
 model.rotation.x=-.3;model.rotation.y=.55;
@@ -147,7 +148,7 @@ scene.add(model);
 function anchor(parent,x,y,z){const o=new THREE.Object3D();o.position.set(x,y,z);parent.add(o);return o;}
 const anchors=[
   {el:document.getElementById('lb0'),o:anchor(slider,0,4.6,.8)},
-  {el:document.getElementById('lb1'),o:anchor(model,4,0,1.35)},
+  {el:document.getElementById('lb1'),o:anchor(model,3.5,0,1.35)},
   {el:document.getElementById('lb2'),o:anchor(model,15.2,0,.45)},
   {el:document.getElementById('lb3'),o:anchor(ring,0,-5.4,-.1)}
 ];
