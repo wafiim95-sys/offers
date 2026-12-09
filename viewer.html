@@ -233,8 +233,10 @@ function updateLines(){
     a.el.style.opacity=behind?.35:1;
   });
 }
+let _lw=0,_lh=0;
 function loop(){
   requestAnimationFrame(loop);
+  if(stage.clientWidth!==_lw||stage.clientHeight!==_lh){_lw=stage.clientWidth;_lh=stage.clientHeight;resize();}
   controls.update();
   slider.position.x+=(slideTarget-slider.position.x)*.14;
   updateLines();
