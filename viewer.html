@@ -67,6 +67,11 @@ const errBox=document.getElementById('err');
 window.addEventListener('error',e=>{errBox.style.display='block';errBox.textContent='ERR: '+e.message;});
 window.addEventListener('unhandledrejection',e=>{errBox.style.display='block';errBox.textContent='ERR: '+((e.reason&&e.reason.message)||e.reason);});
 
+// وضع التضمين داخل الموقع: إخفاء الترويسة والتذييل
+if(location.search.indexOf('embed')>=0){
+  document.querySelector('header').style.display='none';
+  document.querySelector('footer').style.display='none';
+}
 const stage=document.getElementById('stage');
 const svg=document.getElementById('lines');
 const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,alpha:true});
