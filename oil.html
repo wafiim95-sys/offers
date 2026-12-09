@@ -94,7 +94,7 @@ const d3=new THREE.DirectionalLight(0xffe9b0,.6);d3.position.set(-8,18,10);scene
 /* ---------- bottle profile (Shell Helix 1L) ---------- */
 const H=21;                 // total height
 /* silhouette measured from the real HX5 1L bottle photo: [y, half-width] pairs */
-const PROF=[[0,5.32],[0.5,5.38],[1.5,5.47],[3,5.57],[6,5.66],[9,5.72],[12,5.75],[14,5.75],[15.5,5.72],[16,5.62],[16.8,5.32],[17.6,4.72],[18.3,4.05],[18.9,3.25],[19.4,2.45],[19.8,2.00],[20.4,1.94],[21,1.92]];
+const PROF=[[0,6.2],[0.5,6.35],[1.5,6.45],[3,6.35],[6,6.44],[9,6.51],[12,6.55],[14,6.55],[15.5,6.51],[16,6.40],[16.8,6.13],[17.6,5.80],[18.3,5.30],[18.9,4.60],[19.4,4.00],[19.8,3.55],[20.4,2.60],[21,2.35]];
 function profileR(y){       // radius at height y (smooth interpolation of the measured silhouette)
   if(y<=PROF[0][0])return PROF[0][1];
   for(let i=1;i<PROF.length;i++){
@@ -105,14 +105,14 @@ function profileR(y){       // radius at height y (smooth interpolation of the m
   }
   return PROF[PROF.length-1][1];
 }
-const FLAT=0.63;            // flattening on z (flat front/back)
+const FLAT=0.60;            // flattening on z (flat front/back)
 function bottlePoint(u,v,target){
   const th=u*Math.PI*2, y=v*H, r=profileR(y);
   target.set(r*Math.cos(th), y, r*Math.sin(th)*FLAT);
 }
 const bodyGeo=new ParametricGeometry(bottlePoint,64,40);
 
-const matBottle=new THREE.MeshPhysicalMaterial({color:0xffc61a,roughness:.32,metalness:0,clearcoat:.7,clearcoatRoughness:.25,transparent:true,opacity:.9,side:THREE.DoubleSide});
+const matBottle=new THREE.MeshPhysicalMaterial({color:0xffc61a,roughness:.32,metalness:0,clearcoat:.7,clearcoatRoughness:.25,transparent:true,opacity:.94,side:THREE.DoubleSide});
 const bottle=new THREE.Mesh(bodyGeo,matBottle);
 
 const model=new THREE.Group();
@@ -128,7 +128,7 @@ const oil=new THREE.Mesh(new ParametricGeometry(oilPoint,40,24),
 model.add(oil);
 
 /* bottom cap (close the base) */
-const base=new THREE.Mesh(new THREE.CircleGeometry(5.25,40),
+const base=new THREE.Mesh(new THREE.CircleGeometry(6.2,40),
   new THREE.MeshPhysicalMaterial({color:0xe0a800,roughness:.5}));
 base.rotation.x=-Math.PI/2;base.position.y=0.02;base.scale.set(1,FLAT,1);
 model.add(base);
@@ -147,10 +147,10 @@ function mkTex(b64){const t=texLoader.load('data:image/jpeg;base64,'+b64);t.colo
 const labelTex=mkTex(LABEL_B64), labelTexB=mkTex(LABEL_B64B);
 function makeLabel(sign){
   // real label artwork from the owner's own bottle photos (front and back)
-  const Rc=14, arc=sign>0?0.61:0.42, h=sign>0?12.8:9.0, cy=sign>0?7.6:8.2;
+  const Rc=21, arc=sign>0?0.54:0.36, h=sign>0?15.4:13.0, cy=sign>0?9.6:10.0;
   const g=new THREE.CylinderGeometry(Rc,Rc,h,24,1,true,-arc/2,arc);
   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({map:sign>0?labelTex:labelTexB,roughness:.42,metalness:0,transparent:true,polygonOffset:true,polygonOffsetFactor:-1}));
-  m.position.set(0,cy,-sign*(Rc-3.59));
+  m.position.set(0,cy,-sign*(Rc-3.95));
   if(sign<0){m.rotation.y=Math.PI;}
   return m;
 }
@@ -200,8 +200,8 @@ model.add(stripG);
 }
 
 /* base rings (visible on the real bottle's lower body) */
-for(let i=0;i<4;i++){
-  const y=0.30+i*0.30, rr=profileR(y)+0.015;
+for(let i=0;i<2;i++){
+  const y=0.28+i*0.42, rr=profileR(y)+0.012;
   const ringB=new THREE.Mesh(new THREE.TorusGeometry(rr,0.07,8,48),
     new THREE.MeshStandardMaterial({color:0xeeb200,roughness:.4}));
   ringB.rotation.x=Math.PI/2;ringB.scale.set(1,FLAT,1);ringB.position.y=y;
@@ -222,16 +222,16 @@ function ridgeTexture(){
   return t;
 }
 const capG=new THREE.Group();
-const cap=new THREE.Mesh(new THREE.CylinderGeometry(1.40,1.40,2.1,36),
+const cap=new THREE.Mesh(new THREE.CylinderGeometry(2.14,2.17,3.6,36),
   new THREE.MeshPhysicalMaterial({map:ridgeTexture(),roughness:.4,clearcoat:.5}));
 capG.add(cap);
-const capTop=new THREE.Mesh(new THREE.CylinderGeometry(1.40,1.34,0.25,36),
+const capTop=new THREE.Mesh(new THREE.CylinderGeometry(2.14,2.06,0.3,36),
   new THREE.MeshPhysicalMaterial({color:0xffb400,roughness:.35,clearcoat:.6}));
-capTop.position.y=1.18;capG.add(capTop);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(1.93,.16,10,36),
+capTop.position.y=1.95;capG.add(capTop);
+const ring=new THREE.Mesh(new THREE.TorusGeometry(2.16,.18,10,36),
   new THREE.MeshPhysicalMaterial({color:0xe8a800,roughness:.45}));
-ring.rotation.x=Math.PI/2;ring.position.y=-1.25;capG.add(ring);
-const CAP_CLOSED=new THREE.Vector3(0,22.15,0);
+ring.rotation.x=Math.PI/2;ring.position.y=-1.78;capG.add(ring);
+const CAP_CLOSED=new THREE.Vector3(0,22.95,0);
 const CAP_OPEN=new THREE.Vector3(7.5,17.5,3.5);
 capG.position.copy(CAP_CLOSED);
 model.add(capG);
@@ -421,6 +421,23 @@ function loop(){
 }
 loop();
 
+var qs=new URLSearchParams(location.search);
+if(qs.get('yaw')!==null){controls.autoRotate=false;pourG.rotation.y=parseFloat(qs.get('yaw'))||0;}
+if(qs.get('clean')){
+  document.querySelector('header').style.display='none';
+  document.getElementById('bar').style.display='none';
+  document.querySelector('footer').style.display='none';
+  document.getElementById('hint').style.display='none';
+  var st=document.getElementById('stage');
+  st.style.width='100vw';st.style.height='100vh';st.style.margin='0';st.style.borderRadius='0';
+  camera.position.set(0,11,40);controls.target.set(0,11.5,0);controls.update();
+}
+if(qs.get('sil')){
+  scene.background=new THREE.Color(0x000000);
+  ground.visible=false;pool.visible=false;rings.forEach(R=>{R.m.visible=false;});
+  var silMat=new THREE.MeshBasicMaterial({color:0xffffff});
+  pourG.traverse(o=>{if(o.isMesh)o.material=silMat;});
+}
 window.__m={
   setYaw:(y)=>{controls.autoRotate=false;rotOn=false;pourG.rotation.y=y;},
   getYaw:()=>pourG.rotation.y,
