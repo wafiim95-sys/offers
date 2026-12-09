@@ -1035,22 +1035,68 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
 </script>
 <script>
 (function(){
- // دمج المعاينة ثلاثية الأبعاد: منتج غطاء الكاميرا يعرض المجسم التفاعلي أولاً
+ // دمج المعاينة ثلاثية الأبعاد + منتجات صندوق تحديد السعر
  var view=document.getElementById('pkview');
  if(!view)return;
  var SRC='viewer.html?embed=1';
+ var go=document.getElementById('pkgo');
+ var price=document.getElementById('pkcustom');
+ var prod=document.getElementById('pkprod');
+ var mySel=null;
+ function wa(name){
+  var pr=(price.value&&+price.value>0)?(' بـ'+(+price.value)+' ريال'):'';
+  go.href='https://wa.me/966506037875?text='+encodeURIComponent('السلام عليكم، أبغى أطلب '+name+pr);
+ }
  function show3d(){
   view.style.display='block';
   if(!view.querySelector('iframe')){
    view.innerHTML='<iframe src="'+SRC+'" style="width:100%;height:min(74vh,560px);min-height:440px;border:0;border-radius:12px;display:block" loading="lazy" title="معاينة ثلاثية الأبعاد للمنتج"></iframe>';
   }
  }
+ var EXTRA=[
+   {name:"إسفنج تنظيف مطبخ (15 حبة)",specs:["وجهان: تنظيف وفرك", "مضاد لخدش الأواني", "للمطبخ والأطباق"]},
+   {name:"جوارب رجالية كاجوال (5 أزواج)",specs:["خفيفة وجيدة التهوية", "مقاس 36-44"]},
+   {name:"مكبس ثوم ستانلس ستيل",specs:["للثوم والزنجبيل والبهارات", "سهل التنظيف"]},
+   {name:"جوارب نسائية قصيرة (5 أزواج)",specs:["قطن مانع للانزلاق", "5 ألوان"]},
+   {name:"أكياس زبالة برباط (36 حبة)",specs:["مقاومة للتسريب", "إغلاق برباط سهل", "أسود"]},
+   {name:"سلك تنظيف بالوعات مرن",specs:["للمغسلة والبانيو والدش", "يزيل الشعر والانسداد"]},
+   {name:"أكياس زبالة (100 حبة / 5 رولات)",specs:["محكمة ضد التسريب", "أزرق"]},
+   {name:"رؤوس مفك فيليبس (10 قطع)",specs:["مغناطيسية مضادة للانزلاق", "25مم، للدريل الكهربائي"]},
+   {name:"سكينة تقطيع مموّجة (كرينكل)",specs:["ستانلس حاد", "تقطيع مموّج للبطاطس والخضار"]},
+   {name:"بخاخ زيت 2 في 1 (470 مل)",specs:["زجاج فاخر", "رذاذ أو سكب", "للقلاية الهوائية والطبخ"]},
+   {name:"فتاحة علب وقوارير 2 في 1",specs:["ستانلس ستيل", "مقبض مانع للانزلاق"]},
+   {name:"فرشاة تنظيف نظارات ميني",specs:["بوجهين للعدسات", "صغيرة ومحمولة"]},
+   {name:"قطاعة خضار وفواكه متعددة",specs:["ستانلس متين", "للموز والخيار والنقانق"]},
+   {name:"ملين أقمشة كومفورت مركّز (1.4 لتر)",specs:["زنبق ومسك وكراميل", "نعومة وثبات رائحة"]},
+   {name:"زيت شل هيلكس HX5 10W-30 (كرتون 12 × 1 لتر)",specs:["زيت محرك أصلي", "كرتون كامل للتوفير"]},
+   {name:"كيبل Type-C إلى Type-C (60 واط)",specs:["شحن سريع 60W", "مجدول ومتين"]},
+   {name:"فتاحة قوارير وعلب مغناطيسية",specs:["متعددة الاستخدام", "تثبت على الثلاجة"]}
+ ];
+ var box=document.getElementById('pkprods');
+ if(box){box.style.flexWrap='wrap';}
+ EXTRA.forEach(function(p){
+  var b=document.createElement('button');
+  b.className='pkchip';b.type='button';b.textContent=p.name;
+  b.addEventListener('click',function(){
+   document.querySelectorAll('#pkprods .pkchip').forEach(function(x){x.classList.remove('on');});
+   b.classList.add('on');
+   mySel=p.name;
+   prod.style.display='none';
+   price.value='';
+   view.style.display='block';
+   view.innerHTML='<div style="width:100%"><div style="font-weight:800;color:#eaf6f2;margin-bottom:6px">'+p.name+'</div><ul style="margin:0;padding:0 18px 0 0;color:#b9d2cc;font-size:.88rem;line-height:1.9">'+p.specs.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul></div>';
+   wa(p.name);
+  });
+  box.appendChild(b);
+ });
  document.querySelectorAll('#pkprods .pkchip').forEach(function(b){
   b.addEventListener('click',function(){
+   mySel=null;
    if(b.getAttribute('data-i')==='1'){show3d();}
    else if(view.querySelector('iframe')){view.innerHTML='<img id="pkimg" alt="صورة المنتج"><p id="pkdesc"></p>';}
   });
  });
+ price.addEventListener('input',function(){if(mySel)wa(mySel);});
 })();
 </script>
 </body>
