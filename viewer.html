@@ -126,11 +126,10 @@ rim.position.set(3.5,0,.8);model.add(rim);
 
 // الغطاء المنزلق
 const slShape=rr(13,9.2,4.4);
-slShape.holes.push(oval(-4.5,0,3.0,3.0));
 const slider=new THREE.Mesh(
   new THREE.ExtrudeGeometry(slShape,{depth:.55,bevelEnabled:true,bevelThickness:.12,bevelSize:.12,bevelSegments:3,curveSegments:56}),
   matSlider);
-const CLOSED=1.0, OPEN=8.0;
+const CLOSED=5.0, OPEN=-7.5;
 slider.position.set(CLOSED,0,.97);
 model.add(slider);
 
