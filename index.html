@@ -728,6 +728,10 @@ document.getElementById('q').addEventListener('input',e=>{
         n=n.nextElementSibling;
       }
     });
+    if(feat.length<3){
+      var extra=[...document.querySelectorAll('.card')].filter(function(c){return c.style.display!=='none'&&c.querySelector('.price')&&!feat.some(function(f){return f.el===c;});});
+      extra.slice(0,3-feat.length).forEach(function(c){feat.push({el:c,sec:'منتجاتنا'});});
+    }
     if(!feat.length){var anyc=document.querySelector('.card');if(anyc)feat=[{el:anyc,sec:''}];}
     feat=feat.slice(0,3);
     var dots=document.getElementById('spotdots'),si=0,spotTimer;
@@ -782,6 +786,7 @@ document.getElementById('q').addEventListener('input',e=>{
     var price=c.querySelector('.price');
     return {el:c,title:h?h.textContent.trim():c.textContent.slice(0,80),titleN:norm(h?h.textContent:''),body:norm(c.textContent),price:price?price.textContent.trim():'',href:src?src.href:''};
   });
+  function has(t,w){return new RegExp('(^|[^\\u0600-\\u06FFa-z0-9%])'+w).test(t);}
   function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;}
   function go(){
     var raw=inp.value.trim();
@@ -791,10 +796,10 @@ document.getElementById('q').addEventListener('input',e=>{
     if(!q.length){ans.innerHTML='<div class="bubble">اكتب اسم المنتج أو العرض اللي تدوره.</div>';return;}
     ans.innerHTML='<div class="bubble"><span class="dots"><i></i><i></i><i></i></span></div>';
     setTimeout(function(){
-      var strong=cards.filter(function(c){return q.every(function(w){return c.body.indexOf(w)>-1;});});
+      var strong=cards.filter(function(c){return q.every(function(w){return has(c.body,w);});});
       var res=strong.slice(0,4);
       if(!res.length){
-        var scored=cards.map(function(c){var sc=0;q.forEach(function(w){if(c.titleN.indexOf(w)>-1)sc+=3;else if(c.body.indexOf(w)>-1)sc+=1;});return {c:c,s:sc};})
+        var scored=cards.map(function(c){var sc=0;q.forEach(function(w){if(has(c.titleN,w))sc+=3;else if(has(c.body,w))sc+=1;});return {c:c,s:sc};})
           .filter(function(x){return x.s>0;}).sort(function(a,b){return b.s-a.s;});
         if(scored.length&&scored[0].s>=Math.min(3,q.length))res=scored.slice(0,4).map(function(x){return x.c;});
       }
