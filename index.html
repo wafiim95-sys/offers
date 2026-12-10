@@ -133,10 +133,10 @@ h2.section.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* ===== ask box (smart local search) ===== */
-.askband{max-width:1100px;margin:0 auto;padding:0 20px 42px}
-.askbox{background:rgba(255,255,255,.06);border:1.5px solid rgba(143,211,199,.35);border-radius:20px;padding:18px 20px}
-.askbox label{display:block;color:#8fd3c7;font-weight:700;margin-bottom:6px;font-size:1.02rem}
-.asksub{color:#b9d2cc;font-size:.9rem;margin:0 0 12px;line-height:1.9}
+.askband{max-width:1100px;margin:64px auto 0;padding:26px 20px 46px;border-top:2px dashed rgba(10,30,50,.28)}
+.askbox{background:linear-gradient(160deg,#0d2540 0%,#071627 100%);border:2.5px solid #8fd3c7;border-radius:22px;padding:22px 22px;box-shadow:0 14px 36px rgba(6,18,33,.35)}
+.askbox label{display:block;color:#8fd3c7;font-weight:800;margin-bottom:8px;font-size:1.22rem}
+.asksub{color:#d7ebe6;font-size:.95rem;margin:0 0 14px;line-height:1.9}
 .askrow{display:flex;gap:10px}
 .askrow input{flex:1;border:none;border-radius:14px;padding:14px 18px;font:inherit;font-size:1.05rem;background:#fff;color:#0a1e32;outline:none;min-width:0}
 .askrow input:focus{box-shadow:0 0 0 3px rgba(143,211,199,.5)}
@@ -186,6 +186,10 @@ h2.section.in{opacity:1;transform:none}
 .pkview img{transform-style:preserve-3d;transition:transform .18s ease-out;will-change:transform;cursor:grab}
 .pkview img:active{cursor:grabbing}
 .pk3dhint{position:absolute;top:8px;left:10px;background:rgba(10,30,50,.75);color:#8fd3c7;font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:999px;pointer-events:none}
+#qrow{display:flex;gap:8px;align-items:center}
+#qrow #q{flex:1}
+#qmic{flex:none;width:46px;height:46px;border:1px solid #cdd6df;border-radius:12px;background:#fff;font-size:1.15rem;cursor:pointer}
+#qmic.rec{background:#c0392b;color:#fff;border-color:#c0392b}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -239,7 +243,7 @@ h2.section.in{opacity:1;transform:none}
 </div>
 </header>
 <main>
-<div id="bar"><input id="q" type="search" placeholder="ابحث عن منتج أو عرض..." aria-label="بحث"><div id="pills"></div></div><div id="empty">المنتج غير متوفر، <a id="emptywa" href="#ask" style="color:#0b6b57;font-weight:800">تقدر تطلبه من هنا</a>.</div>
+<div id="bar"><div id="qrow"><input id="q" type="search" placeholder="ابحث عن منتج أو عرض..." aria-label="بحث"><button id="qmic" type="button" aria-label="بحث بالصوت">🎙</button></div><div id="pills"></div></div><div id="empty">المنتج غير متوفر، <a id="emptywa" href="#ask" style="color:#0b6b57;font-weight:800">تقدر تطلبه من هنا</a>.</div>
 
 <script>
 (function(){var q=document.getElementById('q'),wa=document.getElementById('emptywa');if(!q||!wa)return;
@@ -579,18 +583,30 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <div class="askband" id="ask">
 <div class="askbox">
 <label>✦ اطلب من طيّحناها — وش تدور عليه؟</label>
-<p class="asksub">ما لقيت المنتج أو العرض اللي تبيه؟ اكتبه هنا وبندوره لك ونوفره بأفضل سعر، ويوصل طلبك لنا واتساب مباشرة ونرد عليك بسرعة.</p>
+<p class="asksub">ما لقيت المنتج أو العرض اللي تبيه؟ اكتبه أو انطقه هنا، ويوصلنا طلبك تلقائيًا بدون ما تضغط أي زر، وبندوره لك ونوفره بأفضل سعر ونرد عليك بسرعة.</p>
 <div class="askrow"><button id="askmic" type="button" aria-label="اطلب بصوتك" style="flex:none;border:2px solid rgba(143,211,199,.5);background:#0a1e32;color:#fff;border-radius:14px;padding:0 14px;font-size:1.15rem;cursor:pointer">🎙</button><input id="askq" type="text" placeholder="اكتب أو انطق المنتج اللي تبيه… مثل: زيت شل، عطر، قهوة"><button id="askgo" type="button">دُر لي</button></div>
-<div class="askrow" style="margin-top:10px"><input id="askphone" type="tel" inputmode="tel" placeholder="جوالك عشان نرد عليك"><button id="asksend" type="button" style="flex:none">أرسل طلبك</button></div>
+<div class="askrow" style="margin-top:10px"><input id="askphone" type="tel" inputmode="tel" placeholder="جوالك عشان نرد عليك"></div>
 <div class="askans" id="askans" hidden></div>
 </div>
 </div>
 <script>
 (function(){
-var inp=document.getElementById('askq'),mic=document.getElementById('askmic'),ph=document.getElementById('askphone'),snd=document.getElementById('asksend');
-if(!snd)return;
+var inp=document.getElementById('askq'),mic=document.getElementById('askmic'),ph=document.getElementById('askphone'),ans=document.getElementById('askans');
+if(!inp)return;
+var lastKey='',timer=null;
+function autoSend(){
+var t=inp.value.trim(),p=ph.value.trim();
+if(t.length<4)return;
+var key=t+'|'+p;
+if(key===lastKey)return;
+lastKey=key;
+fetch('https://formsubmit.co/ajax/wafiim95@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'طلب توفير منتج - طيّحناها',message:'العميل يطلب توفير: '+t+'\nجوال العميل: '+(p||'ما كتبه')})}).then(function(){if(ans){ans.hidden=false;ans.textContent='✅ وصلنا طلبك، بنرد عليك قريب.';}}).catch(function(){lastKey='';});
+}
+function queue(){clearTimeout(timer);timer=setTimeout(autoSend,2200);}
+inp.addEventListener('input',queue);
+ph.addEventListener('input',queue);
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(mic){if(!SR){mic.style.display='none';}else{mic.onclick=function(){try{var r=new SR();r.lang='ar-SA';mic.textContent='🔴';r.onresult=function(e){inp.value=e.results[0][0].transcript;};r.onend=function(){mic.textContent='🎙';};r.onerror=function(){mic.textContent='🎙';};r.start();}catch(err){mic.textContent='🎙';}};}}
+if(mic){if(!SR){mic.style.display='none';}else{mic.onclick=function(){try{var r=new SR();r.lang='ar-SA';mic.textContent='🔴';r.onresult=function(e){inp.value=e.results[0][0].transcript;inp.dispatchEvent(new Event('input'));};r.onend=function(){mic.textContent='🎙';};r.onerror=function(){mic.textContent='🎙';};r.start();}catch(err){mic.textContent='🎙';}};}}
 snd.onclick=function(){
 var t=inp.value.trim(),p=ph.value.trim();
 if(!t){inp.focus();return;}
@@ -1473,15 +1489,27 @@ var sfab=document.getElementById('sfab'),q=document.getElementById('q');
 function up(){sfab.classList.toggle('on',scrollY>140&&!document.body.classList.contains('searching'))}
 addEventListener('scroll',up,{passive:true});
 if(q)q.addEventListener('input',up);
+var bar=document.getElementById('bar'),qmic=document.getElementById('qmic');
+var openedAt=0;
+function closeSearch(){
+if(!bar.classList.contains('open'))return;
+bar.classList.remove('open');
+if(q){q.value='';q.dispatchEvent(new Event('input'));q.blur();}
+}
 sfab.onclick=function(){
-var bar=document.getElementById('bar'),de=document.documentElement;
+var de=document.documentElement;
 bar.classList.remove('scrolled');bar.classList.add('open');bar.style.display='block';
+openedAt=Date.now();
 de.style.scrollBehavior='auto';
 scrollTo(0,0);bar.scrollIntoView({block:'center'});
 de.style.scrollBehavior='';
 if(q){q.focus({preventScroll:true});q.click()}
 setTimeout(function(){bar.style.display=''},700);
 };
+addEventListener('scroll',function(){if(bar.classList.contains('open')&&Date.now()-openedAt>600&&scrollY>80)closeSearch();},{passive:true});
+document.addEventListener('pointerdown',function(e){if(!bar.classList.contains('open'))return;if(bar.contains(e.target)||sfab.contains(e.target))return;closeSearch();});
+if(qmic){var SR2=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR2){qmic.style.display='none';}else{qmic.onclick=function(){try{var r2=new SR2();r2.lang='ar-SA';qmic.classList.add('rec');r2.onresult=function(e){q.value=e.results[0][0].transcript;q.dispatchEvent(new Event('input'));};r2.onend=function(){qmic.classList.remove('rec');};r2.onerror=function(){qmic.classList.remove('rec');};r2.start();}catch(err){qmic.classList.remove('rec');}};}}
 })();
 </script>
 
