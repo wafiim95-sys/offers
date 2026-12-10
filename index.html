@@ -1360,7 +1360,7 @@ var btn=document.getElementById('sendord');btn.disabled=true;btn.textContent='ج
 fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'طلب جديد '+oid+' - طيّحناها',message:txt})}).then(function(r){if(!r.ok)throw 0;
 items.innerHTML='<div class="odone"><div class="odok">✅</div><b>تم إرسال طلبك رقم '+oid+'</b><p>سيتم إشعارك عند قبول الطلب. حوّل المبلغ على الحساب اللي اخترته وأرسل صورة الإيصال على واتساب <b>0506037875</b>.</p></div>';
 foot.style.display='none';localStorage.removeItem(CK);
-setTimeout(function(){dr.classList.remove('on');sc.classList.remove('on');render();},6000);
+setTimeout(function(){dr.classList.remove('on');sc.classList.remove('on');render();btn.disabled=false;btn.textContent='تأكيد الطلب';},6000);
 }).catch(function(){btn.textContent='تعذر الإرسال، حاول مرة أخرى';btn.disabled=false;});
 
 };
