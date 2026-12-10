@@ -242,7 +242,7 @@ h2.section.in{opacity:1;transform:none}
 </nav>
 <nav class="cats pcats" id="pcats" aria-label="تصنيف حسب السعر">
 <button class="on" data-pr="all">كل الأسعار</button>
-<button data-pr="lo">من 5 إلى 10 ريال</button>
+<button data-pr="lo">من ريال إلى 10 ريال</button>
 <button data-pr="hi">من 10 إلى 50 ريال</button>
 </nav>
 
@@ -1548,11 +1548,11 @@ var cb=document.querySelectorAll('#cats button'),pb=document.querySelectorAll('#
 function apply(){
 document.querySelectorAll('#s1grid .card').forEach(function(card){
 var p=parseFloat(card.dataset.price),ok=(cat==='all'||card.dataset.cat===cat);
-if(ok&&pr==='lo')ok=!isNaN(p)&&p>=5&&p<=10;
+if(ok&&pr==='lo')ok=!isNaN(p)&&p>=1&&p<=10;
 if(ok&&pr==='hi')ok=!isNaN(p)&&p>10&&p<=50;
 card.style.display=ok?'':'none';if(ok)card.classList.add('in');});
 }
-function wire(list,set){list.forEach(function(b){b.onclick=function(){list.forEach(function(x){x.classList.remove('on')});b.classList.add('on');set(b.dataset.cat||b.dataset.pr);apply();document.getElementById('s1').scrollIntoView({behavior:'smooth',block:'start'});};});}
+function wire(list,set){list.forEach(function(b){b.onclick=function(){list.forEach(function(x){x.classList.remove('on')});b.classList.add('on');set(b.dataset.cat||b.dataset.pr);apply();};});}
 wire(cb,function(v){cat=v});
 wire(pb,function(v){pr=v});
 })();
