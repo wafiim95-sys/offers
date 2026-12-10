@@ -1271,9 +1271,9 @@ body.searching .grid{grid-template-columns:repeat(auto-fit,minmax(280px,340px));
 </div>
 <script>
 (function(){
-var CK='tyh_cart', WA='966506037875', EM='wafiim95@gmail.com', BANK_IBAN='';
+var CK='tyh_cart', WA='966506037875', EM='wafiim95@gmail.com', BANK_IBAN='SA2810000045400001125402';
 var fab=document.getElementById('cartfab'),cnt=document.getElementById('cartcnt'),dr=document.getElementById('cartdr'),sc=document.getElementById('scrim'),items=document.getElementById('citems'),foot=document.getElementById('cfoot'),tot=document.getElementById('ctot'),notep=document.getElementById('cnotep');
-if(BANK_IBAN){document.getElementById('bankline').innerHTML='حوّل المبلغ على الحساب البنكي: <b>'+BANK_IBAN+'</b><br>ثم أرسل صورة الإيصال على واتساب <b>0506037875</b> ليتم تجهيز طلبك.';}
+if(BANK_IBAN){document.getElementById('bankline').innerHTML='حوّل المبلغ على حسابنا في البنك الأهلي:<br>رقم الحساب: <b>45400001125402</b><br>آيبان: <b>'+BANK_IBAN+'</b><br>ثم أرسل صورة الإيصال على واتساب <b>0506037875</b> ليتم تجهيز طلبك.';}
 function gc(){try{return JSON.parse(localStorage.getItem(CK))||[]}catch(e){return[]}}
 function sc2(c){localStorage.setItem(CK,JSON.stringify(c));render()}
 function priceOf(h){var m=(h||'').match(/بـ\s*([\d.,]+)/);return m?parseFloat(m[1].replace(',','.')):null}
