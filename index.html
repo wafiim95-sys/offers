@@ -1302,7 +1302,7 @@ lines.push('الاسم: '+(nm||'-'));lines.push('الجوال: '+(ph||'-'));
 lines.push('الدفع: تحويل بنكي، وأرسل صورة الإيصال بعد التحويل.');
 var txt=lines.join('\n');
 window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank');
-setTimeout(function(){var a=document.createElement('a');a.href='mailto:'+EM+'?subject='+encodeURIComponent('طلب جديد - طيّحناها')+'&body='+encodeURIComponent(txt);a.click()},700);
+fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'طلب جديد - طيّحناها',message:txt})}).catch(function(){});
 localStorage.removeItem(CK);render();dr.classList.remove('on');sc.classList.remove('on');
 };
 document.querySelectorAll('.card .ord a.btn.wa').forEach(function(a){
