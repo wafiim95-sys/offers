@@ -1170,5 +1170,105 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
  price.addEventListener('input',function(){if(mySel)wa(mySel);});
 })();
 </script>
+<style>
+body.searching .grid{grid-template-columns:repeat(auto-fit,minmax(280px,340px));justify-content:center}
+#bar.scrolled #pills{display:none}
+.ord .btn.cart{background:#f5b301;color:#071627;cursor:pointer;border:none;font-family:inherit}
+.ord .btn.cart:hover{background:#ffc627}
+#cartfab{position:fixed;bottom:78px;left:14px;z-index:58;background:#0a1e32;color:#fff;border:none;border-radius:999px;padding:12px 18px;font-weight:800;font-size:.95rem;box-shadow:0 6px 20px rgba(6,18,33,.4);cursor:pointer;font-family:inherit;display:none;align-items:center;gap:8px}
+#cartfab.on{display:inline-flex}
+#cartfab .cnt{background:#f5b301;color:#071627;border-radius:999px;padding:1px 9px;font-size:.85rem}
+#scrim{position:fixed;inset:0;background:rgba(4,16,30,.55);z-index:75;display:none}
+#scrim.on{display:block}
+#cartdr{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;color:#0a1e32;border-radius:22px 22px 0 0;max-height:82vh;overflow-y:auto;transform:translateY(105%);transition:transform .3s;padding:18px 16px 26px;box-shadow:0 -8px 40px rgba(4,16,30,.35)}
+#cartdr.on{transform:none}
+#cartdr h3{margin:0 0 12px;font-size:1.15rem;display:flex;justify-content:space-between;align-items:center}
+#cartdr h3 button{background:none;border:none;font-size:1.3rem;cursor:pointer;color:#5a728c}
+.crow{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e8edf3}
+.crow .nm{flex:1;font-weight:700;font-size:.95rem}
+.crow .pr{color:#0b6b57;font-weight:800;font-size:.9rem;white-space:nowrap}
+.cq{display:flex;align-items:center;gap:8px}
+.cq button{width:30px;height:30px;border-radius:8px;border:1px solid #d5deea;background:#f4f7fb;font-weight:800;cursor:pointer;font-size:1rem}
+.csum{margin:14px 0;font-weight:800;display:flex;justify-content:space-between}
+.cnote{font-size:.82rem;color:#5a728c;margin:6px 0 12px}
+.clab{font-size:.85rem;font-weight:700;margin:10px 0 4px;display:block}
+.cin{width:100%;padding:12px 14px;border:2px solid #d5deea;border-radius:12px;font-size:1rem;font-family:inherit;box-sizing:border-box}
+.bankbox{background:#f0fdf8;border:2px solid #8fd3c7;border-radius:14px;padding:14px;margin:14px 0;font-size:.92rem;line-height:1.9}
+.bankbox b{color:#0b6b57}
+#sendord{width:100%;background:#8fd3c7;color:#071627;border:none;border-radius:14px;padding:15px;font-size:1.05rem;font-weight:800;cursor:pointer;font-family:inherit;margin-top:10px}
+#sendord:hover{background:#a3e0d5}
+.cempty{text-align:center;color:#5a728c;padding:26px 0;font-weight:600}
+</style>
+<button id="cartfab" aria-label="السلة">🛒 السلة <span class="cnt" id="cartcnt">0</span></button>
+<div id="scrim"></div>
+<div id="cartdr" role="dialog" aria-label="سلة الطلبات">
+<h3>سلة الطلبات <button id="cartx" aria-label="إغلاق">✕</button></h3>
+<div id="citems"></div>
+<div id="cfoot" style="display:none">
+<div class="csum"><span>الإجمالي</span><span id="ctot"></span></div>
+<div class="cnote" id="cnotep" style="display:none">بعض المنتجات بدون سعر معلن، يتم تأكيد سعرها مع الطلب.</div>
+<label class="clab" for="cname">الاسم</label>
+<input class="cin" id="cname" type="text" placeholder="اسمك الكريم">
+<label class="clab" for="cphone">رقم الجوال</label>
+<input class="cin" id="cphone" type="tel" inputmode="tel" placeholder="05xxxxxxxx">
+<div class="bankbox">
+<b>طريقة الدفع: تحويل بنكي</b><br>
+<span id="bankline">بعد تأكيد طلبك يصلك رقم الحساب البنكي على واتساب، وعند التحويل أرسل صورة الإيصال على واتساب <b>0506037875</b> ليتم تجهيز طلبك.</span>
+</div>
+<button id="sendord">اطلب من المتجر</button>
+<div class="cnote">يصلنا طلبك على الواتساب والإيميل معًا.</div>
+</div>
+</div>
+<script>
+(function(){
+var CK='tyh_cart', WA='966506037875', EM='wafiim95@gmail.com', BANK_IBAN='';
+var fab=document.getElementById('cartfab'),cnt=document.getElementById('cartcnt'),dr=document.getElementById('cartdr'),sc=document.getElementById('scrim'),items=document.getElementById('citems'),foot=document.getElementById('cfoot'),tot=document.getElementById('ctot'),notep=document.getElementById('cnotep');
+if(BANK_IBAN){document.getElementById('bankline').innerHTML='حوّل المبلغ على الحساب البنكي: <b>'+BANK_IBAN+'</b><br>ثم أرسل صورة الإيصال على واتساب <b>0506037875</b> ليتم تجهيز طلبك.';}
+function gc(){try{return JSON.parse(localStorage.getItem(CK))||[]}catch(e){return[]}}
+function sc2(c){localStorage.setItem(CK,JSON.stringify(c));render()}
+function priceOf(h){var m=(h||'').match(/بـ\s*([\d.,]+)/);return m?parseFloat(m[1].replace(',','.')):null}
+function render(){
+var c=gc(),n=0,s=0,anyNull=false;
+c.forEach(function(x){n+=x.qty;if(x.price!=null)s+=x.price*x.qty;else anyNull=true});
+cnt.textContent=n;fab.classList.toggle('on',n>0);
+if(!c.length){items.innerHTML='<div class="cempty">السلة فارغة، أضف منتجاتك من الأعلى.</div>';foot.style.display='none';return}
+foot.style.display='block';
+tot.textContent=s?(''+s+' ريال'):'يُؤكد مع الطلب';
+notep.style.display=anyNull?'block':'none';
+items.innerHTML=c.map(function(x,i){return '<div class="crow"><div class="nm">'+x.name+'</div>'+(x.price!=null?'<div class="pr">'+x.price+' ريال</div>':'')+'<div class="cq"><button data-a="m" data-i="'+i+'">−</button><b>'+x.qty+'</b><button data-a="p" data-i="'+i+'">+</button></div></div>'}).join('');
+}
+window.tyhAdd=function(name,price){var c=gc(),f=null;for(var i=0;i<c.length;i++)if(c[i].name===name)f=c[i];if(f)f.qty++;else c.push({name:name,price:price,qty:1});sc2(c);dr.classList.add('on');sc.classList.add('on')};
+items.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=gc(),i=+b.dataset.i;if(b.dataset.a==='p')c[i].qty++;else{c[i].qty--;if(c[i].qty<1)c.splice(i,1)}sc2(c)});
+fab.onclick=function(){dr.classList.add('on');sc.classList.add('on')};
+document.getElementById('cartx').onclick=sc.onclick=function(){dr.classList.remove('on');sc.classList.remove('on')};
+document.getElementById('sendord').onclick=function(){
+var c=gc();if(!c.length)return;
+var nm=document.getElementById('cname').value.trim(),ph=document.getElementById('cphone').value.trim();
+var s=0;c.forEach(function(x){if(x.price!=null)s+=x.price*x.qty});
+var lines=['السلام عليكم، طلب جديد من موقع طيّحناها:',''];
+c.forEach(function(x){lines.push('• '+x.name+' × '+x.qty+(x.price!=null?' ('+x.price+' ريال)':''))});
+lines.push('');lines.push('الإجمالي: '+(s?s+' ريال':'يُؤكد مع الطلب'));
+lines.push('الاسم: '+(nm||'-'));lines.push('الجوال: '+(ph||'-'));
+lines.push('الدفع: تحويل بنكي، وأرسل صورة الإيصال بعد التحويل.');
+var txt=lines.join('\n');
+window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank');
+setTimeout(function(){var a=document.createElement('a');a.href='mailto:'+EM+'?subject='+encodeURIComponent('طلب جديد - طيّحناها')+'&body='+encodeURIComponent(txt);a.click()},700);
+localStorage.removeItem(CK);render();dr.classList.remove('on');sc.classList.remove('on');
+};
+document.querySelectorAll('.card .ord a.btn.wa').forEach(function(a){
+if(a.href.indexOf('wa.me/'+WA)<0)return;
+var card=a.closest('.card'),h3=card.querySelector('h3'),name=h3?h3.textContent.trim():'منتج';
+var b=document.createElement('button');b.type='button';b.className='btn cart';b.textContent='أضف للسلة';
+b.onclick=function(){window.tyhAdd(name,priceOf(name))};
+a.parentElement.appendChild(b);
+});
+var barEl=document.getElementById('bar');
+addEventListener('scroll',function(){barEl.classList.toggle('scrolled',scrollY>140)},{passive:true});
+var q=document.getElementById('q');
+if(q)q.addEventListener('input',function(){document.body.classList.toggle('searching',!!q.value.trim())});
+render();
+})();
+</script>
+
 </body>
   </html>
