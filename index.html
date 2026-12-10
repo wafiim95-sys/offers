@@ -202,11 +202,10 @@ h2.section.in{opacity:1;transform:none}
 <div class="cta-row">
 
 
-<a class="btn wa" href="#pick">اشتري منتج بالسعر اللي يناسبك</a>
+<a class="btn wa" href="#pick">اختر سعر منتجك</a>
 </div>
 <div class="stats">
 <div><b id="stat-offers">+50</b><span>عرض نشط اليوم</span></div>
-<div><b>4</b><span>مصادر عروض مباشرة</span></div>
 <div><b>8<span style="font-size:.9rem"> صباحاً</span></b><span>موعد التحديث اليومي</span></div>
 </div>
 </div>
@@ -472,7 +471,7 @@ h2.section.in{opacity:1;transform:none}
 </div>
 </div>
 
-<h2 class="section">اختر المنتجات بنفسك</h2>
+<h2 class="section">اختر سعر منتجك</h2>
 <div class="pickbox" id="pick">
 <style>
 .pickbox{margin:0 0 18px;background:linear-gradient(160deg,#0d2540,#071627) padding-box,linear-gradient(115deg,#8fd3c7,#1f6f62,#8fd3c7,#43e0ae,#8fd3c7) border-box;background-size:100% 100%,320% 320%;border:3px solid transparent;color:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 18px 44px rgba(4,16,30,.35),0 0 26px rgba(143,211,199,.22);position:relative;overflow:hidden;animation:borderflow 5.5s linear infinite,pkfloat 6s ease-in-out infinite}
@@ -1327,9 +1326,8 @@ render();
 </script>
 
 <style>
-#bar{position:static}
-#bar.scrolled{display:none}
-body.searching #bar{display:block!important;position:sticky;top:55px}
+#bar{display:none}
+body.searching #bar,#bar.open{display:block;position:sticky;top:55px;z-index:70}
 #sfab{position:fixed;top:150px;right:12px;z-index:72;display:none;flex-direction:column;align-items:center;gap:4px;background:none;border:none;cursor:pointer;font-family:inherit;padding:0}
 #sfab .c{width:52px;height:52px;border-radius:50%;background:#8fd3c7;color:#071627;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(6,18,33,.45)}
 #sfab .t{font-size:11px;font-weight:700;color:#0a1e32;background:rgba(255,255,255,.92);padding:2px 8px;border-radius:999px}
@@ -1344,7 +1342,7 @@ addEventListener('scroll',up,{passive:true});
 if(q)q.addEventListener('input',up);
 sfab.onclick=function(){
 var bar=document.getElementById('bar'),de=document.documentElement;
-bar.classList.remove('scrolled');bar.style.display='block';
+bar.classList.remove('scrolled');bar.classList.add('open');bar.style.display='block';
 de.style.scrollBehavior='auto';
 scrollTo(0,0);bar.scrollIntoView({block:'center'});
 de.style.scrollBehavior='';
