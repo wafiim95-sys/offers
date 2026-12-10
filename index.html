@@ -1358,11 +1358,11 @@ lines.unshift('رقم الطلب: '+oid);lines.push('الوقت: '+new Date().to
 var txt=lines.join('\n');
 var btn=document.getElementById('sendord');btn.disabled=true;btn.textContent='جاري إرسال الطلب...';
 fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'طلب جديد '+oid+' - طيّحناها',message:txt})}).then(function(r){if(!r.ok)throw 0;
-items.innerHTML='<div class="odone"><div class="odok">✅</div><b>وصلنا طلبك رقم '+oid+'</b><p>بنتواصل معك على جوالك لتأكيد الطلب. حوّل المبلغ على الحساب اللي اخترته وأرسل صورة الإيصال على واتساب <b>0506037875</b>.</p></div>';
+items.innerHTML='<div class="odone"><div class="odok">✅</div><b>تم إرسال طلبك رقم '+oid+'</b><p>سيتم إشعارك عند قبول الطلب. حوّل المبلغ على الحساب اللي اخترته وأرسل صورة الإيصال على واتساب <b>0506037875</b>.</p></div>';
 foot.style.display='none';localStorage.removeItem(CK);
 setTimeout(function(){dr.classList.remove('on');sc.classList.remove('on');render();},6000);
-}).catch(function(){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank');dr.classList.remove('on');sc.classList.remove('on');localStorage.removeItem(CK);render();});
-btn.disabled=false;btn.textContent='تأكيد الطلب';
+}).catch(function(){btn.textContent='تعذر الإرسال، حاول مرة أخرى';btn.disabled=false;});
+
 };
 document.querySelectorAll('.card .ord a.btn.wa').forEach(function(a){
 if(a.href.indexOf('wa.me/'+WA)<0)return;
