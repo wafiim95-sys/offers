@@ -1559,7 +1559,7 @@ document.querySelectorAll('#s1grid .card').forEach(function(card){
 var p=parseFloat(card.dataset.price),ok=(cat==='all'||card.dataset.cat===cat);
 if(ok&&pr==='lo')ok=!isNaN(p)&&p>=5&&p<=10;
 if(ok&&pr==='hi')ok=!isNaN(p)&&p>10&&p<=50;
-card.style.display=ok?'':'none';});
+card.style.display=ok?'':'none';if(ok)card.classList.add('in');});
 }
 function wire(list,set){list.forEach(function(b){b.onclick=function(){list.forEach(function(x){x.classList.remove('on')});b.classList.add('on');set(b.dataset.cat||b.dataset.pr);apply();document.getElementById('s1').scrollIntoView({behavior:'smooth',block:'start'});};});}
 wire(cb,function(v){cat=v});
