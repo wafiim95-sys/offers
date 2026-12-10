@@ -1320,5 +1320,25 @@ render();
 })();
 </script>
 
+<style>
+#bar{position:static}
+#bar.scrolled{display:none}
+body.searching #bar{display:block!important;position:sticky;top:55px}
+#sfab{position:fixed;top:64px;right:12px;z-index:69;display:none;flex-direction:column;align-items:center;gap:4px;background:none;border:none;cursor:pointer;font-family:inherit;padding:0}
+#sfab .c{width:52px;height:52px;border-radius:50%;background:#8fd3c7;color:#071627;font-size:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(6,18,33,.45)}
+#sfab .t{font-size:11px;font-weight:700;color:#0a1e32;background:rgba(255,255,255,.92);padding:2px 8px;border-radius:999px}
+#sfab.on{display:flex}
+</style>
+<button id="sfab" aria-label="للبحث"><span class="c">🔍</span><span class="t">للبحث</span></button>
+<script>
+(function(){
+var sfab=document.getElementById('sfab'),q=document.getElementById('q');
+function up(){sfab.classList.toggle('on',scrollY>140&&!document.body.classList.contains('searching'))}
+addEventListener('scroll',up,{passive:true});
+if(q)q.addEventListener('input',up);
+sfab.onclick=function(){scrollTo({top:0,behavior:'smooth'});setTimeout(function(){if(q)q.focus()},450)};
+})();
+</script>
+
 </body>
   </html>
