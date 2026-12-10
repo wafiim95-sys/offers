@@ -1342,7 +1342,14 @@ var sfab=document.getElementById('sfab'),q=document.getElementById('q');
 function up(){sfab.classList.toggle('on',scrollY>140&&!document.body.classList.contains('searching'))}
 addEventListener('scroll',up,{passive:true});
 if(q)q.addEventListener('input',up);
-sfab.onclick=function(){scrollTo({top:0,behavior:'smooth'});setTimeout(function(){if(q)q.focus()},450)};
+sfab.onclick=function(){
+var bar=document.getElementById('bar');
+bar.classList.remove('scrolled');bar.style.display='block';
+scrollTo({top:0,behavior:'auto'});
+bar.scrollIntoView({block:'center',behavior:'auto'});
+if(q){q.focus({preventScroll:true});q.click()}
+setTimeout(function(){bar.style.display=''},700);
+};
 })();
 </script>
 
