@@ -135,7 +135,8 @@ h2.section.in{opacity:1;transform:none}
 /* ===== ask box (smart local search) ===== */
 .askband{max-width:1100px;margin:0 auto;padding:0 20px 42px}
 .askbox{background:rgba(255,255,255,.06);border:1.5px solid rgba(143,211,199,.35);border-radius:20px;padding:18px 20px}
-.askbox label{display:block;color:#8fd3c7;font-weight:700;margin-bottom:10px;font-size:1.02rem}
+.askbox label{display:block;color:#8fd3c7;font-weight:700;margin-bottom:6px;font-size:1.02rem}
+.asksub{color:#b9d2cc;font-size:.9rem;margin:0 0 12px;line-height:1.9}
 .askrow{display:flex;gap:10px}
 .askrow input{flex:1;border:none;border-radius:14px;padding:14px 18px;font:inherit;font-size:1.05rem;background:#fff;color:#0a1e32;outline:none;min-width:0}
 .askrow input:focus{box-shadow:0 0 0 3px rgba(143,211,199,.5)}
@@ -232,8 +233,13 @@ h2.section.in{opacity:1;transform:none}
 </div>
 </header>
 <main>
-<div id="bar"><input id="q" type="search" placeholder="ابحث عن منتج أو عرض..." aria-label="بحث"><div id="pills"></div></div><div id="empty">ما لقينا شيء بهذا الاسم</div>
+<div id="bar"><input id="q" type="search" placeholder="ابحث عن منتج أو عرض..." aria-label="بحث"><div id="pills"></div></div><div id="empty"><b>المنتج غير متوفر حاليًا</b><br>لا تروح بعيد، نقدر نوفره لك! اكتبه في خانة «اطلب من طيّحناها» بالأسفل، أو <a id="emptywa" href="https://wa.me/966506037875" target="_blank" rel="noopener" style="color:#0b6b57;font-weight:800">اطلبه واتساب مباشرة من هنا</a>.</div>
 
+<script>
+(function(){var q=document.getElementById('q'),wa=document.getElementById('emptywa');if(!q||!wa)return;
+q.addEventListener('input',function(){wa.href='https://wa.me/966506037875?text='+encodeURIComponent('السلام عليكم، دورت في موقع طيّحناها على "'+q.value.trim()+'" وما لقيته، ممكن توفرونه لي؟');});
+})();
+</script>
 <h2 class="section" id="s1">منتجاتنا</h2>
 
 <div class="grid">
@@ -479,6 +485,7 @@ h2.section.in{opacity:1;transform:none}
 <div class="askband" id="ask">
 <div class="askbox">
 <label>✦ اطلب من طيّحناها — وش تدور عليه؟</label>
+<p class="asksub">ما لقيت المنتج أو العرض اللي تبيه؟ اكتبه هنا وبندوره لك ونوفره بأفضل سعر، ويوصل طلبك لنا واتساب مباشرة ونرد عليك بسرعة.</p>
 <div class="askrow"><input id="askq" type="text" placeholder="اكتب المنتج أو العرض… مثل: زيت شل، عطر، قهوة"><button id="askgo" type="button">دُر لي</button></div>
 <div class="askans" id="askans" hidden></div>
 </div>
@@ -520,7 +527,7 @@ h2.section.in{opacity:1;transform:none}
 <div class="pkview" id="pkview" style="display:none"><img id="pkimg" alt="صورة المنتج"><p id="pkdesc"></p></div>
 <div class="pickrow">
 <input class="pktext" id="pkprod" type="text" placeholder="اسم المنتج، مثال: اشتراك نتفلكس" style="display:none">
-<input class="pkinput" id="pkcustom" type="number" min="1" placeholder="سعرك بالريال" value="39">
+<input class="pkinput" id="pkcustom" type="number" min="1" placeholder="سعرك بالريال">
 </div>
 <a class="pkgo" id="pkgo" href="https://wa.me/966506037875" target="_blank" rel="noopener">اطلب عبر واتساب</a>
 <p class="pknote">السعر اللي تكتبه اقتراح منك، ويتم تأكيد الطلب والتفعيل عبر واتساب.</p>
@@ -550,7 +557,7 @@ document.querySelectorAll('#pkprods .pkchip').forEach(function(b){
   b.classList.add('on');
   var i=b.getAttribute('data-i');
   if(i===null){sel='__other__';prod.style.display='';prod.focus();price.value='';view.style.display='none';}
-  else{var pr2=prods[+i];sel=pr2.name;prod.style.display='none';price.value=pr2.price;
+  else{var pr2=prods[+i];sel=pr2.name;prod.style.display='none';price.value='';
    if(pr2.img){vimg.src=pr2.img;vdesc.textContent=pr2.desc;view.style.display='flex';}
    else{view.style.display='none';}}
   upd();
