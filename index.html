@@ -197,7 +197,10 @@ h2.section.in{opacity:1;transform:none}
 .cats button{flex:none;font:inherit;font-size:.85rem;font-weight:700;border:1.5px solid #0a1e32;background:#fff;color:#0a1e32;border-radius:999px;padding:7px 16px;cursor:pointer;white-space:nowrap}
 .cats button.on{background:#0a1e32;color:#8fd3c7}
 @media(max-width:640px){
-#s1grid{grid-template-columns:repeat(3,1fr);gap:8px}
+#s1grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#s1grid .card{min-width:0}
+#s1grid .ord .btn{white-space:normal}
+#s1grid .card img{min-width:0}
 #s1grid .card{padding:9px;border-radius:12px;gap:6px;border-top-width:3px}
 #s1grid .card h3{font-size:.78rem;line-height:1.45}
 #s1grid .card p{font-size:.68rem;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
