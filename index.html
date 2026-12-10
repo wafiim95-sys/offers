@@ -209,6 +209,7 @@ h2.section.in{opacity:1;transform:none}
 #s1grid .ord{flex-direction:column;gap:5px;padding-top:5px}
 #s1grid .ord .btn{padding:7px 4px;font-size:.72rem;min-height:32px;border-radius:9px}
 }
+.pcats{position:static;padding-top:2px}.pcats button{border-color:#2a8c78;color:#17594b}.pcats button.on{background:#2a8c78;color:#fff}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -238,6 +239,11 @@ h2.section.in{opacity:1;transform:none}
 <button data-cat="clean">تنظيف ومنزل</button>
 <button data-cat="care">عناية شخصية</button>
 <button data-cat="tools">أدوات</button>
+</nav>
+<nav class="cats pcats" id="pcats" aria-label="تصنيف حسب السعر">
+<button class="on" data-pr="all">كل الأسعار</button>
+<button data-pr="lo">من 5 إلى 10 ريال</button>
+<button data-pr="hi">من 10 إلى 50 ريال</button>
 </nav>
 
 <div class="hero">
@@ -1546,14 +1552,18 @@ if(!SR2){qmic.style.display='none';}else{qmic.onclick=function(){try{var r2=new 
 
 <script>
 (function(){
-var btns=document.querySelectorAll('#cats button');
-btns.forEach(function(b){b.onclick=function(){
-btns.forEach(function(x){x.classList.remove('on')});
-b.classList.add('on');
-var c=b.dataset.cat;
-document.querySelectorAll('#s1grid .card').forEach(function(card){card.style.display=(c==='all'||card.dataset.cat===c)?'':'none';});
-document.getElementById('s1').scrollIntoView({behavior:'smooth',block:'start'});
-};});
+var cat='all',pr='all';
+var cb=document.querySelectorAll('#cats button'),pb=document.querySelectorAll('#pcats button');
+function apply(){
+document.querySelectorAll('#s1grid .card').forEach(function(card){
+var p=parseFloat(card.dataset.price),ok=(cat==='all'||card.dataset.cat===cat);
+if(ok&&pr==='lo')ok=!isNaN(p)&&p>=5&&p<=10;
+if(ok&&pr==='hi')ok=!isNaN(p)&&p>10&&p<=50;
+card.style.display=ok?'':'none';});
+}
+function wire(list,set){list.forEach(function(b){b.onclick=function(){list.forEach(function(x){x.classList.remove('on')});b.classList.add('on');set(b.dataset.cat||b.dataset.pr);apply();document.getElementById('s1').scrollIntoView({behavior:'smooth',block:'start'});};});}
+wire(cb,function(v){cat=v});
+wire(pb,function(v){pr=v});
 })();
 </script>
 </body>
