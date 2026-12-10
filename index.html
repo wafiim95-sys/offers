@@ -1580,6 +1580,10 @@ if(ok&&pr==='hi')ok=!isNaN(p)&&p>10&&p<=50;
 if(ok&&pr==='hi2')ok=!isNaN(p)&&p>50;
 card.style.display=ok?'':'none';if(ok)card.classList.add('in');});
 }
+var zn=document.getElementById('s1grid'),bars=[document.getElementById('cats'),document.getElementById('pcats')];
+bars.forEach(function(n){if(n)n.style.transition='opacity .25s ease';});
+function stickchk(){var b=zn.getBoundingClientRect();var hide=b.bottom<150;bars.forEach(function(n){if(!n)return;n.style.opacity=hide?'0':'1';n.style.pointerEvents=hide?'none':'auto';});}
+window.addEventListener('scroll',stickchk,{passive:true});stickchk();
 function wire(list,set){list.forEach(function(b){b.onclick=function(){list.forEach(function(x){x.classList.remove('on')});b.classList.add('on');set(b.dataset.cat||b.dataset.pr);apply();};});}
 wire(cb,function(v){cat=v});
 wire(pb,function(v){pr=v});
