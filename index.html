@@ -725,7 +725,7 @@ document.querySelectorAll('#pkprods .pkchip').forEach(function(b){
   b.classList.add('on');
   var i=b.getAttribute('data-i');
   if(i===null){sel='__other__';prod.style.display='';prod.focus();price.value='';view.style.display='none';}
-  else{var pr2=prods[+i];sel=pr2.name;prod.style.display='none';price.value='';
+  else{var pr2=prods[+i];var nm0=b.textContent.trim();for(var q0=0;q0<prods.length;q0++){if(prods[q0].name===nm0){pr2=prods[q0];}}sel=pr2.name;prod.style.display='none';price.value='';
    if(pr2.img){vimg.src=pr2.img;vdesc.textContent=pr2.desc;view.classList.toggle('d3',pr2.name.indexOf('خواتم')>=0);vimg.style.transform='';vimg.style.animation='';view.style.display='flex';}
    else{view.style.display='none';}}
   upd();
