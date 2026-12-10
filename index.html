@@ -636,36 +636,28 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <div class="askband" id="ask">
 <div class="askbox">
 <label>✦ اطلب من طيّحناها — وش تدور عليه؟</label>
-<p class="asksub">ما لقيت المنتج أو العرض اللي تبيه؟ اكتبه أو انطقه هنا، ويوصلنا طلبك تلقائيًا بدون ما تضغط أي زر، وبندوره لك ونوفره بأفضل سعر ونرد عليك بسرعة.</p>
+<p class="asksub">ما لقيت المنتج أو العرض اللي تبيه؟ اكتبه أو انطقه هنا، ويوصلنا طلبك تلقائيًا بدون ما تضغط أي زر، وبندوره لك ونوفره بأفضل سعر.</p>
 <div class="askrow"><button id="askmic" type="button" aria-label="اطلب بصوتك" style="flex:none;border:2px solid rgba(143,211,199,.5);background:#0a1e32;color:#fff;border-radius:14px;padding:0 14px;font-size:1.15rem;cursor:pointer">🎙</button><input id="askq" type="text" placeholder="اكتب أو انطق المنتج اللي تبيه… مثل: زيت شل، عطر، قهوة"><button id="askgo" type="button">دُر لي</button></div>
-<div class="askrow" style="margin-top:10px"><input id="askphone" type="tel" inputmode="tel" placeholder="جوالك عشان نرد عليك"></div>
 <div class="askans" id="askans" hidden></div>
 </div>
 </div>
 <script>
 (function(){
-var inp=document.getElementById('askq'),mic=document.getElementById('askmic'),ph=document.getElementById('askphone'),ans=document.getElementById('askans');
+var inp=document.getElementById('askq'),mic=document.getElementById('askmic'),ans=document.getElementById('askans');
 if(!inp)return;
 var lastKey='',timer=null;
 function autoSend(){
-var t=inp.value.trim(),p=ph.value.trim();
+var t=inp.value.trim();
 if(t.length<4)return;
-var key=t+'|'+p;
+var key=t;
 if(key===lastKey)return;
 lastKey=key;
-fetch('https://formsubmit.co/ajax/wafiim95@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'طلب توفير منتج - طيّحناها',message:'العميل يطلب توفير: '+t+'\nجوال العميل: '+(p||'ما كتبه')})}).then(function(){if(ans){ans.hidden=false;ans.textContent='✅ وصلنا طلبك، بنرد عليك قريب.';}}).catch(function(){lastKey='';});
+fetch('https://formsubmit.co/ajax/wafiim95@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'طلب توفير منتج - طيّحناها',message:'العميل يطلب توفير: '+t})}).then(function(){if(ans){ans.hidden=false;ans.textContent='✅ وصلنا طلبك.';}}).catch(function(){lastKey='';});
 }
 function queue(){clearTimeout(timer);timer=setTimeout(autoSend,2200);}
 inp.addEventListener('input',queue);
-ph.addEventListener('input',queue);
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(mic){if(!SR){mic.style.display='none';}else{mic.onclick=function(){try{var r=new SR();r.lang='ar-SA';mic.textContent='🔴';r.onresult=function(e){inp.value=e.results[0][0].transcript;inp.dispatchEvent(new Event('input'));};r.onend=function(){mic.textContent='🎙';};r.onerror=function(){mic.textContent='🎙';};r.start();}catch(err){mic.textContent='🎙';}};}}
-snd.onclick=function(){
-var t=inp.value.trim(),p=ph.value.trim();
-if(!t){inp.focus();return;}
-snd.textContent='جاري الإرسال...';snd.disabled=true;
-fetch('https://formsubmit.co/ajax/wafiim95@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'طلب توفير منتج - طيّحناها',message:'العميل يطلب توفير: '+t+'\nجوال العميل: '+(p||'ما كتبه')})}).then(function(){snd.textContent='✓ وصلنا طلبك، بنرد عليك قريب';inp.value='';}).catch(function(){snd.textContent='ما وصل، جرب مرة ثانية';snd.disabled=false;});
-};
 })();
 </script>
 <h2 class="section">اختر سعر منتجك</h2>
@@ -1342,7 +1334,7 @@ tot.textContent=s?(''+s+' ريال'):'يُؤكد مع الطلب';
 notep.style.display=anyNull?'block':'none';
 items.innerHTML=c.map(function(x,i){return '<div class="crow"><div class="nm">'+x.name+'</div>'+(x.price!=null?'<div class="pr">'+x.price+' ريال</div>':'')+'<div class="cq"><button data-a="m" data-i="'+i+'">−</button><b>'+x.qty+'</b><button data-a="p" data-i="'+i+'">+</button></div></div>'}).join('');
 }
-window.tyhAdd=function(name,price){var c=gc(),f=null;for(var i=0;i<c.length;i++)if(c[i].name===name)f=c[i];if(f)f.qty++;else c.push({name:name,price:price,qty:1});sc2(c);dr.classList.add('on');sc.classList.add('on')};
+window.tyhAdd=function(name,price){var c=gc(),f=null;for(var i=0;i<c.length;i++)if(c[i].name===name)f=c[i];if(f)f.qty++;else c.push({name:name,price:price,qty:1});sc2(c);dr.classList.add('on');sc.classList.add('on');try{fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'إضافة للسلة - طيّحناها',message:'عميل أضاف للسلة: '+name+' - '+price+' ريال'})}).catch(function(){})}catch(e){}};
 items.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=gc(),i=+b.dataset.i;if(b.dataset.a==='p')c[i].qty++;else{c[i].qty--;if(c[i].qty<1)c.splice(i,1)}sc2(c)});
 fab.onclick=function(){dr.classList.add('on');sc.classList.add('on')};
 document.getElementById('cartx').onclick=sc.onclick=function(){dr.classList.remove('on');sc.classList.remove('on')};
