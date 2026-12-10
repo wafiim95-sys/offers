@@ -174,6 +174,11 @@ h2.section.in{opacity:1;transform:none}
 .wanav,.hero .btn.wa,.orderbar .btn.wa{animation:wapulse 1.7s ease-in-out infinite}
 @keyframes wapulse{50%{transform:scale(1.07);box-shadow:0 0 22px rgba(143,211,199,.75),0 0 40px rgba(143,211,199,.35)}}
 .wanav::after,.hero .btn.wa::after,.orderbar .btn.wa::after{animation-duration:1.7s}
+@keyframes logofall{0%{transform:translateY(-140px) rotate(-10deg);opacity:0}55%{transform:translateY(12px) rotate(3deg);opacity:1}75%{transform:translateY(-5px)}100%{transform:translateY(0);opacity:1}}
+@keyframes pricefall{0%{transform:translateY(-26px);opacity:0}65%{transform:translateY(4px);opacity:1}100%{transform:translateY(0);opacity:1}}
+.logoring img{animation:logofall .9s cubic-bezier(.34,1.56,.64,1) both}
+.price{animation:pricefall .6s ease-out both;animation-delay:.3s}
+@media (prefers-reduced-motion:reduce){.logoring img,.price{animation:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
