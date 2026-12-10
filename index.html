@@ -1280,7 +1280,7 @@ body.searching .grid{grid-template-columns:repeat(auto-fit,minmax(280px,340px));
 .cnote{font-size:.82rem;color:#5a728c;margin:6px 0 12px}
 .clab{font-size:.85rem;font-weight:700;margin:10px 0 4px;display:block}
 .cin{width:100%;padding:12px 14px;border:2px solid #d5deea;border-radius:12px;font-size:1rem;font-family:inherit;box-sizing:border-box}
-.ack{display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding:6px;border-radius:10px;transition:background .2s}.ack input{width:20px;height:20px;margin-top:2px;accent-color:#0b6e4f;flex-shrink:0;cursor:pointer}.ack.req{background:#ffe3e3;outline:2px solid #d33}.bkbtns{display:flex;gap:8px;margin:12px 0 4px;justify-content:center;flex-wrap:wrap}.bkb{border:2px solid #0b6e4f;background:#fff;color:#0b6e4f;font-weight:700;padding:10px 18px;border-radius:12px;font-size:1rem;cursor:pointer;transition:all .2s}.bkb.on{background:#0b6e4f;color:#fff}.bk[hidden]{display:none}.bankbox{background:#f0fdf8;border:2px solid #8fd3c7;border-radius:14px;padding:14px;margin:14px 0;font-size:.92rem;line-height:1.9}
+.odone{text-align:center;padding:30px 10px}.odone .odok{font-size:2.6rem;margin-bottom:8px}.odone b{display:block;font-size:1.15rem;color:#0b6e4f;margin-bottom:8px}.odone p{color:#33475c;line-height:1.8;font-size:.95rem}.ack{display:flex;align-items:flex-start;gap:8px;cursor:pointer;padding:6px;border-radius:10px;transition:background .2s}.ack input{width:20px;height:20px;margin-top:2px;accent-color:#0b6e4f;flex-shrink:0;cursor:pointer}.ack.req{background:#ffe3e3;outline:2px solid #d33}.bkbtns{display:flex;gap:8px;margin:12px 0 4px;justify-content:center;flex-wrap:wrap}.bkb{border:2px solid #0b6e4f;background:#fff;color:#0b6e4f;font-weight:700;padding:10px 18px;border-radius:12px;font-size:1rem;cursor:pointer;transition:all .2s}.bkb.on{background:#0b6e4f;color:#fff}.bk[hidden]{display:none}.bankbox{background:#f0fdf8;border:2px solid #8fd3c7;border-radius:14px;padding:14px;margin:14px 0;font-size:.92rem;line-height:1.9}
 .bankbox b{color:#0b6b57}
 .bk{margin:10px 0 0}
 .bq{display:block;max-width:230px;width:100%;border-radius:12px;margin:8px auto 0;border:1px solid #d5e8e2}
@@ -1317,7 +1317,7 @@ document.querySelectorAll('.bankbox .bk').forEach(function(k){k.hidden=wasOn||k.
 <label class="ack"><input type="checkbox" id="ackreceipt"> <span>ثم أرسل صورة الإيصال على واتساب <b>0506037875</b> ليتم تجهيز طلبك.</span></label>
 </div>
 <button id="sendord">تأكيد الطلب</button>
-<div class="cnote">يصلنا طلبك على الواتساب والإيميل معًا.</div>
+<div class="cnote">يصلنا طلبك مباشرة، وبنتواصل معك للتأكيد.</div>
 </div>
 </div>
 <script>
@@ -1353,10 +1353,16 @@ c.forEach(function(x){lines.push('• '+x.name+' × '+x.qty+(x.price!=null?' ('+
 lines.push('');lines.push('الإجمالي: '+(s?s+' ريال':'يُؤكد مع الطلب'));
 lines.push('الاسم: '+(nm||'-'));lines.push('الجوال: '+(ph||'-'));
 lines.push('الدفع: تحويل بنكي، وأرسل صورة الإيصال بعد التحويل.');
+var oid='T'+Date.now().toString(36).toUpperCase();
+lines.unshift('رقم الطلب: '+oid);lines.push('الوقت: '+new Date().toLocaleString('ar-SA'));
 var txt=lines.join('\n');
-window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank');
-fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'طلب جديد - طيّحناها',message:txt})}).catch(function(){});
-localStorage.removeItem(CK);render();dr.classList.remove('on');sc.classList.remove('on');
+var btn=document.getElementById('sendord');btn.disabled=true;btn.textContent='جاري إرسال الطلب...';
+fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'طلب جديد '+oid+' - طيّحناها',message:txt})}).then(function(r){if(!r.ok)throw 0;
+items.innerHTML='<div class="odone"><div class="odok">✅</div><b>وصلنا طلبك رقم '+oid+'</b><p>بنتواصل معك على جوالك لتأكيد الطلب. حوّل المبلغ على الحساب اللي اخترته وأرسل صورة الإيصال على واتساب <b>0506037875</b>.</p></div>';
+foot.style.display='none';localStorage.removeItem(CK);
+setTimeout(function(){dr.classList.remove('on');sc.classList.remove('on');render();},6000);
+}).catch(function(){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank');dr.classList.remove('on');sc.classList.remove('on');localStorage.removeItem(CK);render();});
+btn.disabled=false;btn.textContent='تأكيد الطلب';
 };
 document.querySelectorAll('.card .ord a.btn.wa').forEach(function(a){
 if(a.href.indexOf('wa.me/'+WA)<0)return;
