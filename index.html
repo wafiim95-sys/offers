@@ -330,7 +330,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
     </div><p id="tyh-star-summary" aria-live="polite">اختر من ١ إلى ٥ نجوم</p></fieldset>
     <label for="tyh-review-note">ملاحظتك (اختياري)</label>
     <textarea id="tyh-review-note" rows="3" maxlength="300" placeholder="وش أعجبك؟ وش نقدر نحسّن؟"></textarea>
-    <p class="tyh-review-privacy">انسخ تقييمك والصقه في واتساب المتجر. ما يننشر تقييمك تلقائيًا.</p>
+    <p class="tyh-review-privacy" id="tyh-review-photo" hidden>تقدر ترفق صورة للمنتج في محادثة واتساب قبل الإرسال إذا حبيت.</p><p class="tyh-review-privacy">انسخ تقييمك والصقه في واتساب المتجر. ما يننشر تقييمك تلقائيًا.</p>
     <button type="submit" class="tyh-review-send">انسخ التقييم</button>
     <div id="tyh-review-ready" hidden>
       <label for="tyh-review-copy">نص التقييم</label><textarea id="tyh-review-copy" rows="3" readonly dir="auto"></textarea>
@@ -1571,7 +1571,7 @@ document.getElementById('pdk').onclick=function(){if(!cur)return;var b=cur.query
     if(dialog.open)return;
     product=name;opener=from;form.reset();ready.hidden=true;status.textContent='';paint(0);
     get('tyh-review-title').textContent=name?'تقييم المنتج':'تقييم الخدمة';
-    detail.textContent=name;detail.hidden=!name;
+    detail.textContent=name;detail.hidden=!name;get('tyh-review-photo').hidden=!name;
     dialog.showModal();
     stars[0].focus({preventScroll:true});
   }
