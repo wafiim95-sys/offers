@@ -227,6 +227,22 @@ h2.section.in{opacity:1;transform:none}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Marhey:wght@600;700&display=swap" rel="stylesheet">
+<style id="tyh-review-styles">
+.tyh-review-band{margin:16px 0 20px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid #b7dfd6;border-radius:16px;background:#ecfaf6;color:#103833}
+.tyh-review-band h2,#tyh-review-title{font-size:1.13rem;line-height:1.45;margin:0 0 3px}.tyh-review-band p,#tyh-review-product{font-size:.88rem;margin:0;color:#375950}
+.tyh-review-service,.tyh-review-card,.tyh-review-send{font:inherit;font-weight:700;line-height:1.3;cursor:pointer;border-radius:10px;min-height:42px}
+.tyh-review-service,.tyh-review-send{background:#155d4a;color:#fff;border:1px solid #155d4a;padding:9px 15px}.tyh-review-service:hover,.tyh-review-send:hover{background:#104b3b}
+.tyh-review-card{background:transparent;border:1px solid #b7dfd6;color:#155d4a;align-self:flex-start;padding:6px 11px;margin:8px 0 0;font-size:.88rem}.tyh-review-card:hover{background:#ecfaf6}.tyh-review-card span,.tyh-review-service span{font-size:1.15em;margin-inline-end:3px}
+#tyh-review-dialog{position:fixed;inset:0;box-sizing:border-box;width:min(440px,calc(100% - 24px));max-height:calc(100dvh - 28px);margin:auto;overflow:auto;z-index:200;border:0;border-radius:18px;padding:20px;background:#fff;color:#142e2b;box-shadow:0 18px 50px #081e3660}
+#tyh-review-dialog::backdrop{background:#081a2bb3}.tyh-review-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+#tyh-review-close{border:1px solid #c8ddd7;border-radius:9px;background:#f1faf7;color:#155d4a;font:inherit;font-size:1.45rem;line-height:1;width:42px;height:42px;flex:none;cursor:pointer}
+#tyh-review-form fieldset{padding:0;border:0;margin:0 0 13px;min-width:0}#tyh-review-form legend,#tyh-review-form>label{font-size:.92rem;font-weight:700}
+.tyh-stars{display:flex;gap:5px;margin-top:7px}.tyh-stars label{position:relative;display:grid;place-items:center;cursor:pointer}.tyh-stars input{position:absolute;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.tyh-stars span{display:grid;place-items:center;min-width:43px;min-height:43px;border:1px solid #c8ddd7;border-radius:9px;color:#664700;background:#f6faf8;font:1.55rem/1 system-ui,sans-serif}.tyh-stars .on span{background:#fff0b4;border-color:#e1bf55;color:#573c00}.tyh-stars input:focus-visible + span{outline:2px solid #155d4a;outline-offset:2px}
+#tyh-star-summary,.tyh-review-privacy{font-size:.81rem;line-height:1.55;color:#375950;margin:5px 0 0}#tyh-review-note{width:100%;min-width:0;resize:vertical;display:block;margin-top:5px;border:1px solid #a6c4bc;border-radius:10px;padding:8px;font:inherit;background:#fff;color:#142e2b}.tyh-review-privacy{margin:9px 0 12px}.tyh-review-send{width:100%}
+@media(max-width:365px){#tyh-review-dialog{padding:14px}.tyh-stars{gap:4px}.tyh-stars span{min-width:40px}}
+#tyh-review-ready{margin-top:12px}#tyh-review-ready label{font-size:.85rem;font-weight:700}#tyh-review-copy{display:block;width:100%;min-width:0;border:1px solid #a6c4bc;border-radius:8px;padding:6px;font:inherit;font-size:.85rem}#tyh-review-copy-status{font-size:.82rem;margin:5px 0 8px}#tyh-review-open-wa{display:inline-flex;align-items:center;color:#155d4a;min-height:42px;font-weight:700;text-decoration:underline}
+</style>
 </head>
 <body>
 <header>
@@ -298,6 +314,31 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <button data-pr="hi">من 10 إلى 50 ريال</button>
 <button data-pr="hi2">50 فأكثر</button>
 </nav>
+<section class="tyh-review-band" id="reviews" aria-labelledby="tyh-review-heading">
+  <div><h2 id="tyh-review-heading">قيّم تجربتك مع طيّحناها</h2><p>كيف كانت الخدمة؟ ولتقييم منتج، اضغط «قيّم المنتج» على بطاقته.</p></div>
+  <button class="tyh-review-service" type="button" id="tyh-review-service"><span aria-hidden="true">☆</span> قيّم الخدمة</button>
+</section>
+<dialog id="tyh-review-dialog" aria-labelledby="tyh-review-title">
+  <div class="tyh-review-head"><div><h2 id="tyh-review-title">تقييم الخدمة</h2><p id="tyh-review-product" hidden></p></div><button type="button" id="tyh-review-close" aria-label="إغلاق التقييم">×</button></div>
+  <form id="tyh-review-form">
+    <fieldset><legend>كم نجمة تعطي تجربتك؟</legend><div class="tyh-stars">
+      <label><input type="radio" name="stars" value="1" required aria-label="نجمة واحدة"><span aria-hidden="true">☆</span></label>
+      <label><input type="radio" name="stars" value="2" aria-label="نجمتان"><span aria-hidden="true">☆</span></label>
+      <label><input type="radio" name="stars" value="3" aria-label="ثلاث نجوم"><span aria-hidden="true">☆</span></label>
+      <label><input type="radio" name="stars" value="4" aria-label="أربع نجوم"><span aria-hidden="true">☆</span></label>
+      <label><input type="radio" name="stars" value="5" aria-label="خمس نجوم"><span aria-hidden="true">☆</span></label>
+    </div><p id="tyh-star-summary" aria-live="polite">اختر من ١ إلى ٥ نجوم</p></fieldset>
+    <label for="tyh-review-note">ملاحظتك (اختياري)</label>
+    <textarea id="tyh-review-note" rows="3" maxlength="300" placeholder="وش أعجبك؟ وش نقدر نحسّن؟"></textarea>
+    <p class="tyh-review-privacy">انسخ تقييمك والصقه في واتساب المتجر. ما يننشر تقييمك تلقائيًا.</p>
+    <button type="submit" class="tyh-review-send">انسخ التقييم</button>
+    <div id="tyh-review-ready" hidden>
+      <label for="tyh-review-copy">نص التقييم</label><textarea id="tyh-review-copy" rows="3" readonly dir="auto"></textarea>
+      <p id="tyh-review-copy-status" role="status"></p>
+      <a id="tyh-review-open-wa" href="https://wa.me/966506037875" target="_blank" rel="noopener noreferrer">افتح واتساب المتجر</a>
+    </div>
+  </form>
+</dialog>
 <h2 class="section" id="s1">منتجاتنا</h2>
 
 <div class="grid" id="s1grid">
@@ -1505,6 +1546,69 @@ var wl=document.getElementById('pdw');if(w){wl.href=w.href;wl.style.display=''}e
 m.classList.add('on');document.body.style.overflow='hidden';m.querySelector('.bx').scrollTop=0;
 });
 document.getElementById('pdk').onclick=function(){if(!cur)return;var b=cur.querySelector('.btn.cart');if(b)b.click();close()};
+})();
+</script>
+<script id="tyh-review-script">
+(function(){
+  'use strict';
+  const get=id=>document.getElementById(id);
+  const dialog=get('tyh-review-dialog'), form=get('tyh-review-form');
+  if (!dialog || typeof dialog.showModal!=='function') return;
+  const stars=[...form.querySelectorAll('input[name=stars]')];
+  const service=get('tyh-review-service'), detail=get('tyh-review-product');
+  let product='', opener=null;
+  const ready=get('tyh-review-ready'), preview=get('tyh-review-copy'), status=get('tyh-review-copy-status');
+  const digits=['٠','١','٢','٣','٤','٥'];
+  function paint(value){
+    stars.forEach(el=>{
+      const active=Number(el.value)<=value;
+      el.parentElement.classList.toggle('on',active);
+      el.nextElementSibling.textContent=active?'★':'☆';
+    });
+    get('tyh-star-summary').textContent=value?'تقييمك: '+digits[value]+' من ٥':'اختر من ١ إلى ٥ نجوم';
+  }
+  function open(name,from){
+    if(dialog.open)return;
+    product=name;opener=from;form.reset();ready.hidden=true;status.textContent='';paint(0);
+    get('tyh-review-title').textContent=name?'تقييم المنتج':'تقييم الخدمة';
+    detail.textContent=name;detail.hidden=!name;
+    dialog.showModal();
+    stars[0].focus({preventScroll:true});
+  }
+  service.addEventListener('click',()=>open('',service));
+  get('tyh-review-close').addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('close',()=>{if(opener&&opener.isConnected)opener.focus({preventScroll:true});});
+  form.addEventListener('input',()=>{ready.hidden=true;});
+  form.addEventListener('change',()=>paint(Number(form.elements.stars.value)));
+  form.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const value=Number(form.elements.stars.value);
+    if(!Number.isInteger(value)||value<1||value>5)return;
+    const note=get('tyh-review-note').value.trim().slice(0,300);
+    const scope=product?'المنتج: '+product:'تقييم خدمة المتجر';
+    preview.value='تقييم متجر طيّحناها\n'+scope+'\nالتقييم: '+value+'/5'+(note?'\nالملاحظة: '+note:'');
+    ready.hidden=false;
+    try{
+      await navigator.clipboard.writeText(preview.value);
+      status.textContent='تم النسخ. افتح واتساب والصق التقييم ثم أرسله.';
+    }catch(err){
+      preview.focus();preview.select();
+      status.textContent='انسخ النص المحدد، ثم افتح واتساب والصقه وأرسله.';
+    }
+  });
+  document.querySelectorAll('#s1grid .card').forEach(card=>{
+    const title=card.querySelector('h3');
+    const order=card.querySelector('.ord');
+    if(!title||!order)return;
+    const name=title.textContent.trim();
+    if(!name)return;
+    const btn=document.createElement('button');btn.type='button';btn.className='tyh-review-card';
+    btn.setAttribute('aria-label','قيّم المنتج: '+name);
+    const icon=document.createElement('span');icon.setAttribute('aria-hidden','true');icon.textContent='☆';
+    btn.append(icon,document.createTextNode('قيّم المنتج'));
+    btn.addEventListener('click',()=>open(name,btn));
+    order.after(btn);
+  });
 })();
 </script>
 </body>
