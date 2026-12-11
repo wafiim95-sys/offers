@@ -315,7 +315,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <button data-pr="hi2">50 فأكثر</button>
 </nav>
 <section class="tyh-review-band" id="reviews" aria-labelledby="tyh-review-heading">
-  <div><h2 id="tyh-review-heading">قيّم تجربتك مع طيّحناها</h2><p>كيف كانت الخدمة؟ ولتقييم منتج، اضغط «قيّم المنتج» على بطاقته.</p></div>
+  <div><h2 id="tyh-review-heading">قيّم تجربتك مع طيّحناها</h2><p>كيف كانت تجربتك مع خدمة المتجر؟</p></div>
   <button class="tyh-review-service" type="button" id="tyh-review-service"><span aria-hidden="true">☆</span> قيّم الخدمة</button>
 </section>
 <dialog id="tyh-review-dialog" aria-labelledby="tyh-review-title">
@@ -1595,19 +1595,6 @@ document.getElementById('pdk').onclick=function(){if(!cur)return;var b=cur.query
       preview.focus();preview.select();
       status.textContent='انسخ النص المحدد، ثم افتح واتساب والصقه وأرسله.';
     }
-  });
-  document.querySelectorAll('#s1grid .card').forEach(card=>{
-    const title=card.querySelector('h3');
-    const order=card.querySelector('.ord');
-    if(!title||!order)return;
-    const name=title.textContent.trim();
-    if(!name)return;
-    const btn=document.createElement('button');btn.type='button';btn.className='tyh-review-card';
-    btn.setAttribute('aria-label','قيّم المنتج: '+name);
-    const icon=document.createElement('span');icon.setAttribute('aria-hidden','true');icon.textContent='☆';
-    btn.append(icon,document.createTextNode('قيّم المنتج'));
-    btn.addEventListener('click',()=>open(name,btn));
-    order.after(btn);
   });
 })();
 </script>
