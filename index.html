@@ -534,7 +534,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <div class="chips"><span class="chip">منظفات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>منعم أقمشة كومفورت مركز 1.4 لتر</h3>
 <div class="price">13 ريال</div>
-<p>منعم الأقمشة كومفورت المركز، ريحة ليلي مسك وكراميل، حجم 1.4 لتر، جديد أصلي، السعر 13 ريال للحبة، والكمية حبتين فقط.</p>
+<p>منعم الأقمشة كومفورت المركز، ريحة ليلي مسك وكراميل، حجم 1.4 لتر، جديد أصلي، السعر 13 ريال للحبة.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%D8%B9%D9%85%20%D9%83%D9%88%D9%85%D9%81%D9%88%D8%B1%D8%AA%201.4%20%D9%84%D8%AA%D8%B1" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
 
@@ -1378,7 +1378,8 @@ document.querySelectorAll('.bankbox .bk').forEach(function(k){k.hidden=wasOn||k.
 var CK='tyh_cart', WA='966506037875', EM='wafiim95@gmail.com', BANK_IBAN='SA2810000045400001125402';
 var fab=document.getElementById('cartfab'),cnt=document.getElementById('cartcnt'),dr=document.getElementById('cartdr'),sc=document.getElementById('scrim'),items=document.getElementById('citems'),foot=document.getElementById('cfoot'),tot=document.getElementById('ctot'),notep=document.getElementById('cnotep');
 
-function gc(){try{return JSON.parse(localStorage.getItem(CK))||[]}catch(e){return[]}}
+function limitFor(name){return name==="منعم أقمشة كومفورت مركز 1.4 لتر"?3:1}
+function gc(){try{var c=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(c))return [];var out=[];c.forEach(function(x){if(!x||typeof x.name!=='string'||!Number.isInteger(x.qty)||x.qty<1)return;var same=out.find(function(y){return y.name===x.name});if(same)same.qty=Math.min(limitFor(x.name),same.qty+x.qty);else out.push({name:x.name,price:x.price,qty:Math.min(limitFor(x.name),x.qty)});});return out}catch(e){return[]}}
 function sc2(c){localStorage.setItem(CK,JSON.stringify(c));render()}
 function priceOf(h){var m=(h||'').match(/بـ\s*([\d.,]+)/);return m?parseFloat(m[1].replace(',','.')):null}
 function render(){
@@ -1389,10 +1390,10 @@ if(!c.length){items.innerHTML='<div class="cempty">السلة فارغة، أض�
 foot.style.display='block';
 tot.textContent=s?(''+s+' ريال'):'يُؤكد مع الطلب';
 notep.style.display=anyNull?'block':'none';
-items.innerHTML=c.map(function(x,i){return '<div class="crow"><div class="nm">'+x.name+'</div>'+(x.price!=null?'<div class="pr">'+x.price+' ريال</div>':'')+'<div class="cq"><button data-a="m" data-i="'+i+'">−</button><b>'+x.qty+'</b><button data-a="p" data-i="'+i+'">+</button></div></div>'}).join('');
+items.innerHTML=c.map(function(x,i){return '<div class="crow"><div class="nm">'+x.name+'</div>'+(x.price!=null?'<div class="pr">'+x.price+' ريال</div>':'')+'<div class="cq"><button data-a="m" data-i="'+i+'">−</button><b>'+x.qty+'</b><button data-a="p" data-i="'+i+'"'+(x.qty>=limitFor(x.name)?' disabled':'')+'>+</button></div></div>'}).join('');
 }
-window.tyhAdd=function(name,price){var c=gc(),f=null;for(var i=0;i<c.length;i++)if(c[i].name===name)f=c[i];if(f)f.qty++;else c.push({name:name,price:price,qty:1});sc2(c);dr.classList.add('on');sc.classList.add('on');try{fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'إضافة للسلة - طيّحناها',message:'عميل أضاف للسلة: '+name+' - '+price+' ريال'})}).catch(function(){})}catch(e){}};
-items.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=gc(),i=+b.dataset.i;if(b.dataset.a==='p')c[i].qty++;else{c[i].qty--;if(c[i].qty<1)c.splice(i,1)}sc2(c)});
+window.tyhAdd=function(name,price){var c=gc(),f=null;for(var i=0;i<c.length;i++)if(c[i].name===name)f=c[i];if(f&&f.qty>=limitFor(name)){dr.classList.add('on');sc.classList.add('on');return;}if(f)f.qty++;else c.push({name:name,price:price,qty:1});sc2(c);dr.classList.add('on');sc.classList.add('on');try{fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'إضافة للسلة - طيّحناها',message:'عميل أضاف للسلة: '+name+' - '+price+' ريال'})}).catch(function(){})}catch(e){}};
+items.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=gc(),i=+b.dataset.i;if(!c[i])return;if(b.dataset.a==='p'){if(c[i].qty>=limitFor(c[i].name))return;c[i].qty++;}else{c[i].qty--;if(c[i].qty<1)c.splice(i,1)}sc2(c)});
 fab.onclick=function(){dr.classList.add('on');sc.classList.add('on')};
 document.getElementById('cartx').onclick=sc.onclick=function(){dr.classList.remove('on');sc.classList.remove('on')};
 document.getElementById('sendord').onclick=function(){
