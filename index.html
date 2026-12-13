@@ -684,6 +684,21 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 </div>
 </div>
 
+<script id="tay-store-sort">
+(() => {
+  const grid = document.getElementById('s1grid');
+  if (!grid) return;
+  const price = card => {
+    const data = card.dataset.price;
+    const value = data && data.trim() ? Number(data) : NaN;
+    return Number.isFinite(value) && value >= 0 ? value : Number.POSITIVE_INFINITY;
+  };
+  const out = card => Number(card.dataset.stock === 'sold-out');
+  const products = [...grid.children].filter(card => card.classList.contains('card'));
+  products.sort((a,b) => out(a) - out(b) || price(a) - price(b));
+  grid.append(...products);
+})();
+</script>
 <div class="askband" id="ask">
 <div class="askbox">
 <label>✦ اطلب من طيّحناها — وش تدور عليه؟</label>
