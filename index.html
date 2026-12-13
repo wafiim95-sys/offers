@@ -717,6 +717,7 @@ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(mic){if(!SR){mic.style.display='none';}else{mic.onclick=function(){try{var r=new SR();r.lang='ar-SA';mic.textContent='🔴';r.onresult=function(e){inp.value=e.results[0][0].transcript;inp.dispatchEvent(new Event('input'));};r.onend=function(){mic.textContent='🎙';};r.onerror=function(){mic.textContent='🎙';};r.start();}catch(err){mic.textContent='🎙';}};}}
 })();
 </script>
+<p style="margin:18px 0;text-align:center"><a id="ring-gallery-link" href="/ring-preview.html" style="display:inline-block;padding:10px 16px;border:1px solid #8fd3c7;border-radius:999px;color:#8fd3c7;text-decoration:underline;background:#0d253c">معاينة مجسّمات الخواتم</a></p>
 <h2 class="section">اختر سعر منتجك</h2>
 <div class="pickbox" id="pick">
 <style>

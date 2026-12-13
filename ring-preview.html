@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>مجسّمات الخواتم | طيّحناها</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#0d253c;color:#eff9f8;font:16px/1.6 system-ui}
+main{width:min(100%,680px);margin:auto;padding:20px}a,summary{color:#9de3d4}
+h1{font-size:1.55rem;margin:16px 0 4px}p{margin:4px 0 14px;color:#d0e6e4}
+details{padding:14px;border:1px solid #577783;border-radius:14px;background:#102e46}
+summary{cursor:pointer;font-weight:700;padding:4px 0}canvas{width:100%;height:230px;display:block;background:#091e32;border-radius:10px;touch-action:pan-y;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}button{font:inherit;color:#eff9f8;background:#1d3d53;border:1px solid #76959f;border-radius:8px;min-height:44px;padding:5px 9px;cursor:pointer}
+button[aria-pressed=true]{color:#102636;background:#9de3d4;font-weight:700}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #ffe394;outline-offset:2px}.hint{margin:8px 0 0;font-size:.9rem}
+</style>
+<script defer src="/ring-models.js"></script>
+</head>
+<body><main>
+<a href="/">رجوع إلى طيّحناها</a>
+<h1>مجسّمات الخواتم</h1>
+<p>خمسة أشكال تقريبية للمعاينة فقط. المجسّمات لا توضّح المقاس أو الخامة.</p>
+<details id="ring-models" open>
+<summary>معاينة الأشكال وتدويرها</summary>
+<div class="controls" hidden>
+<div class="row" aria-label="اختر شكل الخاتم">
+<button type="button" data-shape aria-pressed="true">متقاطع</button>
+<button type="button" data-shape aria-pressed="false">حلقة بسيطة</button>
+<button type="button" data-shape aria-pressed="false">شريط عريض</button>
+<button type="button" data-shape aria-pressed="false">إطار مربع</button>
+<button type="button" data-shape aria-pressed="false">قلب مفرّغ</button>
+</div>
+<p class="hint">اسحب المجسّم لتغيير زاويته، أو استخدم زر التدوير.</p>
+<div class="row"><button type="button" id="ring-turn">دوّر الخاتم</button><button type="button" id="ring-reset">الزاوية الأولى</button></div>
+</div>
+<canvas width="400" height="230" aria-label="متقاطع" role="img" hidden></canvas>
+<p role="status">إذا ما ظهرت المعاينة التفاعلية، جرّب فتحها في متصفح آخر. الأشكال: متقاطع، حلقة بسيطة، شريط عريض، إطار مربع، وقلب مفرّغ.</p>
+</details>
+</main></body></html>
