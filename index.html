@@ -268,9 +268,35 @@ h2.section.in{opacity:1;transform:none}
 #s1grid > .card[data-stock="coming-soon"] > .src + p{order:1}
 #s1grid > .card > img.full-product-photo{object-fit:contain;object-position:center}
 </style>
+<style id="tay-order-motion-style">
+.tay-delivery{display:flex;gap:.7rem;align-items:center;justify-content:center;margin:0;padding:6px 12px;background:#8fd3c7;color:#0a1e32;font-size:.86rem;font-weight:800;text-align:center;line-height:1.35}
+.tay-delivery svg{width:22px;height:19px;flex:none;animation:tay-truck 1.8s 2 ease-in-out}
+@keyframes tay-truck{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
+.tay-how{max-width:890px;margin:8px auto 15px;padding:10px 14px 12px;background:#e5f3f0;border:1px solid #c9e6df;border-radius:14px;color:#0a1e32;text-align:center}
+.tay-how h2{margin:0 0 7px;font-size:1rem}
+.tay-how ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0}
+.tay-how li{display:flex;justify-content:center;align-items:center;gap:6px;min-height:34px;background:#fff;border-radius:9px;padding:4px;font-size:clamp(.72rem,2.7vw,.88rem);font-weight:700;line-height:1.3}
+.tay-how li span{display:grid;place-items:center;flex:0 0 21px;height:21px;background:#d3ede7;color:#0a1e32;border-radius:50%;font-weight:800}
+.tay-how.tay-seen li{animation:tay-step .35s ease-out both;animation-delay:calc(var(--tay-step,0) * 70ms)}
+@keyframes tay-step{from{opacity:.66;transform:translateY(5px)}to{opacity:1;transform:none}}
+#s1grid>.card{transform:translateY(8px);transition:opacity .24s ease-out,transform .26s ease-out,box-shadow .18s ease}
+#s1grid>.card.in,#s1grid>.card:focus-within{opacity:1;transform:none}
+#s1grid>.card:focus-within{transition-delay:0ms!important}
+#s1grid .tay-order::after{animation:none}
+#s1grid .tay-pulse{animation:tay-order-pulse 2s ease-in-out 2;animation-delay:var(--tay-pulse-delay,0ms)}
+@keyframes tay-order-pulse{0%,18%,48%,100%{transform:scale(1)}34%{transform:scale(1.035)}}
+#s1grid .tay-low-stock{align-self:flex-start;max-width:100%;padding:3px 7px;border-radius:7px;background:#fff0d1;color:#653909;font-weight:800;font-size:.72rem}
+#s1grid .in .tay-low-stock{animation:tay-stock 1.35s ease-in-out 2}
+@keyframes tay-stock{50%{opacity:.77}}
+.odone .tay-check{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#d9f1e9;color:#0b6e4f}
+.tay-check svg{width:32px;height:32px}.tay-check path{stroke-dasharray:36;animation:tay-check-in .4s ease-out both}
+@keyframes tay-check-in{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.tay-delivery svg,.tay-how.tay-seen li,#s1grid .tay-pulse,#s1grid .in .tay-low-stock,.tay-check path{animation:none!important}#s1grid>.card{opacity:1;transform:none;transition:none}}
+</style>
 </head>
 <body>
 <header>
+<div class="tay-delivery"><svg viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 15h-2m-5 0H9m-5 0H2v-4l3-5h4m0 9V3h13v12m-19-4h6"/><circle cx="6.5" cy="15.5" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></svg><span>توصيل 18 ريال لكل السعودية</span></div>
 <div class="topnav">
 <div class="smash" aria-hidden="true">
 <span class="rain" style="left:0%;animation-duration:2.8s;animation-delay:0s">-%</span>
@@ -340,6 +366,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <button data-pr="hi2">50 فأكثر</button>
 </nav>
 <h2 class="section" id="s1">منتجاتنا</h2>
+<section class="tay-how" aria-labelledby="tay-how-heading"><h2 id="tay-how-heading">كيف تطلب؟</h2><ol role="list"><li><span aria-hidden="true">١</span>اختر منتجك</li><li style="--tay-step:1"><span aria-hidden="true">٢</span>اطلب</li><li style="--tay-step:2"><span aria-hidden="true">٣</span>يوصلك للبيت</li></ol></section>
 
 <div class="grid" id="s1grid">
 <div class="card" id="amzn-b0h71m62m2" data-cat="tools" data-stock="coming-soon" data-price="10">
@@ -1289,10 +1316,19 @@ document.getElementById('q').addEventListener('input',e=>{
       so.textContent=Math.round(tg*e);if(p<1)requestAnimationFrame(tick);});}
   if('IntersectionObserver' in window){
     var ro=new IntersectionObserver(function(es){
-      es.forEach(function(en){if(en.isIntersecting){var t=en.target;
-        t.style.transitionDelay=(t.getAttribute('data-d')||0)+'ms';
-        t.classList.add('in');ro.unobserve(t);}});
+      var ownIndex=0;
+      var visible=es.filter(en=>en.isIntersecting);
+      visible.sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||b.boundingClientRect.right-a.boundingClientRect.right);
+      visible.forEach(function(en){var t=en.target;
+        if(t.classList.contains('tay-how')){t.classList.add('tay-seen');ro.unobserve(t);return;}
+        var own=t.parentElement.id==='s1grid', delay=own?Math.min(ownIndex++,5)*36:(+t.getAttribute('data-d')||0);
+        if(!t.classList.contains('in'))t.style.transitionDelay=delay+'ms';
+        t.classList.add('in');
+        if(own){var order=t.querySelector(':scope>.ord a.btn.wa');if(order){order.style.setProperty('--tay-pulse-delay',(delay+180)+'ms');order.classList.add('tay-pulse');}}
+        ro.unobserve(t);
+      });
     },{threshold:0.1,rootMargin:'0px 0px -5% 0px'});
+    ro.observe(document.querySelector('.tay-how'));
     document.querySelectorAll('.card,h2.section').forEach(function(t){
       var sib=[...t.parentElement.children].filter(x=>x.classList&&x.classList.contains('card'));
       t.setAttribute('data-d',(sib.indexOf(t)%3)*70);
@@ -1581,8 +1617,9 @@ var oid='T'+Date.now().toString(36).toUpperCase();
 lines.unshift('رقم الطلب: '+oid);lines.push('الوقت: '+new Date().toLocaleString('ar-SA'));
 var txt=lines.join('\n');
 var btn=document.getElementById('sendord');btn.disabled=true;btn.textContent='جاري إرسال الطلب...';
-fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'طلب جديد '+oid+' - طيّحناها',message:txt})}).then(function(r){if(!r.ok)throw 0;
-items.innerHTML='<div class="odone"><div class="odok">✅</div><b>تم إرسال طلبك رقم '+oid+'</b><p>سيتم إشعارك عند قبول الطلب. حوّل المبلغ على الحساب اللي اخترته وأرسل صورة الإيصال على واتساب <b>0506037875</b>.</p></div>';
+fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'طلب جديد '+oid+' - طيّحناها',message:txt})}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(result){
+if(!result||(result.success!==true&&result.success!=='true'))throw 0;
+items.innerHTML='<div class="odone" role="status"><span class="tay-check" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16l6 6L26 9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>وصلنا طلبك رقم '+oid+'</b><p>سيتم إشعارك عند قبول الطلب. حوّل المبلغ على الحساب اللي اخترته وأرسل صورة الإيصال على واتساب <b>0506037875</b>.</p></div>';
 foot.style.display='none';localStorage.removeItem(CK);
 setTimeout(function(){dr.classList.remove('on');sc.classList.remove('on');render();btn.disabled=false;btn.textContent='تأكيد الطلب';},6000);
 }).catch(function(){btn.textContent='تعذر الإرسال، حاول مرة أخرى';btn.disabled=false;});
@@ -1591,10 +1628,20 @@ setTimeout(function(){dr.classList.remove('on');sc.classList.remove('on');render
 document.querySelectorAll('.card .ord a.btn.wa').forEach(function(a){
 if(a.href.indexOf('wa.me/'+WA)<0)return;
 var card=a.closest('.card'),h3=card.querySelector('h3'),name=h3?h3.textContent.trim():'منتج';
+if(card.parentElement.id==='s1grid'&&!card.dataset.stock){a.classList.add('tay-order');a.textContent='اطلب الآن';a.setAttribute('aria-label','اطلب الآن عبر واتساب');a.title='اطلب الآن عبر واتساب';}
 var dp=card.getAttribute('data-price'),pr=dp?parseFloat(dp):priceOf(name);
 var b=document.createElement('button');b.type='button';b.className='btn cart';b.textContent='أضف للسلة';
 b.onclick=function(){window.tyhAdd(name,pr)};
 a.parentElement.appendChild(b);
+});
+// Only use this marker for manually verified low stock, with an expiry timestamp.
+document.querySelectorAll('#s1grid > .card[data-low-stock-until]').forEach(function(card){
+  var until=Date.parse(card.dataset.lowStockUntil), now=Date.now();
+  if(!Number.isFinite(until)||until<=now||card.dataset.stock||!card.querySelector(':scope>.ord a.tay-order'))return;
+  var badge=document.createElement('span');badge.className='tay-low-stock';badge.textContent='باقي قطع قليلة';
+  card.insertBefore(badge,card.querySelector(':scope>.ord'));
+  function expire(){var left=until-Date.now();if(left>0){setTimeout(expire,Math.min(left,2147483647));}else{badge.remove();}}
+  expire();
 });
 var barEl=document.getElementById('bar');
 addEventListener('scroll',function(){barEl.classList.toggle('scrolled',scrollY>140)},{passive:true});
