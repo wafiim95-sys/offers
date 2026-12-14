@@ -272,13 +272,6 @@ h2.section.in{opacity:1;transform:none}
 .tay-delivery{display:flex;gap:.7rem;align-items:center;justify-content:center;margin:0;padding:6px 12px;background:#8fd3c7;color:#0a1e32;font-size:.86rem;font-weight:800;text-align:center;line-height:1.35}
 .tay-delivery svg{width:22px;height:19px;flex:none;animation:tay-truck 1.8s 2 ease-in-out}
 @keyframes tay-truck{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
-.tay-how{max-width:890px;margin:8px auto 15px;padding:10px 14px 12px;background:#e5f3f0;border:1px solid #c9e6df;border-radius:14px;color:#0a1e32;text-align:center}
-.tay-how h2{margin:0 0 7px;font-size:1rem}
-.tay-how ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0;padding:0}
-.tay-how li{display:flex;justify-content:center;align-items:center;gap:6px;min-height:34px;background:#fff;border-radius:9px;padding:4px;font-size:clamp(.72rem,2.7vw,.88rem);font-weight:700;line-height:1.3}
-.tay-how li span{display:grid;place-items:center;flex:0 0 21px;height:21px;background:#d3ede7;color:#0a1e32;border-radius:50%;font-weight:800}
-.tay-how.tay-seen li{animation:tay-step .35s ease-out both;animation-delay:calc(var(--tay-step,0) * 70ms)}
-@keyframes tay-step{from{opacity:.66;transform:translateY(5px)}to{opacity:1;transform:none}}
 #s1grid>.card{transform:translateY(8px);transition:opacity .24s ease-out,transform .26s ease-out,box-shadow .18s ease}
 #s1grid>.card.in,#s1grid>.card:focus-within{opacity:1;transform:none}
 #s1grid>.card:focus-within{transition-delay:0ms!important}
@@ -291,7 +284,7 @@ h2.section.in{opacity:1;transform:none}
 .odone .tay-check{display:grid;place-items:center;width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#d9f1e9;color:#0b6e4f}
 .tay-check svg{width:32px;height:32px}.tay-check path{stroke-dasharray:36;animation:tay-check-in .4s ease-out both}
 @keyframes tay-check-in{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}
-@media(prefers-reduced-motion:reduce){.tay-delivery svg,.tay-how.tay-seen li,#s1grid .tay-pulse,#s1grid .in .tay-low-stock,.tay-check path{animation:none!important}#s1grid>.card{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){.tay-delivery svg,#s1grid .tay-pulse,#s1grid .in .tay-low-stock,.tay-check path{animation:none!important}#s1grid>.card{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -366,7 +359,6 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <button data-pr="hi2">50 فأكثر</button>
 </nav>
 <h2 class="section" id="s1">منتجاتنا</h2>
-<section class="tay-how" aria-labelledby="tay-how-heading"><h2 id="tay-how-heading">كيف تطلب؟</h2><ol role="list"><li><span aria-hidden="true">١</span>اختر منتجك</li><li style="--tay-step:1"><span aria-hidden="true">٢</span>اطلب</li><li style="--tay-step:2"><span aria-hidden="true">٣</span>يوصلك للبيت</li></ol></section>
 
 <div class="grid" id="s1grid">
 <div class="card" id="amzn-b0h71m62m2" data-cat="tools" data-stock="coming-soon" data-price="10">
@@ -1320,7 +1312,6 @@ document.getElementById('q').addEventListener('input',e=>{
       var visible=es.filter(en=>en.isIntersecting);
       visible.sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||b.boundingClientRect.right-a.boundingClientRect.right);
       visible.forEach(function(en){var t=en.target;
-        if(t.classList.contains('tay-how')){t.classList.add('tay-seen');ro.unobserve(t);return;}
         var own=t.parentElement.id==='s1grid', delay=own?Math.min(ownIndex++,5)*36:(+t.getAttribute('data-d')||0);
         if(!t.classList.contains('in'))t.style.transitionDelay=delay+'ms';
         t.classList.add('in');
@@ -1328,7 +1319,6 @@ document.getElementById('q').addEventListener('input',e=>{
         ro.unobserve(t);
       });
     },{threshold:0.1,rootMargin:'0px 0px -5% 0px'});
-    ro.observe(document.querySelector('.tay-how'));
     document.querySelectorAll('.card,h2.section').forEach(function(t){
       var sib=[...t.parentElement.children].filter(x=>x.classList&&x.classList.contains('card'));
       t.setAttribute('data-d',(sib.indexOf(t)%3)*70);
