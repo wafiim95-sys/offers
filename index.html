@@ -376,7 +376,7 @@ h2.section.in{opacity:1;transform:none}
 </div>
 </header>
 <main>
-<div id="bar"><div id="qrow"><input id="q" type="search" placeholder="ابحث عن منتج أو عرض..." aria-label="بحث"><button id="qmic" type="button" aria-label="بحث بالصوت">🎙</button></div><div id="pills"></div></div><div id="empty">المنتج غير متوفر، <a id="emptywa" href="#ask" style="color:#0b6b57;font-weight:800">تقدر تطلبه من هنا</a>.</div>
+<div id="bar"><div id="qrow"><input id="q" type="search" placeholder="ابحث عن منتج أو عرض..." aria-label="بحث"><button id="qmic" type="button" aria-label="بحث بالصوت">🎙</button></div><div id="pills"></div></div><div id="empty" role="status">ما لقينا نتائج تطابق البحث والفلاتر. <a id="emptywa" href="#ask" style="color:#0b6b57;font-weight:800">تقدر تطلب المنتج من هنا</a></div>
 
 <script>
 (function(){var q=document.getElementById('q'),wa=document.getElementById('emptywa');if(!q||!wa)return;
@@ -397,9 +397,10 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <nav class="cats pcats" id="pcats" aria-label="تصنيف حسب السعر">
 <button class="on" data-pr="all">كل الأسعار</button>
 <button data-pr="lo">من ريال إلى 10 ريال</button>
-<button data-pr="hi">من 10 إلى 50 ريال</button>
-<button data-pr="hi2">50 فأكثر</button>
+<button data-pr="hi">أكثر من 10 إلى 50 ريال</button>
+<button data-pr="hi2">أكثر من 50 ريال</button>
 </nav>
+<div id="tay-filter-actions"><label><input id="tay-available" type="checkbox">المتاح فقط</label><button id="tay-reset" type="button" hidden>مسح البحث والفلاتر</button><output id="tay-found" aria-live="polite" hidden></output></div>
 <h2 class="section" id="s1">منتجاتنا</h2>
 
 <div class="grid" id="s1grid">
@@ -568,7 +569,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>مصباح LED محمول بمغناطيس ومستشعر حركة، يشتغل تلقائيًا بالظلام، قابل لإعادة الشحن، طوله 20 سم.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D8%B5%D8%A8%D8%A7%D8%AD%20LED%20%D9%85%D8%BA%D9%86%D8%A7%D8%B7%D9%8A%D8%B3%D9%8A%20%D8%A8%D9%85%D8%B3%D8%AA%D8%B4%D8%B9%D8%B1%20%D8%AD%D8%B1%D9%83%D8%A9" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="acc" data-price="26">
+<div class="card" data-cat="acc" data-price="26" id="tay-p-d6d3926a28">
 <img src="/assets/catalog/0f6c1f0627bcf1fd.webp" alt="ساعة رياضية رقمية رجالية LED" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">اكسسوارات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>ساعة رياضية رقمية رجالية LED</h3>
@@ -576,7 +577,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>ساعة رياضية رجالية متعددة الوظائف، مقاومة للماء، مع منبه وإضاءة LED، لون أسود.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B3%D8%A7%D8%B9%D8%A9%20%D8%B1%D9%8A%D8%A7%D8%B6%D9%8A%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9%20%D8%B1%D8%AC%D8%A7%D9%84%D9%8A%D8%A9%20LED" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="acc" data-price="41">
+<div class="card" data-cat="acc" data-price="41" id="tay-p-72e8ab61f6">
 <img src="/assets/catalog/2746dfcc5c151344.webp" alt="ساعة Naviforce رجالية بحزام جلدي" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">اكسسوارات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>ساعة Naviforce رجالية بحزام جلدي</h3>
@@ -584,7 +585,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>ساعة رجالية كوارتز من Naviforce، مقاومة للماء، مع عرض التاريخ، حزام جلدي وتصميم عسكري أنيق.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B3%D8%A7%D8%B9%D8%A9%20Naviforce%20%D8%B1%D8%AC%D8%A7%D9%84%D9%8A%D8%A9%20%D8%A8%D8%AD%D8%B2%D8%A7%D9%85%20%D8%AC%D9%84%D8%AF%D9%8A" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="acc" data-price="21">
+<div class="card" data-cat="acc" data-price="21" id="tay-p-0666fbc2c9">
 <img src="/assets/catalog/d442360e908e0ad6.webp" alt="سلسلة فضة إسترليني 925" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">اكسسوارات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>سلسلة فضة إسترليني 925</h3>
@@ -592,7 +593,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>سلسلة فضية من الفضة الإسترلينية عيار 925 بسمك 5 مم، تصميم رجالي/نسائي أنيق.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B3%D9%84%D8%B3%D9%84%D8%A9%20%D9%81%D8%B6%D8%A9%20%D8%A5%D8%B3%D8%AA%D8%B1%D9%84%D9%8A%D9%86%D9%8A%20925" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="acc" data-price="21">
+<div class="card" data-cat="acc" data-price="21" id="tay-p-5d54703c9c">
 <img src="/assets/catalog/a4cf58e309509350.webp" alt="سوار فضة 925 مرصع بالكريستال" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">اكسسوارات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>سوار فضة 925 مرصع بالكريستال</h3>
@@ -608,7 +609,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>طقم قلادة وأقراط بحجر على شكل دمعة مرصّع بالكريستال، مناسب للمناسبات.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B7%D9%82%D9%85%20%D9%82%D9%84%D8%A7%D8%AF%D8%A9%20%D9%88%D8%A3%D9%82%D8%B1%D8%A7%D8%B7%20%D8%A8%D8%AD%D8%AC%D8%B1%20%D8%AF%D9%85%D8%B9%D8%A9%20%D8%A3%D8%B2%D8%B1%D9%82" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="elec" data-price="22">
+<div class="card" data-cat="elec" data-price="22" id="tay-p-4f13913958">
 <img src="/assets/catalog/73c4b44da579fc05.webp" alt="فأرة لاسلكية بلوتوث بوضعين" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">إلكترونيات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>فأرة لاسلكية بلوتوث بوضعين</h3>
@@ -616,7 +617,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>فأرة كمبيوتر لاسلكية محمولة، تدعم بلوتوث و2.4 جيجا هرتز (وضعين)، لون أسود.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%81%D8%A3%D8%B1%D8%A9%20%D9%84%D8%A7%D8%B3%D9%84%D9%83%D9%8A%D8%A9%20%D8%A8%D9%84%D9%88%D8%AA%D9%88%D8%AB%20%D8%A8%D9%88%D8%B6%D8%B9%D9%8A%D9%86" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="elec" data-price="20">
+<div class="card" data-cat="elec" data-price="20" id="tay-p-eac556d65f">
 <img src="/assets/catalog/c40ffe1a025664c3.webp" alt="كابل Type-C شحن سريع 240 واط مع حامل" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">إلكترونيات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>كابل Type-C شحن سريع 240 واط مع حامل</h3>
@@ -624,7 +625,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>كابل شحن سريع USB-C بقدرة 240 واط، مع حامل جوال قابل للطي 2 في 1، يدعم آيفون وأندرويد.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%83%D8%A7%D8%A8%D9%84%20Type-C%20%D8%B4%D8%AD%D9%86%20%D8%B3%D8%B1%D9%8A%D8%B9%20240%20%D9%88%D8%A7%D8%B7%20%D9%85%D8%B9%20%D8%AD%D8%A7%D9%85%D9%84" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="elec" data-price="17">
+<div class="card" data-cat="elec" data-price="17" id="tay-p-908d5de3b6">
 <img src="/assets/catalog/2c1f9ab8e21e9cd8.webp" alt="كابل سامسونج Type-C أصلي 1.8 متر" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">إلكترونيات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>كابل سامسونج Type-C أصلي 1.8 متر</h3>
@@ -632,7 +633,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>كابل سامسونج Type-C أسود بطول 1.8 متر، شحن فائق السرعة ونقل بيانات بتيار 3 أمبير.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%83%D8%A7%D8%A8%D9%84%20%D8%B3%D8%A7%D9%85%D8%B3%D9%88%D9%86%D8%AC%20Type-C%20%D8%A3%D8%B5%D9%84%D9%8A%201.8%20%D9%85%D8%AA%D8%B1" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="elec" data-price="18">
+<div class="card" data-cat="elec" data-price="18" id="tay-p-d15e8a3591">
 <img src="/assets/catalog/e36862761050f753.webp" alt="مقياس التأكسج النبضي للإصبع" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">صحة</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>مقياس التأكسج النبضي للإصبع</h3>
@@ -640,7 +641,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>مقياس طبي محمول يقيس نسبة الأكسجين بالدم ونبض القلب، شاشة OLED واضحة، من Fireurus.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%82%D9%8A%D8%A7%D8%B3%20%D8%A7%D9%84%D8%AA%D8%A3%D9%83%D8%B3%D8%AC%20%D8%A7%D9%84%D9%86%D8%A8%D8%B6%D9%8A%20%D9%84%D9%84%D8%A5%D8%B5%D8%A8%D8%B9" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="elec" data-price="19">
+<div class="card" data-cat="elec" data-price="19" id="tay-p-b86e1bfc7f">
 <img src="/assets/catalog/96a6c8eae7d0c078.webp" alt="حقيبة لابتوب نيوبرين ناعمة" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">إلكترونيات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>حقيبة لابتوب نيوبرين ناعمة</h3>
@@ -648,7 +649,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>حقيبة واقية للابتوب من النيوبرين الناعم، تناسب مقاسات من 7 إلى 17 بوصة.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AD%D9%82%D9%8A%D8%A8%D8%A9%20%D9%84%D8%A7%D8%A8%D8%AA%D9%88%D8%A8%20%D9%86%D9%8A%D9%88%D8%A8%D8%B1%D9%8A%D9%86%20%D9%86%D8%A7%D8%B9%D9%85%D8%A9" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="car" data-price="117">
+<div class="card" data-cat="car" data-price="117" id="tay-p-6a6cc1a940">
 <img src="/assets/catalog/c6c5e55320355560.webp" alt="جهاز تشغيل السيارة 4 في 1 مع مضخة هواء" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">سيارة</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>جهاز تشغيل السيارة 4 في 1 مع مضخة هواء</h3>
@@ -656,7 +657,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>جهاز طوارئ احترافي من inabyte: يشغّل بطارية السيارة، منفاخ إطارات مدمج، وبنك طاقة للشحن، محمول وسهل الاستخدام.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AC%D9%87%D8%A7%D8%B2%20%D8%AA%D8%B4%D8%BA%D9%8A%D9%84%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%204%20%D9%81%D9%8A%201%20%D9%85%D8%B9%20%D9%85%D8%B6%D8%AE%D8%A9%20%D9%87%D9%88%D8%A7%D8%A1" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="car" data-price="5">
+<div class="card" data-cat="car" data-price="5" id="tay-p-2b2832fd5a">
 <img src="/assets/catalog/975c8d314a91fddc.webp" alt="قفاز غسيل السيارة قطيفة ناعمة" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">سيارة</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>قفاز غسيل السيارة قطيفة ناعمة</h3>
@@ -664,7 +665,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>قفاز غسيل قطيفة ناعمة ببطانة شبكية، يناسب هيكل السيارة والزجاج والجنط والاستخدام المنزلي، قابل لإعادة الاستخدام.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%82%D9%81%D8%A7%D8%B2%20%D8%BA%D8%B3%D9%8A%D9%84%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9%20%D9%82%D8%B7%D9%8A%D9%81%D8%A9%20%D9%86%D8%A7%D8%B9%D9%85%D8%A9%20%D8%A8%D9%805%20%D8%B1%D9%8A%D8%A7%D9%84" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="kitchen" data-price="5">
+<div class="card" data-cat="kitchen" data-price="5" id="tay-p-ee6021bccd">
 <img src="/assets/catalog/36fef5aa4f9cd6df.webp" alt="كرة شاي ستانلس ستيل" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">مطبخ</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>كرة شاي ستانلس ستيل</h3>
@@ -672,7 +673,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>مصفاة شاي وأعشاب ستانلس ستيل بشبكة دقيقة مع سلسلة، مناسبة للشاي السائب والبهارات.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%83%D8%B1%D8%A9%20%D8%B4%D8%A7%D9%8A%20%D8%B3%D8%AA%D8%A7%D9%86%D9%84%D8%B3%20%D8%B3%D8%AA%D9%8A%D9%84%20%D8%A8%D9%805%20%D8%B1%D9%8A%D8%A7%D9%84" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="care" data-price="10">
+<div class="card" data-cat="care" data-price="10" id="tay-p-b13c4d46ce">
 <img src="/assets/catalog/d5429547f9fef8d3.webp" alt="طقم عناية بالأظافر 10 في 1" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">عناية شخصية</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>طقم عناية بالأظافر 10 في 1</h3>
@@ -680,7 +681,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>طقم احترافي ستانلس ستيل بعلبة سفر أنيقة، للعناية باليدين والقدمين والوجه، لون أسود.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B7%D9%82%D9%85%20%D8%B9%D9%86%D8%A7%D9%8A%D8%A9%20%D8%A8%D8%A7%D9%84%D8%A3%D8%B8%D8%A7%D9%81%D8%B1%2010%20%D9%81%D9%8A%201%20%D8%A8%D9%8010%20%D8%B1%D9%8A%D8%A7%D9%84" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="kitchen" data-price="5">
+<div class="card" data-cat="kitchen" data-price="5" id="tay-p-2a5d8f948e">
 <img src="/assets/catalog/a1dc31705f7a3026.webp" alt="أكياس فلتر شاي 100 حبة" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">مطبخ</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>أكياس فلتر شاي 100 حبة</h3>
@@ -688,7 +689,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>أكياس شاي فارغة برباط من قماش غير منسوج، للشاي السائب والقهوة والأعشاب، 100 حبة.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A3%D9%83%D9%8A%D8%A7%D8%B3%20%D9%81%D9%84%D8%AA%D8%B1%20%D8%B4%D8%A7%D9%8A%20100%20%D8%AD%D8%A8%D8%A9%20%D8%A8%D9%805%20%D8%B1%D9%8A%D8%A7%D9%84" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="acc" data-price="6">
+<div class="card" data-cat="acc" data-price="6" id="tay-p-9633398d1e">
 <img src="/assets/catalog/26624bbdfc940724.webp" alt="طقم أقراط نسائية 12 زوج" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">إكسسوارات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>طقم أقراط نسائية 12 زوج</h3>
@@ -696,7 +697,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>12 زوج أقراط حلقية صغيرة مقاومة للماء بتصاميم متنوعة، تناسب الإطلالات اليومية والمناسبات.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B7%D9%82%D9%85%20%D8%A3%D9%82%D8%B1%D8%A7%D8%B7%20%D9%86%D8%B3%D8%A7%D8%A6%D9%8A%D8%A9%2012%20%D8%B2%D9%88%D8%AC%20%D8%A8%D9%806%20%D8%B1%D9%8A%D8%A7%D9%84" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="care" data-price="8">
+<div class="card" data-cat="care" data-price="8" id="tay-p-1cd528e3a4">
 <img src="/assets/catalog/2cd450a53807d76b.webp" alt="طقم مانيكير ستانلس ستيل" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">عناية شخصية</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>طقم مانيكير ستانلس ستيل</h3>
@@ -704,7 +705,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>طقم محمول للعناية بالأظافر مع حقيبة تخزين، قصافة ومبرد وأداة تنظيف أذن، للسفر والمنزل.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B7%D9%82%D9%85%20%D9%85%D8%A7%D9%86%D9%8A%D9%83%D9%8A%D8%B1%20%D8%B3%D8%AA%D8%A7%D9%86%D9%84%D8%B3%20%D8%B3%D8%AA%D9%8A%D9%84%20%D8%A8%D9%808%20%D8%B1%D9%8A%D8%A7%D9%84" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-cat="kitchen" data-price="6">
+<div class="card" data-cat="kitchen" data-price="6" id="tay-p-4cfa6c78e4">
 <img src="/assets/catalog/3e108bcc1e4b5a4a.webp" alt="مصفاة شاي معدنية بغطاء وسلسلة" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">مطبخ</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>مصفاة شاي معدنية بغطاء وسلسلة</h3>
@@ -714,7 +715,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 </div>
 
 
-<div class="card" data-cat="car" data-price="64">
+<div class="card" data-cat="car" data-price="64" id="tay-p-a1d8367f67">
 <img src="/assets/catalog/da991c47cbf7f4d5.webp" alt="إعلان شل هيلكس" style="width:100%;border-radius:10px;margin-bottom:8px" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">زيوت سيارات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>شل هيلكس HX5 10W-30 - الكرتون</h3>
@@ -723,7 +724,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B2%D9%8A%D8%AA%20%D8%B4%D9%84%20%D9%87%D9%8A%D9%84%D9%83%D8%B3%20HX5%2010W-30" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
 
-<div class="card" data-cat="clean" data-price="6">
+<div class="card" data-cat="clean" data-price="6" id="tay-p-ce165af7d5">
 <img class="full-product-photo" src="/assets/catalog/5f09d27f1d725c9e.webp" alt="إعلان الممسحة الدوارة" style="width:100%;border-radius:10px;margin-bottom:8px" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">منزلية</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>ممسحة دوارة مع جردل عصر</h3>
@@ -732,7 +733,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A7%D9%84%D9%85%D9%85%D8%B3%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%B1%D8%A9%20%D9%85%D8%B9%20%D8%AC%D8%B1%D8%AF%D9%84%20%D8%A7%D9%84%D8%B9%D8%B5%D8%B1" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
 
-<div class="card" data-cat="clean" data-price="13">
+<div class="card" data-cat="clean" data-price="13" id="tay-p-62a18ff4e7">
 <img src="/assets/catalog/f3dc50862391d084.webp" alt="إعلان منعم كومفورت" style="width:100%;border-radius:10px;margin-bottom:8px" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">منظفات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>منعم أقمشة كومفورت مركز 1.4 لتر</h3>
@@ -741,7 +742,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%D8%B9%D9%85%20%D9%83%D9%88%D9%85%D9%81%D9%88%D8%B1%D8%AA%201.4%20%D9%84%D8%AA%D8%B1" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
 
-<div class="card" data-cat="tools" data-price="13">
+<div class="card" data-cat="tools" data-price="13" id="tay-p-77d5520296">
 <img src="/assets/catalog/4992c2c82c815eff.webp" alt="إعلان طقم رؤوس المفك" style="width:100%;border-radius:10px;margin-bottom:8px" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">أدوات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>طقم رؤوس مفك براغي 10 قطع</h3>
@@ -759,7 +760,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A8%D8%AE%D8%A7%D8%AE%20%D8%B2%D9%8A%D8%AA%20%D9%84%D9%84%D8%B7%D8%A8%D8%AE%202%20%D9%81%D9%8A%201%20%28%D8%B1%D8%B4%20%D9%88%D8%B5%D8%A8%29" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
 
-<div class="card" data-cat="kitchen" data-price="6">
+<div class="card" data-cat="kitchen" data-price="6" id="tay-p-f4537e58fa">
 <img src="/assets/catalog/9084b391b5306309.webp" alt="إعلان هراسة الثوم" style="width:100%;border-radius:10px;margin-bottom:8px" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">مطبخ</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>هرّاسة ثوم يدوية بوعاء شفاف</h3>
@@ -768,7 +769,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%87%D8%B1%D9%91%D8%A7%D8%B3%D8%A9%20%D8%AB%D9%88%D9%85%20%D9%8A%D8%AF%D9%88%D9%8A%D8%A9%20%D8%A8%D9%88%D8%B9%D8%A7%D8%A1%20%D8%B4%D9%81%D8%A7%D9%81" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
 
-<div class="card" data-cat="clean" data-price="8">
+<div class="card" data-cat="clean" data-price="8" id="tay-p-2fa77848b4">
 <img src="/assets/catalog/09d74a61cd0c708c.webp" alt="إعلان أداة تنظيف المصارف" style="width:100%;border-radius:10px;margin-bottom:8px" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">منزلية</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>أداة مرنة لتنظيف المصارف</h3>
@@ -778,7 +779,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 </div>
 
 
-<div class="card" data-price="9" data-cat="clean" data-pick-product="kitchen-sponge">
+<div class="card" data-price="9" data-cat="clean" data-pick-product="kitchen-sponge" id="tay-p-421bdba295">
 <img src="/assets/catalog/99bc66f945233bc6.webp" alt="إسفنج تنظيف مطبخ (15 حبة)" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">مطبخ</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>إسفنج تنظيف مطبخ (15 حبة)</h3>
@@ -786,7 +787,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>وجهان: تنظيف وفرك، مضاد لخدش الأواني، مناسب للمطبخ والأطباق.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A5%D8%B3%D9%81%D9%86%D8%AC%20%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%D9%85%D8%B7%D8%A8%D8%AE%20%2815%20%D8%AD%D8%A8%D8%A9%29" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-price="10" data-cat="cloth">
+<div class="card" data-price="10" data-cat="cloth" id="tay-p-51175754ca">
 <img src="/assets/catalog/73b8a6b841aa2cae.webp" alt="جوارب رجالية كاجوال (5 أزواج)" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">ملابس</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>جوارب رجالية كاجوال (5 أزواج)</h3>
@@ -794,7 +795,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>خفيفة وجيدة التهوية، مقاس 36-44.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AC%D9%88%D8%A7%D8%B1%D8%A8%20%D8%B1%D8%AC%D8%A7%D9%84%D9%8A%D8%A9%20%D9%83%D8%A7%D8%AC%D9%88%D8%A7%D9%84%20%285%20%D8%A3%D8%B2%D9%88%D8%A7%D8%AC%29" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-price="8" data-cat="cloth">
+<div class="card" data-price="8" data-cat="cloth" id="tay-p-9dd027bdc5">
 <img src="/assets/catalog/b9c34397f84bf7a4.webp" alt="جوارب نسائية قصيرة (5 أزواج)" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">ملابس</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>جوارب نسائية قصيرة (5 أزواج)</h3>
@@ -802,7 +803,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>قطن مانع للانزلاق، 5 ألوان.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AC%D9%88%D8%A7%D8%B1%D8%A8%20%D9%86%D8%B3%D8%A7%D8%A6%D9%8A%D8%A9%20%D9%82%D8%B5%D9%8A%D8%B1%D8%A9%20%285%20%D8%A3%D8%B2%D9%88%D8%A7%D8%AC%29" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-price="9" data-cat="clean">
+<div class="card" data-price="9" data-cat="clean" id="tay-p-37ff2992b9">
 <img src="/assets/catalog/ad6d7e0d118bd1e2.webp" alt="أكياس زبالة برباط (36 حبة)" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">تنظيف</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>أكياس زبالة برباط (36 حبة)</h3>
@@ -810,7 +811,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>مقاومة للتسريب، إغلاق برباط سهل، لون أسود.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A3%D9%83%D9%8A%D8%A7%D8%B3%20%D8%B2%D8%A8%D8%A7%D9%84%D8%A9%20%D8%A8%D8%B1%D8%A8%D8%A7%D8%B7%20%2836%20%D8%AD%D8%A8%D8%A9%29" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-price="9" data-cat="clean">
+<div class="card" data-price="9" data-cat="clean" id="tay-p-9f5fa9dba4">
 <img src="/assets/catalog/4ea452f6f0535706.webp" alt="أكياس زبالة (100 حبة / 5 رولات)" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">تنظيف</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>أكياس زبالة (100 حبة / 5 رولات)</h3>
@@ -818,7 +819,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>محكمة ضد التسريب، لون أزرق.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A3%D9%83%D9%8A%D8%A7%D8%B3%20%D8%B2%D8%A8%D8%A7%D9%84%D8%A9%20%28100%20%D8%AD%D8%A8%D8%A9%20/%205%20%D8%B1%D9%88%D9%84%D8%A7%D8%AA%29" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-price="5" data-cat="kitchen">
+<div class="card" data-price="5" data-cat="kitchen" id="tay-p-a2a83aa617">
 <img src="/assets/catalog/238c05809d7d3927.webp" alt="سكينة تقطيع مموّجة (كرينكل)" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">مطبخ</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>سكينة تقطيع مموّجة (كرينكل)</h3>
@@ -826,7 +827,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>ستانلس حاد، تقطيع مموّج للبطاطس والخضار.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B3%D9%83%D9%8A%D9%86%D8%A9%20%D8%AA%D9%82%D8%B7%D9%8A%D8%B9%20%D9%85%D9%85%D9%88%D9%91%D8%AC%D8%A9%20%28%D9%83%D8%B1%D9%8A%D9%86%D9%83%D9%84%29" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-price="6" data-cat="kitchen">
+<div class="card" data-price="6" data-cat="kitchen" id="tay-p-1c9b9cb0a5">
 <img src="/assets/catalog/aac71a5b6df8a99d.webp" alt="فتاحة علب وقوارير 2 في 1" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">مطبخ</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>فتاحة علب وقوارير 2 في 1</h3>
@@ -834,7 +835,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>ستانلس ستيل، مقبض مانع للانزلاق.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%81%D8%AA%D8%A7%D8%AD%D8%A9%20%D8%B9%D9%84%D8%A8%20%D9%88%D9%82%D9%88%D8%A7%D8%B1%D9%8A%D8%B1%202%20%D9%81%D9%8A%201" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-price="5" data-cat="care">
+<div class="card" data-price="5" data-cat="care" id="tay-p-fe4d02bc0c">
 <img src="/assets/catalog/5a9e0f776b112886.webp" alt="فرشاة تنظيف نظارات ميني" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">نظارات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>فرشاة تنظيف نظارات ميني</h3>
@@ -842,7 +843,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>بوجهين للعدسات، صغيرة ومحمولة.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%81%D8%B1%D8%B4%D8%A7%D8%A9%20%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%D9%86%D8%B8%D8%A7%D8%B1%D8%A7%D8%AA%20%D9%85%D9%8A%D9%86%D9%8A" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-price="8" data-cat="kitchen">
+<div class="card" data-price="8" data-cat="kitchen" id="tay-p-22bb17b11e">
 <img src="/assets/catalog/4f4869c9d070e84a.webp" alt="قطاعة خضار وفواكه متعددة" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">مطبخ</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>قطاعة خضار وفواكه متعددة</h3>
@@ -850,7 +851,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>ستانلس متين، للموز والخيار والنقانق.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%82%D8%B7%D8%A7%D8%B9%D8%A9%20%D8%AE%D8%B6%D8%A7%D8%B1%20%D9%88%D9%81%D9%88%D8%A7%D9%83%D9%87%20%D9%85%D8%AA%D8%B9%D8%AF%D8%AF%D8%A9" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-price="6" data-cat="elec">
+<div class="card" data-price="6" data-cat="elec" id="tay-p-3d8e5cae1e">
 <img src="/assets/catalog/618ba98f7b8ef975.webp" alt="كيبل Type-C إلى Type-C (60 واط)" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">جوالات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>كيبل Type-C إلى Type-C (60 واط)</h3>
@@ -858,7 +859,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>شحن سريع 60W، مجدول ومتين.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%83%D9%8A%D8%A8%D9%84%20Type-C%20%D8%A5%D9%84%D9%89%20Type-C%20%2860%20%D9%88%D8%A7%D8%B7%29" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-price="7" data-cat="kitchen">
+<div class="card" data-price="7" data-cat="kitchen" id="tay-p-128f09ddc4">
 <img src="/assets/catalog/4c2c8c4b2f1d97ff.webp" alt="فتاحة قوارير وعلب مغناطيسية" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">مطبخ</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>فتاحة قوارير وعلب مغناطيسية</h3>
@@ -867,7 +868,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%81%D8%AA%D8%A7%D8%AD%D8%A9%20%D9%82%D9%88%D8%A7%D8%B1%D9%8A%D8%B1%20%D9%88%D8%B9%D9%84%D8%A8%20%D9%85%D8%BA%D9%86%D8%A7%D8%B7%D9%8A%D8%B3%D9%8A%D8%A9" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
 
-<div class="card" data-price="11" data-cat="cloth">
+<div class="card" data-price="11" data-cat="cloth" id="tay-p-66cd75bb31">
 <img src="/assets/catalog/278d6f22933150d8.webp" alt="تي شيرت رجالي فضفاض (أسود)" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">ملابس</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>تي شيرت رجالي فضفاض (أسود)</h3>
@@ -875,7 +876,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>كم قصير، قصة فضفاضة مريحة، مقاس L.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AA%D9%8A%20%D8%B4%D9%8A%D8%B1%D8%AA%20%D8%B1%D8%AC%D8%A7%D9%84%D9%8A%20%D9%81%D8%B6%D9%81%D8%A7%D8%B6%20%28%D8%A3%D8%B3%D9%88%D8%AF%29" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-price="5" data-cat="elec">
+<div class="card" data-price="5" data-cat="elec" id="tay-p-45e662d0f4">
 <img src="/assets/catalog/7996e8f403f7baaf.webp" alt="محول OTG من Type-C إلى USB" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">جوالات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>محول OTG من Type-C إلى USB</h3>
@@ -883,7 +884,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <p>لشحن ونقل البيانات، USB-C ذكر إلى USB 2.0 أنثى.</p>
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D8%AD%D9%88%D9%84%20OTG%20%D9%85%D9%86%20Type-C%20%D8%A5%D9%84%D9%89%20USB" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
-<div class="card" data-price="8" data-cat="elec">
+<div class="card" data-price="8" data-cat="elec" id="tay-p-5af2e92bbb">
 <img src="/assets/catalog/50d1fe61da13b044.webp" alt="حامل ثلاثي القوائم للجوال" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">جوالات</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
 <h3>حامل ثلاثي القوائم للجوال</h3>
@@ -940,7 +941,7 @@ if(mic){if(!SR){mic.style.display='none';}else{mic.onclick=function(){try{var r=
 })();
 </script>
 <p style="margin:18px 0;text-align:center"><a id="ring-gallery-link" href="/ring-preview.html" style="display:inline-block;padding:10px 16px;border:1px solid #8fd3c7;border-radius:999px;color:#8fd3c7;text-decoration:underline;background:#0d253c">معاينة مجسّمات الخواتم</a></p>
-<h2 class="section">اختر سعر منتجك</h2>
+<h2 class="section" id="tay-price-tool">اختر سعر منتجك</h2>
 <div class="pickbox" id="pick">
 <style>
 .pickbox{margin:0 0 18px;background:linear-gradient(160deg,#0d2540,#071627) padding-box,linear-gradient(115deg,#8fd3c7,#1f6f62,#8fd3c7,#43e0ae,#8fd3c7) border-box;background-size:100% 100%,320% 320%;border:3px solid transparent;color:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 18px 44px rgba(4,16,30,.35),0 0 26px rgba(143,211,199,.22);position:relative;overflow:hidden;animation:borderflow 5.5s linear infinite,pkfloat 6s ease-in-out infinite}
@@ -1286,21 +1287,54 @@ cards.forEach(c=>{
   if(o && c.dataset.stock !== 'sold-out'){for(const k in PAY){if(t.includes(k)){const a=document.createElement('a');a.className='btn pay';a.href=PAY[k];a.target='_blank';a.rel='noopener';a.textContent='ادفع الآن';o.appendChild(a);}}}
   c.querySelectorAll('img').forEach(i=>i.loading='lazy');
 });
-const secs=[...document.querySelectorAll('h2.section')];
-const pills=document.getElementById('pills');
-function mk(txt,fn,on){const b=document.createElement('button');b.textContent=txt;if(on)b.className='on';b.onclick=()=>{pills.querySelectorAll('button').forEach(x=>x.className='');b.className='on';fn();};pills.appendChild(b);}
+const secs=[...document.querySelectorAll('h2.section')],pills=document.getElementById('pills'),q=document.getElementById('q');
+const ownGrid=document.getElementById('s1grid'), ownHeading=document.getElementById('s1'),empty=document.getElementById('empty');
+const count=document.getElementById('tay-found'),available=document.getElementById('tay-available'),resetBtn=document.getElementById('tay-reset');
+const category=[...document.querySelectorAll('#cats button')],prices=[...document.querySelectorAll('#pcats button')];
+const state={section:-1,cat:'all',price:'all'};const sections=[];
+function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[٠-٩]/g,function(x){return String(x.charCodeAt(0)-1632)}).replace(/[۰-۹]/g,function(x){return String(x.charCodeAt(0)-1776)}).replace(/[\u0610-\u061a\u064b-\u065f\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/(^|[^\p{L}])(?:كيبل|كبل)(?=$|[^\p{L}])/gu,'$1كابل').replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
 function groupOf(h){const r=[];let n=h.nextElementSibling;while(n&&n.tagName!=='H2'&&n.tagName!=='FOOTER'){r.push(n);n=n.nextElementSibling;}return r;}
-function show(i){secs.forEach((s,j)=>{const v=(i<0||i===j);s.style.display=v?'':'none';groupOf(s).forEach(g=>g.style.display=v?'':'none');});document.getElementById('q').value='';document.body.classList.remove('searching');cards.forEach(c=>c.style.display='');document.getElementById('empty').style.display='none';
-  cards.forEach(c=>{if(c.dataset.end&&new Date(c.dataset.end+'T23:59:59+03:00')<new Date())c.style.display='none';});
-  if(i>=0&&secs[i]){window.scrollTo({top:secs[i].getBoundingClientRect().top+window.pageYOffset-170,behavior:'smooth'});}}
-mk('الكل',()=>show(-1),true);
-secs.forEach((s,i)=>{const n=s.textContent.replace(/\(.*?\)/g,'').replace('عرض خاص من صاحب الموقع','منتجاتنا').replace('عروض المتاجر الكبرى','المتاجر').replace('أكواد خصم وتطبيقات','أكواد خصم').replace('صيدات المنتجات','صيدات').trim();mk(n,()=>show(i));});
-document.getElementById('q').addEventListener('input',e=>{
-  const v=e.target.value.trim().toLowerCase();let any=false;
-  secs.forEach(s=>{s.style.display='';groupOf(s).forEach(g=>g.style.display='');});
-  cards.forEach(c=>{const expired=c.dataset.end&&new Date(c.dataset.end+'T23:59:59+03:00')<new Date();const ok=!expired&&(!v||c.textContent.toLowerCase().includes(v));c.style.display=ok?'':'none';if(ok)any=true;});
-  document.getElementById('empty').style.display=any?'none':'block';
-});
+const groups=secs.map(function(s){return groupOf(s)});
+const listing=cards.map(function(c){return {card:c,own:c.parentElement===ownGrid,sec:groups.findIndex(function(g){return g.some(function(n){return n.contains(c)})}),words:norm((c.querySelector('h3')?.textContent||'')+' '+[...c.querySelectorAll(':scope>p,.price')].map(function(n){return n.textContent}).join(' '))};});
+function expired(c){return !!c.dataset.end&&new Date(c.dataset.end+'T23:59:59+03:00')<new Date();}
+function syncButtons(list,predicate){list.forEach(function(b,i){const on=predicate(b,i);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
+function apply(){
+ const terms=norm(q.value).split(/\s+/).filter(Boolean),ownFacets=state.cat!=='all'||state.price!=='all'||available.checked;
+ const narrowed=ownFacets||terms.length>0||state.section>=0;
+ const totals=secs.map(function(){return 0});let hits=0;
+ listing.forEach(function(x){
+  const c=x.card,price=Number(c.dataset.price);
+  let ok=!expired(c)&&(state.section<0||state.section===x.sec)&&(!ownFacets||x.own)&&terms.every(function(word){return /^\d+$/.test(word)?x.words.split(' ').includes(word):x.words.includes(word);});
+  if(ok&&x.own){
+   if(state.cat!=='all'&&c.dataset.cat!==state.cat)ok=false;
+   if(state.price==='lo'&&!(price>=1&&price<=10))ok=false;
+   if(state.price==='hi'&&!(price>10&&price<=50))ok=false;
+   if(state.price==='hi2'&&!(price>50))ok=false;
+   if(available.checked&&(c.dataset.stock||!c.querySelector('.ord a.btn.wa')))ok=false;
+  }
+  c.hidden=!ok;c.style.display=ok?'':'none';if(ok){c.classList.add('in');hits++;if(x.sec>=0)totals[x.sec]++;}
+ });
+ secs.forEach(function(s,i){
+  const hasListing=listing.some(function(x){return x.sec===i}),show=hasListing?(!narrowed||totals[i]>0||s===ownHeading&&ownFacets):((state.section<0||state.section===i)&&!ownFacets&&(!terms.length||s.id!=='tay-price-tool'));
+  s.style.display=show?'':'none';groups[i].forEach(function(g){if(g.tagName!=='SCRIPT'&&g.tagName!=='STYLE')g.style.display=show?'':'none';});
+ });
+ syncButtons(sections,function(b,i){return i-1===state.section});syncButtons(category,function(b){return b.dataset.cat===state.cat});syncButtons(prices,function(b){return b.dataset.pr===state.price});
+ document.body.classList.toggle('tay-single-result',narrowed&&hits===1);
+ count.hidden=!narrowed;count.textContent=hits.toLocaleString('ar-SA')+' نتيجة';resetBtn.hidden=!narrowed;
+ empty.style.display=!hits&&narrowed?'block':'none';document.getElementById('emptywa').hidden=!q.value.trim();
+}
+function clearFacets(){state.cat='all';state.price='all';available.checked=false;}
+function reset(){state.section=-1;q.value='';clearFacets();apply();}
+function selectSection(i){state.section=i;clearFacets();apply();if(i>=0&&secs[i]&&getComputedStyle(secs[i]).display!=='none')secs[i].scrollIntoView({block:'start'});}
+function makeSection(label,i){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=function(){selectSection(i);};pills.appendChild(b);sections.push(b);}
+makeSection('الكل',-1);secs.forEach(function(s,i){const text=s.textContent.replace(/\(.*?\)/g,'').replace('عرض خاص من صاحب الموقع','منتجاتنا').replace('عروض المتاجر الكبرى','المتاجر').replace('أكواد خصم وتطبيقات','أكواد خصم').replace('صيدات المنتجات','صيدات').trim();makeSection(text,i);});
+function limitToCatalog(){if(state.section!==-1)state.section=secs.indexOf(ownHeading);}
+category.forEach(function(b){b.onclick=function(){state.cat=b.dataset.cat;limitToCatalog();apply();}});
+prices.forEach(function(b){b.onclick=function(){state.price=b.dataset.pr;limitToCatalog();apply();}});
+available.onchange=function(){limitToCatalog();apply();};q.addEventListener('input',apply);resetBtn.onclick=function(){reset();q.focus({preventScroll:true});};
+window.tayResetFilters=reset;
+document.querySelector('.tay-market-link')?.addEventListener('click',function(){if(getComputedStyle(document.getElementById('s2')).display==='none')reset();});
+apply();
 </script>
 <script>
 (function(){
@@ -1308,9 +1342,9 @@ document.getElementById('q').addEventListener('input',e=>{
   var so=document.getElementById('stat-offers'); if(so) so.textContent=n;
   window.goToCard=function(c){
     if(!c)return;
-    var hid=c.style.display==='none',n=c.parentElement;
+    var hid=c.hidden||c.style.display==='none',n=c.parentElement;
     while(n&&n!==document.body){if(n.style&&n.style.display==='none'){hid=true;break;}n=n.parentElement;}
-    if(hid){var p0=document.querySelector('#pills button');if(p0)p0.click();}
+    if(hid&&window.tayResetFilters)window.tayResetFilters();
     c.classList.add('in');c.style.transitionDelay='0ms';
     window.scrollTo({top:c.getBoundingClientRect().top+window.pageYOffset-175,behavior:'smooth'});
     c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');
@@ -1564,7 +1598,8 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
 })();
 </script>
 <style>
-body.searching .grid{grid-template-columns:repeat(auto-fit,minmax(280px,340px));justify-content:center}
+@media(max-width:640px){body.tay-single-result #tay-wa-float{right:auto;left:14px;bottom:calc(134px + env(safe-area-inset-bottom,0px))}}
+#tay-filter-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:2px 0 5px}#tay-filter-actions label,#tay-reset{min-height:44px;display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#15584e;font-size:.86rem}#tay-filter-actions input{width:18px;height:18px;accent-color:#12594b}#tay-reset{background:none;border:0;text-decoration:underline;cursor:pointer;font-family:inherit;padding:0 3px}#tay-found{font-size:.82rem;color:#355b56}#tay-filter-actions [hidden],#emptywa[hidden]{display:none!important}#tay-pd-copyline{display:flex;align-items:center;flex-wrap:wrap;gap:2px 9px;margin-top:6px}#tay-pd-copy{min-height:44px;border:1px solid #b5cdc5;border-radius:9px;background:#f5faf7;color:#124d3f;padding:7px 10px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}#tay-pd-status{font-size:.8rem;color:#175a48}#tay-pd-url{width:100%;font-size:16px;border:1px solid #a5bab2;border-radius:8px;padding:7px;color:#102733;direction:ltr}#tay-pd-url[hidden]{display:none}#tay-shared-missing{border:1px solid #bad4cc;color:#15574d;padding:9px 12px;border-radius:10px;margin:8px 0}
 #bar.scrolled #pills{display:none}
 .ord .btn.cart{background:#f5b301;color:#071627;cursor:pointer;border:none;font-family:inherit}
 .ord .btn.cart:hover{background:#ffc627}
@@ -1687,7 +1722,7 @@ notep.style.display=bill.unknown?'block':'none';
 dr.querySelector('.bankbox').hidden=bill.unknown;
 items.innerHTML=c.map(function(x,i){return '<div class="crow"><div class="nm">'+x.name+'</div>'+(x.price!=null?'<div class="pr">'+x.price+' ريال</div>':'')+'<div class="cq"><button data-a="m" data-i="'+i+'">−</button><b>'+x.qty+'</b><button data-a="p" data-i="'+i+'"'+(x.qty>=limitFor(x.name)?' disabled':'')+'>+</button></div></div>'}).join('');
 }
-window.tyhAdd=function(name,price){if(soldOutModel(name))return;price=livePhilipsPrice(name,price);var c=gc(),f=null;for(var i=0;i<c.length;i++)if(c[i].name===name)f=c[i];if(f&&f.qty>=limitFor(name)){dr.classList.add('on');sc.classList.add('on');return;}if(f)f.qty++;else c.push({name:name,price:price,qty:1});sc2(c);dr.classList.add('on');sc.classList.add('on');try{fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'إضافة للسلة - طيحناها',message:'عميل أضاف للسلة: '+name+' - '+price+' ريال'})}).catch(function(){})}catch(e){}};
+window.tyhAdd=function(name,price){if(soldOutModel(name))return;price=livePhilipsPrice(name,price);var c=gc(),f=null;for(var i=0;i<c.length;i++)if(c[i].name===name)f=c[i];if(f&&f.qty>=limitFor(name)){dr.classList.add('on');sc.classList.add('on');return;}if(f)f.qty++;else c.push({name:name,price:price,qty:1});sc2(c);dr.classList.add('on');sc.classList.add('on');};
 items.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=gc(),i=+b.dataset.i;if(!c[i])return;if(b.dataset.a==='p'){if(c[i].qty>=limitFor(c[i].name))return;c[i].qty++;}else{c[i].qty--;if(c[i].qty<1)c.splice(i,1)}sc2(c)});
 fab.onclick=function(){dr.classList.add('on');sc.classList.add('on')};
 document.getElementById('cartx').onclick=sc.onclick=function(){dr.classList.remove('on');sc.classList.remove('on')};
@@ -1751,8 +1786,6 @@ document.querySelectorAll('#s1grid > .card[data-low-stock-until]').forEach(funct
 });
 var barEl=document.getElementById('bar');
 addEventListener('scroll',function(){barEl.classList.toggle('scrolled',scrollY>140)},{passive:true});
-var q=document.getElementById('q');
-if(q)q.addEventListener('input',function(){document.body.classList.toggle('searching',!!q.value.trim())});
 refreshPhilipsCart();
 render();
 var direct=location.hash.match(/^#tay-add=([a-z-]+)$/);
@@ -1772,23 +1805,7 @@ if(!SR2){qmic.style.display='none';}else{qmic.onclick=function(){try{var r2=new 
 })();
 </script>
 
-<script>
-(function(){
-var cat='all',pr='all';
-var cb=document.querySelectorAll('#cats button'),pb=document.querySelectorAll('#pcats button');
-function apply(){
-document.querySelectorAll('#s1grid .card').forEach(function(card){
-var p=parseFloat(card.dataset.price),ok=(cat==='all'||card.dataset.cat===cat);
-if(ok&&pr==='lo')ok=!isNaN(p)&&p>=1&&p<=10;
-if(ok&&pr==='hi')ok=!isNaN(p)&&p>10&&p<=50;
-if(ok&&pr==='hi2')ok=!isNaN(p)&&p>50;
-card.hidden=!ok;if(ok)card.classList.add('in');});
-}
-function wire(list,set){list.forEach(function(b){b.onclick=function(){list.forEach(function(x){x.classList.remove('on')});b.classList.add('on');set(b.dataset.cat||b.dataset.pr);apply();};});}
-wire(cb,function(v){cat=v});
-wire(pb,function(v){pr=v});
-})();
-</script>
+
 <style id="tay-flip">
 #s1grid>.card.tay-card-ready>p.tay-card-copy{display:none}
 #s1grid>.card>.tay-card-photo{position:relative;width:100%;border-radius:8px;overflow:hidden;background:#f5f8fa}
@@ -1824,10 +1841,16 @@ wire(pb,function(v){pr=v});
 #s1grid>.card[data-cat]{cursor:pointer}
 @media(max-width:640px){#s1grid>.card>.tay-card-photo>img{max-height:108px}}
 </style>
-<div id="pdm" role="dialog" aria-modal="true" aria-labelledby="pdn"><div class="bx"><div class="tay-flip-head"><span class="tay-flip-title">وجه البطاقة الآخر</span><button class="x" type="button" aria-label="إغلاق الأوصاف والرجوع للصورة">الرجوع للصورة</button></div><div class="tay-flip-body"><div class="tay-flip-info"><div><h3 id="pdn"></h3><div><span class="pr" id="pdp"></span><span class="ob" id="pdo" style="display:none"></span></div><div class="ch" id="pdc"></div></div><img id="pdi" alt=""></div><p class="ds" id="pdd"></p><p id="pd-opt-note" class="tay-flip-opt" hidden></p><a id="pd-link" hidden>افتح صفحة المنتج</a><div class="acts"><a class="w" id="pdw" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب</a><button class="c" id="pdk" type="button">أضف للسلة</button><span id="pd-stock" class="stock-note" hidden></span></div></div></div></div>
+<div id="pdm" role="dialog" aria-modal="true" aria-labelledby="pdn"><div class="bx"><div class="tay-flip-head"><span class="tay-flip-title">وجه البطاقة الآخر</span><button class="x" type="button" aria-label="إغلاق الأوصاف والرجوع للصورة">الرجوع للصورة</button></div><div class="tay-flip-body"><div class="tay-flip-info"><div><h3 id="pdn"></h3><div><span class="pr" id="pdp"></span><span class="ob" id="pdo" style="display:none"></span></div><div class="ch" id="pdc"></div></div><img id="pdi" alt=""></div><p class="ds" id="pdd"></p><p id="pd-opt-note" class="tay-flip-opt" hidden></p><a id="pd-link" hidden>افتح صفحة المنتج</a><div id="tay-pd-copyline"><button id="tay-pd-copy" type="button">انسخ رابط المنتج</button><span id="tay-pd-status" role="status"></span><input id="tay-pd-url" aria-label="رابط المنتج" type="url" readonly hidden></div><div class="acts"><a class="w" id="pdw" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب</a><button class="c" id="pdk" type="button">أضف للسلة</button><span id="pd-stock" class="stock-note" hidden></span></div></div></div></div>
 <script>
 (function(){
 var m=document.getElementById('pdm'),cur=null,returnTo=null,closeBtn=m.querySelector('.x'),scrollStyle='';
+var shareBtn=document.getElementById('tay-pd-copy'),shareStatus=document.getElementById('tay-pd-status'),shareField=document.getElementById('tay-pd-url');
+function sharePath(c){return c.dataset.productPage?'/products/'+c.dataset.productPage+'/':c.id?'/#tay-product='+encodeURIComponent(c.id):'';}
+shareBtn.addEventListener('click',async function(){
+ var url=shareField.value;shareStatus.textContent='';if(!url)return;
+ try{await navigator.clipboard.writeText(url);if(shareField.value===url&&m.classList.contains('on'))shareStatus.textContent='تم نسخ الرابط';}catch(_){if(shareField.value!==url||!m.classList.contains('on'))return;shareField.hidden=false;shareField.focus();shareField.select();shareStatus.textContent='انسخ الرابط المحدد';}
+});
 function close(restore){if(!m.classList.contains('on'))return;m.classList.remove('on');document.body.style.overflow=scrollStyle;if(restore!==false&&returnTo&&returnTo.isConnected)returnTo.focus({preventScroll:true});}
 closeBtn.onclick=function(){close()};
 m.onclick=function(e){if(e.target===m)close()};
@@ -1835,7 +1858,7 @@ addEventListener('keydown',function(e){
  if(!m.classList.contains('on'))return;
  if(e.key==='Escape'){e.preventDefault();close();return;}
  if(e.key!=='Tab')return;
- var stops=[...m.querySelectorAll('button:not(:disabled),a[href]')].filter(function(x){return x.getClientRects().length;});
+ var stops=[...m.querySelectorAll('button:not(:disabled),a[href],input:not(:disabled)')].filter(function(x){return x.getClientRects().length;});
  var first=stops[0],last=stops[stops.length-1];
  if(e.shiftKey&&(document.activeElement===first||!m.contains(document.activeElement))){e.preventDefault();last.focus();}
  else if(!e.shiftKey&&(document.activeElement===last||!m.contains(document.activeElement))){e.preventDefault();first.focus();}
@@ -1859,6 +1882,7 @@ avail.hidden=!(sold||soon);avail.textContent=sold?'نفدت الكمية':soon?'
 var note=document.getElementById('pd-opt-note'),foot=soon?c.querySelector(':scope>p:last-child'):null;note.textContent=foot&&foot!==d?foot.textContent.trim():'';note.hidden=!note.textContent;
 var pl=document.getElementById('pd-link');pl.hidden=!c.dataset.productPage;
 if(!pl.hidden)pl.href='/products/'+c.dataset.productPage+'/';else pl.removeAttribute('href');
+var path=sharePath(c);shareBtn.hidden=!path;shareField.value=path?new URL(path,location.origin).href:'';shareField.hidden=true;shareStatus.textContent='';
 m.classList.add('on');document.body.style.overflow='hidden';m.querySelector('.bx').scrollTop=0;closeBtn.focus({preventScroll:true});
 }
 document.querySelectorAll('#s1grid > .card[data-cat]').forEach(function(c){
@@ -1868,6 +1892,14 @@ document.querySelectorAll('#s1grid > .card[data-cat]').forEach(function(c){
  if(desc)desc.classList.add('tay-card-copy');c.classList.add('tay-card-ready');
 });
 window.tayOpenProduct=function(c,trigger){open(c,trigger)};
+function openProductLink(){
+ var raw=location.hash.match(/^#tay-product=(.+)$/),notice=document.getElementById('tay-shared-missing');if(notice)notice.remove();if(!raw)return;
+ var key;try{key=decodeURIComponent(raw[1]);}catch(_){return;}var c=document.getElementById(key);
+ if(!c||!c.matches('#s1grid>.card')){notice=document.createElement('p');notice.id='tay-shared-missing';notice.setAttribute('role','status');notice.textContent='رابط المنتج غير متاح حاليًا. تقدر تتصفح المنتجات هنا.';document.getElementById('s1').after(notice);return;}
+ if(c.hidden&&window.tayResetFilters)window.tayResetFilters();
+ if(m.classList.contains('on'))close(false);c.scrollIntoView({block:'center'});open(c,c.querySelector('.tay-details'));
+}
+addEventListener('hashchange',openProductLink);openProductLink();
 document.addEventListener('click',function(e){if(e.target.closest('a,button,input,select,textarea'))return;var c=e.target.closest('.card[data-cat]');if(c)open(c);});
 document.getElementById('pdk').onclick=function(){if(!cur)return;var b=cur.querySelector('.btn.cart');if(b){close(false);b.click();document.getElementById('cartx').focus({preventScroll:true});}else close();};
 })();
