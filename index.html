@@ -320,6 +320,15 @@ h2.section.in{opacity:1;transform:none}
 .csummary{border-top:1px solid #e8edf3;padding-top:5px;margin-top:5px}.csum{gap:12px}.cpart{color:#33475c;font-size:.91rem;font-weight:600;margin:7px 0}.bankbox[hidden]{display:none}
 @media(max-width:640px){.hero-inner{padding:13px 16px 14px;gap:10px}.topnav .logoring img{width:40px!important;height:40px!important}.hero p.sub{font-size:.86rem}.spotbody{grid-template-columns:96px minmax(0,1fr)}#spotimg{width:96px;height:96px}#s1grid>.card>img{max-height:108px}}
 </style>
+<style id="tay-spot-motion">
+.tay-spot-photo{position:relative;overflow:hidden;border-radius:8px}.tay-spot-photo img{display:block}
+@media(prefers-reduced-motion:no-preference){
+ .spotwrap:not([hidden]) .spot{animation:tay-spot-enter 460ms cubic-bezier(.22,.61,.36,1) both}
+ .tay-spot-photo::after{content:"";position:absolute;inset:-25% auto -25% 0;width:32%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);pointer-events:none;opacity:0;animation:tay-spot-glint 620ms ease-out 360ms both}
+}
+@keyframes tay-spot-enter{from{opacity:.62;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes tay-spot-glint{0%{opacity:0;transform:translateX(-130%) skewX(-18deg)}30%{opacity:.7}72%{opacity:.6}100%{opacity:0;transform:translateX(420%) skewX(-18deg)}}
+</style>
 </head>
 <body>
 <header>
@@ -349,7 +358,7 @@ h2.section.in{opacity:1;transform:none}
 <div class="spot" id="spot">
 <div class="spotband">مختارة من منتجاتنا</div>
 <div class="spotbody">
-<img id="spotimg" width="120" height="120" fetchpriority="high" alt="">
+<div class="tay-spot-photo"><img id="spotimg" width="120" height="120" fetchpriority="high" alt=""></div>
 <div class="tay-spot-copy"><div class="spottitle" id="spottitle"></div>
 <span class="spotprice" id="spotprice"></span>
 <button class="spotbtn" id="spotbtn" type="button">شوف العرض</button></div>
