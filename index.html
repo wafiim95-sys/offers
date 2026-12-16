@@ -335,6 +335,33 @@ h2.section.in{opacity:1;transform:none}
 <style id="tay-rotating-spot">
 #spot-rotation{display:flex;align-items:center;padding:0 12px 6px}#spot-rotation[hidden]{display:none}#spot-pager{display:flex;align-items:center;gap:2px}#spot-pager button{appearance:none;border:0;background:transparent;border-radius:7px;cursor:pointer;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0}#spot-pager button::before{content:"";width:8px;height:8px;border-radius:99px;background:#99b2ad}#spot-pager button[aria-current=true]::before{background:#0b6556;width:14px}#spot-rotation button:focus-visible{outline:2px solid #0c7465;outline-offset:1px}.spot .spottitle{min-height:2.7em}.spot .tay-spot-copy{min-width:0}
 </style>
+<style id="tay-live-stack-style">
+#tay-live-stack{--stack-gap:8px;--stack-height:242px;--stack-width:calc((100% - 2 * var(--stack-gap)) / 3);min-width:0;background:#edf3f8;border-radius:16px;padding-block:15px 12px;color:#0a1e32}
+#tay-live-stack[hidden]{display:none}
+#tay-live-deck{position:relative;isolation:isolate;height:calc(var(--stack-height) + 18px);transition:height .33s cubic-bezier(.18,.8,.25,1)}
+#tay-live-stack[data-open=true] #tay-live-deck{height:var(--stack-height)}
+.tay-live-slot{position:absolute;inset-inline-start:0;width:var(--stack-width);height:var(--stack-height);z-index:3;transform:translateX(-100%) translateX(calc(-1 * var(--stack-gap)));transition:transform .42s cubic-bezier(.18,.8,.24,1)}
+.tay-live-slot:nth-child(2){z-index:2;transform:translateX(-100%) translateX(calc(-1 * var(--stack-gap))) translate(-9px,8px) rotate(-3deg)}
+.tay-live-slot:nth-child(3){z-index:1;transform:translateX(-100%) translateX(calc(-1 * var(--stack-gap))) translate(-17px,14px) rotate(-5deg)}
+#tay-live-stack[data-open=true] .tay-live-slot:nth-child(1){transform:translateX(0)}
+#tay-live-stack[data-open=true] .tay-live-slot:nth-child(2){transform:translateX(-100%) translateX(calc(-1 * var(--stack-gap)))}
+#tay-live-stack[data-open=true] .tay-live-slot:nth-child(3){transform:translateX(-200%) translateX(calc(-2 * var(--stack-gap)));transition-delay:45ms}
+.tay-live-offer{border:0;border-block-start:3px solid #0a1e32;background:#fff;color:#0a1e32;border-radius:12px;box-shadow:0 2px 12px #0a1e3212;padding:9px;width:100%;height:100%;display:flex;flex-direction:column;gap:6px;text-align:start;cursor:pointer;font:inherit}
+.tay-live-slot:nth-child(2) .tay-live-offer{border-block-start-color:#539481}.tay-live-slot:nth-child(3) .tay-live-offer{border-block-start-color:#55718d}
+.tay-live-slot[aria-hidden=true] .tay-live-offer{pointer-events:none}
+.tay-live-offer img{display:block;width:100%;aspect-ratio:1;height:auto;max-height:108px;object-fit:contain;background:#f5f8fa;border-radius:8px;min-height:0}
+.tay-live-name{font-size:.78rem;line-height:1.45;overflow-wrap:anywhere;font-weight:750}
+.tay-live-price{align-self:flex-start;margin-block:auto 12px;font-size:.76rem;line-height:1.45;background:#e4f4ee;color:#124134;border-radius:7px;padding:3px 6px;font-weight:750}
+#tay-stack-toggle{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 0;min-height:44px;max-width:95%;background:#ffc220;color:#172838;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:800;padding:8px 15px;cursor:pointer}
+#tay-stack-toggle svg{transition:transform .26s ease}#tay-live-stack[data-open=true] #tay-stack-toggle svg{transform:rotate(180deg)}
+#tay-live-stack button:focus-visible{outline:3px solid #126e61;outline-offset:-4px}
+body.tay-stack-ready #s1{height:1px;overflow:hidden;margin:0;padding:0;border:0;clip-path:inset(50%)}
+body.tay-stack-closed #s1grid{display:none!important}
+@media(max-width:360px){#tay-live-stack{--stack-height:246px}}
+@media(min-width:641px){#tay-live-stack{width:min(100%,616px);justify-self:center;--stack-height:270px}.tay-live-offer{padding:8px;gap:4px}.tay-live-offer img{max-height:136px}.tay-live-name{font-size:.93rem}}
+@media(min-width:1050px){.hero-inner:has(#tay-live-stack:not([hidden])){grid-template-columns:minmax(0,1fr) min(616px,58%)}}
+@media(prefers-reduced-motion:reduce){#tay-live-deck,#tay-live-stack .tay-live-slot,#tay-stack-toggle svg{transition:none}}
+</style>
 <link rel="stylesheet" href="/assets/oil-gallery.css?v=gallery-thumbnails-1"><script src="/assets/oil-gallery.js?v=gallery-dots-1" defer></script></head>
 <body>
 <header>
@@ -359,17 +386,9 @@ h2.section.in{opacity:1;transform:none}
 <h1>تسوّق من <span class="mint">طيحناها</span></h1>
 <p class="sub">منتجات للمطبخ والبيت وأكثر، بأسعار واضحة.</p>
 </div>
-<div class="spotwrap" hidden>
-<div class="spot" id="spot" aria-label="مختارة من منتجاتنا" role="region">
-<div class="spotband">مختارة من منتجاتنا</div>
-<div class="spotbody">
-<div class="tay-spot-photo"><img id="spotimg" width="120" height="120" fetchpriority="high" alt=""></div>
-<div class="tay-spot-copy"><div class="spottitle" id="spottitle"></div>
-<span class="spotprice" id="spotprice"></span>
-<button class="spotbtn" id="spotbtn" type="button">شوف العرض</button></div>
-</div>
-<div id="spot-rotation" hidden><div id="spot-pager" role="group" aria-label="اختر العرض"></div></div>
-</div>
+<div id="tay-live-stack" data-open="false" hidden>
+<div id="tay-live-deck" role="group" aria-label="بطاقات المنتجات"></div>
+<button id="tay-stack-toggle" type="button" aria-expanded="false" aria-controls="tay-live-deck s1grid"><span>اضغط عشان تشوف المنتجات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m5 9 7 7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 </div>
 </div>
@@ -1301,6 +1320,7 @@ function syncButtons(list,predicate){list.forEach(function(b,i){const on=predica
 function apply(){
  const terms=norm(q.value).split(/\s+/).filter(Boolean),ownFacets=state.cat!=='all'||state.price!=='all'||available.checked;
  const narrowed=ownFacets||terms.length>0||state.section>=0;
+ if(window.tayShowCatalog&&(ownFacets||terms.length||secs[state.section]===ownHeading))window.tayShowCatalog();
  const totals=secs.map(function(){return 0});let hits=0;
  listing.forEach(function(x){
   const c=x.card,price=Number(c.dataset.price);
@@ -1341,6 +1361,7 @@ apply();
   var so=document.getElementById('stat-offers'); if(so) so.textContent=n;
   window.goToCard=function(c){
     if(!c)return;
+    if(c.parentElement===ownGrid&&window.tayShowCatalog)window.tayShowCatalog();
     var hid=c.hidden||c.style.display==='none',n=c.parentElement;
     while(n&&n!==document.body){if(n.style&&n.style.display==='none'){hid=true;break;}n=n.parentElement;}
     if(hid&&window.tayResetFilters)window.tayResetFilters();
@@ -1349,36 +1370,36 @@ apply();
     c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash');
     setTimeout(function(){var r=c.getBoundingClientRect();if(r.top<170||r.top>innerHeight*0.6){window.scrollTo({top:c.getBoundingClientRect().top+window.pageYOffset-175});}},700);
   };
-  var eligible=[...document.querySelectorAll('#s1grid>.card')].filter(function(c){
-    return !c.dataset.stock && !!c.querySelector('.ord a.btn.wa') && !!c.querySelector('img') && !!c.querySelector('.price');
-  });
-  var preferred=['oil-sprayer','blue-teardrop-set','motion-sensor-lamp'];
-  var spotItems=preferred.map(function(id){return eligible.find(function(c){return c.id===id;});}).filter(Boolean);
-  eligible.forEach(function(c){if(spotItems.length<3&&!spotItems.includes(c))spotItems.push(c);});
-  if(spotItems.length){
-    var wrap=document.querySelector('.spotwrap'),si=document.getElementById('spotimg');
-    var title=document.getElementById('spottitle'),price=document.getElementById('spotprice'),cta=document.getElementById('spotbtn');
-    var controls=document.getElementById('spot-rotation'),pager=document.getElementById('spot-pager');
-    var index=0,serial=0;
-    var dots=spotItems.map(function(c,k){
-      var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','اعرض '+c.querySelector('h3').textContent.trim());
-      d.onclick=function(){setSlide(k);};pager.appendChild(d);return d;
+  (function(){
+    var panel=document.getElementById('tay-live-stack'),deck=document.getElementById('tay-live-deck'),toggle=document.getElementById('tay-stack-toggle');
+    var preferred=['tay-p-421bdba295','tay-p-9dd027bdc5','tay-p-2fa77848b4'];
+    var cards=preferred.map(function(id){return document.getElementById(id);});
+    if(cards.some(function(c){return !c||!c.querySelector('img')||!c.querySelector('h3')||!c.querySelector('.price');}))return;
+    var slots=cards.map(function(c){
+      var slot=document.createElement('div'),b=document.createElement('button'),photo=document.createElement('img'),name=document.createElement('span'),price=document.createElement('strong');
+      slot.className='tay-live-slot';b.type='button';b.className='tay-live-offer';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','pdm');
+      photo.src=c.querySelector('img').getAttribute('src');photo.alt='';photo.decoding='async';
+      name.className='tay-live-name';name.textContent=c.querySelector('h3').textContent.trim().replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});
+      price.className='tay-live-price';price.textContent=c.querySelector('.price').textContent.trim().replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});
+      b.append(photo,name,price);slot.appendChild(b);deck.appendChild(slot);
+      b.addEventListener('click',function(){show(true);if(window.tayOpenProduct)window.tayOpenProduct(c,b);else window.goToCard(c);});
+      return slot;
     });
-    function draw(k){
-      index=k;var c=spotItems[k];si.src=c.querySelector('img').src;si.alt=c.querySelector('h3').textContent.trim();
-      title.textContent=si.alt;price.textContent=c.querySelector('.price').textContent.trim();
-      dots.forEach(function(d,j){d.setAttribute('aria-current',j===k?'true':'false');});
+    function show(open){
+      document.body.classList.toggle('tay-stack-closed',!open);panel.dataset.open=String(open);toggle.setAttribute('aria-expanded',String(open));
+      toggle.firstElementChild.textContent=open?'رجّع رصّة الكروت':'اضغط عشان تشوف المنتجات';
+      slots.forEach(function(slot,i){var covered=i>0&&!open;slot.setAttribute('aria-hidden',String(covered));slot.firstElementChild.disabled=covered;});
     }
-    function setSlide(k){
-      var ticket=++serial;
-      if(k===index)return;
-      var image=new Image();
-      image.onload=function(){if(ticket===serial)draw(k);};
-      image.src=spotItems[k].querySelector('img').src;
+    window.tayShowCatalog=function(){show(true);};
+    toggle.addEventListener('click',function(){show(panel.dataset.open!=='true');});
+    function hashReveals(){
+      var hash=location.hash;
+      return hash==='#s1'||/^#tay-(?:product|add)=/.test(hash)||!!document.getElementById(hash.slice(1))?.matches('#s1grid>.card');
     }
-    draw(0);wrap.hidden=false;controls.hidden=spotItems.length<2;
-    cta.onclick=function(){var c=spotItems[index];window.goToCard(c);if(window.tayOpenProduct)window.tayOpenProduct(c,this);};
-  }
+    addEventListener('hashchange',function(){if(hashReveals())show(true);});
+    document.querySelectorAll('a[href="#s1"]').forEach(function(a){a.addEventListener('click',function(){show(true);});});
+    document.body.classList.add('tay-stack-ready');show(hashReveals());panel.hidden=false;
+  })();
   if(so){var tg=n,st=null,dur=1000;
     requestAnimationFrame(function tick(t){if(st===null)st=t;var p=Math.min(1,(t-st)/dur),e=1-Math.pow(1-p,3);
       so.textContent=Math.round(tg*e);if(p<1)requestAnimationFrame(tick);});}
