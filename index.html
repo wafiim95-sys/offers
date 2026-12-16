@@ -356,7 +356,7 @@ h2.section.in{opacity:1;transform:none}
 #tay-stack-toggle{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 0;min-height:44px;max-width:95%;background:#ffc220;color:#172838;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:800;padding:8px 15px;cursor:pointer}
 #tay-stack-toggle{width:fit-content;text-decoration:none;text-align:center}#tay-stack-toggle:focus-visible,.tay-catalog-back:focus-visible{outline:3px solid #126e61;outline-offset:2px}
 #tay-live-stack button:focus-visible{outline:3px solid #126e61;outline-offset:-4px}
-html:not(.tay-catalog-page) #s1,html:not(.tay-catalog-page) #s1grid,html:not(.tay-catalog-page) #tay-catalog-controls,html:not(.tay-catalog-page) .tay-catalog-back{display:none!important}
+html:not(.tay-catalog-page):not(.tay-inline-catalog) #s1,html:not(.tay-catalog-page):not(.tay-inline-catalog) #s1grid,html:not(.tay-catalog-page):not(.tay-inline-catalog) #tay-catalog-controls,html:not(.tay-catalog-page):not(.tay-inline-catalog) .tay-catalog-back{display:none!important}
 html.tay-catalog-page .hero,html.tay-catalog-page #tay-live-stack,html.tay-catalog-page #pills{display:none!important}
 html.tay-catalog-page main>.section:not(#s1),html.tay-catalog-page main>.tay-catalog-exclude{display:none!important}
 .tay-catalog-back{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border-radius:8px;border:1px solid #bcd5cc;color:#145447;font-weight:700;margin:5px 0 12px}
@@ -364,6 +364,20 @@ html.tay-catalog-page #s1{margin-block-start:4px}
 @media(max-width:360px){#tay-live-stack{--stack-height:246px}}
 @media(min-width:641px){#tay-live-stack{width:min(100%,616px);justify-self:center;--stack-height:270px}.tay-live-offer{padding:8px;gap:4px}.tay-live-offer img{max-height:136px}.tay-live-name{font-size:.93rem}}
 @media(prefers-reduced-motion:reduce){#tay-live-deck,#tay-live-stack .tay-live-slot,#tay-stack-toggle svg{transition:none}}
+</style>
+<style id="tay-inline-catalog-style">
+html.tay-inline-catalog:not(.tay-catalog-page) .hero{display:none!important}
+html.tay-inline-catalog:not(.tay-catalog-page) h2#s1,html.tay-inline-catalog:not(.tay-catalog-page) .tay-catalog-back{display:none!important}
+html.tay-inline-catalog.tay-fan-done #tay-live-stack{display:none!important}
+html.tay-fanning #tay-live-stack,html.tay-fanning #s1grid,html.tay-fanning #tay-catalog-controls{visibility:hidden}
+.tay-fan-clone{position:fixed;z-index:300;margin:0;pointer-events:none;transform-origin:center}
+.tay-inline-hide{display:none;align-items:center;justify-content:center;gap:6px;border:1.5px solid #f5b301;background:#f5b301;color:#3a2c00;border-radius:999px;padding:7px 18px;font:inherit;font-size:.88rem;font-weight:800;min-height:44px;cursor:pointer;white-space:nowrap}
+html.tay-inline-catalog:not(.tay-catalog-page) .tay-inline-hide{display:inline-flex}
+.tay-inline-hide:focus-visible{outline:3px solid #126e61;outline-offset:2px}
+#qrow .tay-inline-hide{flex:none}
+html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
+@media(max-width:480px){#qrow{flex-wrap:wrap}#qrow .tay-inline-hide{flex:1 1 100%;order:3}}
+#tay-inline-hide-bottom{margin:10px auto 0}
 </style>
 <link rel="stylesheet" href="/assets/oil-gallery.css?v=gallery-thumbnails-1"><script src="/assets/oil-gallery.js?v=gallery-dots-1" defer></script></head>
 <body>
@@ -398,10 +412,10 @@ html.tay-catalog-page #s1{margin-block-start:4px}
 
 <div id="tay-live-stack" data-open="false" hidden>
 <div id="tay-live-deck" role="group" aria-label="بطاقات المنتجات"></div>
-<a id="tay-stack-toggle" href="/products/"><span>أضغط هنا عشان تشوف باقي المنتجات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m14 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<button type="button" id="tay-stack-toggle" aria-expanded="false" aria-controls="s1grid"><span>أضغط هنا عشان تشوف باقي المنتجات</span><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m14 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 <div id="tay-catalog-controls">
-<div id="bar"><div id="qrow"><input id="q" type="search" placeholder="ابحث عن منتج أو عرض..." aria-label="بحث"><button id="qmic" type="button" aria-label="بحث بالصوت">🎙</button></div><div id="pills"></div></div><div id="empty" role="status">ما لقينا نتائج تطابق البحث والفلاتر. <a id="emptywa" href="#ask" style="color:#0b6b57;font-weight:800">تقدر تطلب المنتج من هنا</a></div>
+<div id="bar"><div id="qrow"><input id="q" type="search" placeholder="ابحث عن منتج أو عرض..." aria-label="بحث"><button id="qmic" type="button" aria-label="بحث بالصوت">🎙</button><button class="tay-inline-hide" id="tay-inline-hide" type="button" aria-expanded="false" aria-controls="s1grid">إخفاء المنتجات ⌃</button></div><div id="pills"></div></div><div id="empty" role="status">ما لقينا نتائج تطابق البحث والفلاتر. <a id="emptywa" href="#ask" style="color:#0b6b57;font-weight:800">تقدر تطلب المنتج من هنا</a></div>
 
 <script>
 (function(){var q=document.getElementById('q'),wa=document.getElementById('emptywa');if(!q||!wa)return;
@@ -918,6 +932,7 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%AD%D8%A7%D9%85%D9%84%20%D8%AB%D9%84%D8%A7%D8%AB%D9%8A%20%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%A6%D9%85%20%D9%84%D9%84%D8%AC%D9%88%D8%A7%D9%84" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
 </div>
+<button class="tay-inline-hide" id="tay-inline-hide-bottom" type="button">إخفاء المنتجات والرجوع</button>
 
 <script id="tay-store-sort">
 (() => {
@@ -1399,12 +1414,59 @@ apply();
       photo.src=c.querySelector('img').getAttribute('src');photo.alt='';photo.decoding='async';
       name.className='tay-live-name';name.textContent=c.querySelector('h3').textContent.trim().replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});
       price.className='tay-live-price';price.textContent=c.querySelector('.price').textContent.trim().replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});
-      b.append(photo,name,price);slot.appendChild(b);deck.appendChild(slot);
+      slot.dataset.pid=c.id;b.append(photo,name,price);slot.appendChild(b);deck.appendChild(slot);
       if(slot!==deck.firstElementChild){slot.setAttribute('aria-hidden','true');b.disabled=true;}
       b.addEventListener('click',function(){location.href='/products/#tay-product='+encodeURIComponent(c.id);});
       return slot;
     });
     panel.hidden=false;
+    var toggle=document.getElementById('tay-stack-toggle'),hideTop=document.getElementById('tay-inline-hide'),hideBottom=document.getElementById('tay-inline-hide-bottom');
+    var inlineOn=false,opening=false;
+    function afterOpen(){
+      opening=false;toggle.setAttribute('aria-expanded','true');hideTop.setAttribute('aria-expanded','true');
+      hideTop.focus({preventScroll:true});
+    }
+    function openInline(){
+      if(inlineOn||opening)return;inlineOn=true;opening=true;
+      var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var slots=[...deck.children];
+      if(reduce||!slots.length){
+        root.classList.add('tay-inline-catalog','tay-fan-done');afterOpen();return;
+      }
+      var clones=slots.map(function(s){
+        var b=s.querySelector('.tay-live-offer'),r=b.getBoundingClientRect();
+        var cl=b.cloneNode(true);cl.classList.add('tay-fan-clone');cl.disabled=true;cl.setAttribute('aria-hidden','true');
+        cl.style.left=r.left+'px';cl.style.top=r.top+'px';cl.style.width=r.width+'px';cl.style.height=r.height+'px';
+        document.body.appendChild(cl);return {el:cl,from:r,pid:s.dataset.pid};
+      });
+      root.classList.add('tay-inline-catalog','tay-fanning');
+      var anims=clones.map(function(c){
+        var t=c.pid&&document.getElementById(c.pid);if(!t)return null;
+        var to=t.getBoundingClientRect();if(!to.width)return null;
+        var dx=to.left+to.width/2-c.from.left-c.from.width/2,dy=to.top+to.height/2-c.from.top-c.from.height/2;
+        return c.el.animate([{transform:'none'},{transform:'translate('+dx+'px,'+dy+'px) scale('+(to.width/c.from.width)+','+(to.height/c.from.height)+')'}],{duration:480,easing:'cubic-bezier(.2,.7,.22,1)'});
+      }).filter(Boolean);
+      function settle(){
+        if(!opening)return;
+        clones.forEach(function(c){c.el.remove();});
+        root.classList.remove('tay-fanning');root.classList.add('tay-fan-done');afterOpen();
+      }
+      if(anims.length){Promise.all(anims.map(function(a){return a.finished.catch(function(){});})).then(settle);setTimeout(settle,1400);}
+      else settle();
+    }
+    function closeInline(scrollBack){
+      if(!inlineOn)return;inlineOn=false;opening=false;
+      document.querySelectorAll('.tay-fan-clone').forEach(function(c){c.remove();});
+      var root=document.documentElement;
+      root.classList.remove('tay-inline-catalog','tay-fan-done','tay-fanning');
+      toggle.setAttribute('aria-expanded','false');hideTop.setAttribute('aria-expanded','false');
+      if(window.tayResetFilters)window.tayResetFilters();
+      if(scrollBack)panel.scrollIntoView({block:'center'});
+      toggle.focus({preventScroll:true});
+    }
+    toggle.addEventListener('click',openInline);
+    hideTop.addEventListener('click',function(){closeInline(false);});
+    hideBottom.addEventListener('click',function(){closeInline(true);});
   })();
   if(so){var tg=n,st=null,dur=1000;
     requestAnimationFrame(function tick(t){if(st===null)st=t;var p=Math.min(1,(t-st)/dur),e=1-Math.pow(1-p,3);
