@@ -771,10 +771,10 @@ wa.onclick=function(){var a=document.getElementById('askq');if(a){a.value=q.valu
 <div class="card" data-cat="clean" data-price="8" id="tay-p-2fa77848b4">
 <img src="/assets/catalog/drain-brush-usage.webp" alt="فرشاة تنظيف بيضاء داخل مصرف المغسلة" style="width:100%;border-radius:10px;margin-bottom:8px" loading="lazy" decoding="async">
 <div class="chips"><span class="chip">منزلية</span><span class="chip">عرض خاص</span><span class="chip">نجران</span></div>
-<h3>أداة مرنة لتنظيف المصارف</h3>
+<h3>فرشاة مرنة لتنظيف مصرف المغسلة</h3>
 <div class="price">8 ريال</div>
-<p>أداة مرنة لتنظيف المصارف بـ8 ريال.</p>
-<div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%A3%D8%AF%D8%A7%D8%A9%20%D9%85%D8%B1%D9%86%D8%A9%20%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%81%20%D8%A7%D9%84%D9%85%D8%B5%D8%A7%D8%B1%D9%81" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
+<p>فرشاة رفيعة ومرنة تساعدك تنظّف داخل فتحة التصريف. طولها الكلي ٤٥ سم: ١٠ سم للمقبض و٣٥ سم للفرشاة.</p>
+<div class="ord"><a class="btn wa" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%A3%D8%A8%D8%BA%D9%89+%D8%A3%D8%B7%D9%84%D8%A8+%D9%81%D8%B1%D8%B4%D8%A7%D8%A9+%D9%85%D8%B1%D9%86%D8%A9+%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%81+%D9%85%D8%B5%D8%B1%D9%81+%D8%A7%D9%84%D9%85%D8%BA%D8%B3%D9%84%D8%A9" target="_blank" rel="noopener">اطلب عبر واتساب</a></div>
 </div>
 
 
@@ -1689,8 +1689,9 @@ function limitFor(name){return name==="منعم أقمشة كومفورت مرك
 var soldOutNames=new Set([...document.querySelectorAll('#s1grid > .card[data-stock="sold-out"] h3')].map(function(h){return h.textContent.trim();}));
 function soldOutProduct(name){return typeof name==='string' && (soldOutNames.has(name.trim()) || /(?:^|[^A-Z0-9])BG1024\s*[/／]\s*16(?:$|[^A-Z0-9])/i.test(name))}
 function livePhilipsPrice(name,price){return typeof name==='string' && /(?:^|[^A-Z0-9])S1151\s*[/／]\s*00(?:$|[^A-Z0-9])/i.test(name)?99:price}
-function refreshCartAvailability(){try{var current=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(current))return;var updated=current.filter(function(x){return !x||!soldOutProduct(x.name)}).map(function(x){if(x&&livePhilipsPrice(x.name,x.price)!==x.price)return Object.assign({},x,{price:livePhilipsPrice(x.name,x.price)});return x});if(JSON.stringify(current)!==JSON.stringify(updated))localStorage.setItem(CK,JSON.stringify(updated))}catch(e){}}
-function gc(){try{var c=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(c))return [];var out=[];c.forEach(function(x){if(!x||typeof x.name!=='string'||soldOutProduct(x.name)||!Number.isInteger(x.qty)||x.qty<1)return;var same=out.find(function(y){return y.name===x.name});if(same)same.qty=Math.min(limitFor(x.name),same.qty+x.qty);else out.push({name:x.name,price:livePhilipsPrice(x.name,x.price),qty:Math.min(limitFor(x.name),x.qty)});});return out}catch(e){return[]}}
+function currentCartName(name){return name==='أداة مرنة لتنظيف المصارف'?document.querySelector('#tay-p-2fa77848b4 h3').textContent.trim():name;}
+function refreshCartAvailability(){try{var current=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(current))return;var updated=current.filter(function(x){return !x||!soldOutProduct(x.name)}).map(function(x){if(!x)return x;var name=currentCartName(x.name),price=livePhilipsPrice(name,x.price);return name!==x.name||price!==x.price?Object.assign({},x,{name:name,price:price}):x});if(JSON.stringify(current)!==JSON.stringify(updated))localStorage.setItem(CK,JSON.stringify(updated))}catch(e){}}
+function gc(){try{var c=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(c))return [];var out=[];c.forEach(function(x){if(!x||typeof x.name!=='string'||soldOutProduct(x.name)||!Number.isInteger(x.qty)||x.qty<1)return;var name=currentCartName(x.name),same=out.find(function(y){return y.name===name});if(same)same.qty=Math.min(limitFor(name),same.qty+x.qty);else out.push({name:name,price:livePhilipsPrice(name,x.price),qty:Math.min(limitFor(name),x.qty)});});return out}catch(e){return[]}}
 function sc2(c){localStorage.setItem(CK,JSON.stringify(c));render()}
 function priceOf(h){var m=(h||'').match(/بـ\s*([\d.,]+)/);return m?parseFloat(m[1].replace(',','.')):null}
 var pickupFee=18;
