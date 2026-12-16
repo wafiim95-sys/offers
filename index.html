@@ -1602,14 +1602,15 @@ apply();
 </script>
 <div id="installbox" style="display:none">
 <style>
-#installbox{position:fixed;bottom:74px;right:14px;left:14px;z-index:90;background:linear-gradient(160deg,#0d2540,#071627);color:#fff;border-radius:16px;padding:14px 16px;box-shadow:0 16px 40px rgba(4,16,30,.5),0 0 0 1px rgba(143,211,199,.4);display:flex;align-items:center;gap:12px;flex-wrap:wrap;animation:ibin .5s ease both}
+#installbox{position:fixed;bottom:16px;left:14px;z-index:60;background:linear-gradient(160deg,#0d2540,#071627);color:#fff;border-radius:999px;padding:8px 12px 8px 14px;box-shadow:0 12px 30px rgba(4,16,30,.5),0 0 0 1px rgba(143,211,199,.4);display:flex;align-items:center;gap:9px;max-width:min(252px,calc(100vw - 32px));animation:ibin .5s ease both}
+#installbox.ios{border-radius:20px;max-width:min(300px,calc(100vw - 32px))}
 @keyframes ibin{from{transform:translateY(24px);opacity:0}}
-#installbox img{width:40px;height:40px;border-radius:10px;flex:none}
-#installbox .ibtxt{flex:1;min-width:180px;font-size:.92rem;line-height:1.7;color:#d8ece7}
-#installbox .ibtxt b{color:#8fd3c7;display:block;font-size:1rem}
-#ibbtn{border:none;background:#8fd3c7;color:#071627;font:inherit;font-weight:700;border-radius:10px;padding:10px 22px;cursor:pointer;font-size:.95rem;box-shadow:0 0 18px rgba(143,211,199,.45)}
-#ibbtn:hover{background:#a3e0d5}
-#ibx{border:none;background:transparent;color:#93ada6;font-size:1.2rem;cursor:pointer;padding:4px 8px;line-height:1}
+#installbox img{width:32px;height:32px;border-radius:50%;flex:none}
+#installbox .ibtxt{flex:1;min-width:0;font-size:.74rem;line-height:1.45;color:#c9e4dd}
+#installbox .ibtxt b{color:#8fd3c7;display:block;font-size:.8rem}
+#ibbtn{border:none;background:#f5b301;color:#3a2c00;font:inherit;font-weight:700;border-radius:999px;padding:7px 14px;cursor:pointer;font-size:.76rem;flex:none;box-shadow:0 0 14px rgba(245,179,1,.4)}
+#ibbtn:hover{background:#ffc832}
+#ibx{border:none;background:transparent;color:#93ada6;font-size:1rem;cursor:pointer;padding:2px 4px;line-height:1;align-self:center;flex:none}
 </style>
 <img src="/icon.svg" alt="طيحناها">
 <div class="ibtxt"><b>تطبيق طيحناها</b><span id="ibtext">ثبّت التطبيق على جهازك لتصفح أسرع.</span></div>
@@ -1622,12 +1623,15 @@ var deferredPrompt=null;
 var ib=document.getElementById('installbox');
 var ibtext=document.getElementById('ibtext');
 var ibbtn=document.getElementById('ibbtn');
+var fab=null;
+function tayIbLift(){ib.style.bottom=(fab&&fab.classList.contains('on'))?'146px':'';}
+window.addEventListener('load',function(){fab=document.getElementById('cartfab');if(fab){new MutationObserver(tayIbLift).observe(fab,{attributes:true,attributeFilter:['class']});tayIbLift();}});
 function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent);}
 function inStandalone(){return (window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone;}
 function show(ios){
  if(inStandalone())return;
  ib.style.display='flex';
- if(ios){ibtext.textContent='للتثبيت على جهازك: اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية».';ibbtn.style.display='none';}
+ if(ios){ibtext.textContent='للتثبيت على جهازك: اضغط زر المشاركة في سفاري ثم «إضافة إلى الشاشة الرئيسية».';ibbtn.style.display='none';ib.classList.add('ios');}
 }
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;show(false);});
 if(isIOS()){setTimeout(function(){show(true);},4000);}
