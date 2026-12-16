@@ -314,7 +314,7 @@ h2.section.in{opacity:1;transform:none}
 </style>
 <style id="tay-first-screen">
 .topnav{min-height:0;padding-block:7px}.topnav .logoring img{width:44px!important;height:44px!important;animation:none}.topnav .logoring::before,.topnav .brand{animation:none}
-.hero-inner{padding:18px 16px 20px;gap:16px}.hero h1{font-size:clamp(1.55rem,4vw,2.35rem);margin:0 0 5px}.hero p.sub{font-size:.96rem;line-height:1.55;margin-bottom:7px}.tay-market-link{color:#b9dcd5;text-underline-offset:4px;font-size:.9rem}
+.hero-inner{padding:18px 16px 20px;gap:16px}.hero h1{font-size:clamp(1.55rem,4vw,2.35rem);margin:0 0 5px}.hero p.sub{font-size:.96rem;line-height:1.55;margin-bottom:7px}
 .spotwrap{min-height:0}.spotwrap[hidden]{display:none}.spot{animation:none;width:min(100%,440px);border-radius:14px}.spotband{padding:6px 12px}.spotband::before{animation:none}.spotbody{display:grid;grid-template-columns:108px minmax(0,1fr);gap:12px;padding:10px 12px;align-items:center}.spottitle{min-height:0;line-height:1.35;font-size:.94rem;margin:0 0 7px;max-height:none}.spotprice{display:inline-block;padding:3px 9px;margin-bottom:7px;font-size:.87rem}.spotbtn{padding:6px 9px;min-height:38px;display:block;width:100%;font-size:.86rem}#spotimg{width:108px;height:108px;object-fit:contain;background:#f1f6f9;border-radius:8px}
 #bar,#bar.scrolled{display:block;position:static;padding:6px 0 1px;background:transparent}#bar.scrolled #pills{display:flex}#qrow{gap:6px}#q{padding:8px 12px;min-width:0}#qmic{width:41px;height:41px}.cats,.pcats{position:static}#s1{scroll-margin-top:76px}#s1grid>.card>img{width:100%;aspect-ratio:1/1;height:auto;max-height:136px;object-fit:contain;object-position:center;background:#f5f8fa;border-radius:8px}#s1grid .ord .tay-order[hidden],#s1grid>.card[hidden]{display:none}#s1grid .ord .cart{width:100%}
 .csummary{border-top:1px solid #e8edf3;padding-top:5px;margin-top:5px}.csum{gap:12px}.cpart{color:#33475c;font-size:.91rem;font-weight:600;margin:7px 0}.bankbox[hidden]{display:none}
@@ -333,7 +333,7 @@ h2.section.in{opacity:1;transform:none}
 .tay-details{align-self:flex-start;border:0;background:none;color:#175f55;padding:4px 0;min-height:26px;text-align:start;font:inherit;font-size:.83rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.tay-details:focus-visible,#pd-link:focus-visible{outline:2px solid #0c7465;outline-offset:3px}.tay-field-error{color:#a41e19;font-size:.84rem;font-weight:700;margin:4px 0}#cartdr [aria-invalid=true]{border-color:#a41e19}#pd-link{color:#145e51;display:inline-block;margin:0 0 3px;text-underline-offset:4px}#pd-link[hidden]{display:none}#tay-confirm-next{font-weight:600;color:#33475c}#cphone{direction:ltr;text-align:left;unicode-bidi:isolate-override}.odone:focus{outline:2px solid #8fd3c7;outline-offset:1px;border-radius:12px}
 </style>
 <style id="tay-rotating-spot">
-#spot-rotation{display:flex;align-items:center;justify-content:space-between;padding:0 12px 6px;gap:4px}#spot-rotation[hidden],#spot-pause[hidden]{display:none}#spot-pager{display:flex;align-items:center;gap:2px}#spot-pager button,#spot-pause{appearance:none;border:0;background:transparent;color:#155c51;border-radius:7px;min-height:34px;cursor:pointer;font:inherit}#spot-pager button{display:grid;place-items:center;min-width:34px;padding:0}#spot-pager button::before{content:"";width:8px;height:8px;border-radius:99px;background:#99b2ad}#spot-pager button[aria-current=true]::before{background:#0b6556;width:14px}#spot-pause{font-size:.79rem;text-decoration:underline;text-underline-offset:3px;padding:2px 7px}#spot-rotation button:focus-visible{outline:2px solid #0c7465;outline-offset:1px}.spot .spottitle{min-height:2.7em}.spot .tay-spot-copy{min-width:0}
+#spot-rotation{display:flex;align-items:center;padding:0 12px 6px}#spot-rotation[hidden]{display:none}#spot-pager{display:flex;align-items:center;gap:2px}#spot-pager button{appearance:none;border:0;background:transparent;border-radius:7px;cursor:pointer;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0}#spot-pager button::before{content:"";width:8px;height:8px;border-radius:99px;background:#99b2ad}#spot-pager button[aria-current=true]::before{background:#0b6556;width:14px}#spot-rotation button:focus-visible{outline:2px solid #0c7465;outline-offset:1px}.spot .spottitle{min-height:2.7em}.spot .tay-spot-copy{min-width:0}
 </style>
 <link rel="stylesheet" href="/assets/oil-gallery.css?v=gallery-thumbnails-1"><script src="/assets/oil-gallery.js?v=gallery-dots-1" defer></script></head>
 <body>
@@ -358,7 +358,6 @@ h2.section.in{opacity:1;transform:none}
 <div>
 <h1>تسوّق من <span class="mint">طيحناها</span></h1>
 <p class="sub">منتجات للمطبخ والبيت وأكثر، بأسعار واضحة.</p>
-<a class="tay-market-link" href="#s2">عروض المتاجر الأخرى</a>
 </div>
 <div class="spotwrap" hidden>
 <div class="spot" id="spot" aria-label="مختارة من منتجاتنا" role="region">
@@ -369,7 +368,7 @@ h2.section.in{opacity:1;transform:none}
 <span class="spotprice" id="spotprice"></span>
 <button class="spotbtn" id="spotbtn" type="button">شوف العرض</button></div>
 </div>
-<div id="spot-rotation" hidden><div id="spot-pager" role="group" aria-label="اختر العرض"></div><button id="spot-pause" type="button">إيقاف التبديل</button></div>
+<div id="spot-rotation" hidden><div id="spot-pager" role="group" aria-label="اختر العرض"></div></div>
 </div>
 </div>
 </div>
@@ -1334,7 +1333,6 @@ category.forEach(function(b){b.onclick=function(){state.cat=b.dataset.cat;limitT
 prices.forEach(function(b){b.onclick=function(){state.price=b.dataset.pr;limitToCatalog();apply();}});
 available.onchange=function(){limitToCatalog();apply();};q.addEventListener('input',apply);resetBtn.onclick=function(){reset();q.focus({preventScroll:true});};
 window.tayResetFilters=reset;
-document.querySelector('.tay-market-link')?.addEventListener('click',function(){if(getComputedStyle(document.getElementById('s2')).display==='none')reset();});
 apply();
 </script>
 <script>
@@ -1358,42 +1356,28 @@ apply();
   var spotItems=preferred.map(function(id){return eligible.find(function(c){return c.id===id;});}).filter(Boolean);
   eligible.forEach(function(c){if(spotItems.length<3&&!spotItems.includes(c))spotItems.push(c);});
   if(spotItems.length){
-    var wrap=document.querySelector('.spotwrap'),region=document.getElementById('spot'),si=document.getElementById('spotimg');
+    var wrap=document.querySelector('.spotwrap'),si=document.getElementById('spotimg');
     var title=document.getElementById('spottitle'),price=document.getElementById('spotprice'),cta=document.getElementById('spotbtn');
-    var controls=document.getElementById('spot-rotation'),pager=document.getElementById('spot-pager'),pause=document.getElementById('spot-pause');
-    var motion=matchMedia('(prefers-reduced-motion: reduce)'),index=0,wanted=0,timer=0,serial=0,hover=false,touch=false,focused=false,paused=false;
+    var controls=document.getElementById('spot-rotation'),pager=document.getElementById('spot-pager');
+    var index=0,serial=0;
     var dots=spotItems.map(function(c,k){
       var d=document.createElement('button');d.type='button';d.setAttribute('aria-label','اعرض '+c.querySelector('h3').textContent.trim());
       d.onclick=function(){setSlide(k);};pager.appendChild(d);return d;
     });
-    function blocked(){return spotItems.length<2||motion.matches||document.hidden||hover||touch||focused||paused||!!document.querySelector('#pdm.on,#cartdr.on');}
-    function schedule(){clearTimeout(timer);if(!blocked())timer=setTimeout(function(){if(!blocked())setSlide((index+1)%spotItems.length);else schedule();},4500);}
     function draw(k){
       index=k;var c=spotItems[k];si.src=c.querySelector('img').src;si.alt=c.querySelector('h3').textContent.trim();
       title.textContent=si.alt;price.textContent=c.querySelector('.price').textContent.trim();
       dots.forEach(function(d,j){d.setAttribute('aria-current',j===k?'true':'false');});
     }
     function setSlide(k){
-      clearTimeout(timer);wanted=k;var ticket=++serial;
-      if(k===index){schedule();return;}
+      var ticket=++serial;
+      if(k===index)return;
       var image=new Image();
-      image.onload=function(){if(ticket!==serial)return;draw(k);schedule();};
-      image.onerror=function(){if(ticket===serial)schedule();};
+      image.onload=function(){if(ticket===serial)draw(k);};
       image.src=spotItems[k].querySelector('img').src;
     }
-    function toggleControl(){pause.hidden=motion.matches;pause.textContent=paused?'تشغيل التبديل':'إيقاف التبديل';schedule();}
     draw(0);wrap.hidden=false;controls.hidden=spotItems.length<2;
     cta.onclick=function(){var c=spotItems[index];window.goToCard(c);if(window.tayOpenProduct)window.tayOpenProduct(c,this);};
-    region.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'||e.pointerType==='pen'){hover=true;schedule();}});
-    region.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'||e.pointerType==='pen'){hover=false;schedule();}});
-    region.addEventListener('pointerdown',function(e){if(e.pointerType==='touch'){touch=true;schedule();}});
-    ['pointerup','pointercancel'].forEach(function(event){window.addEventListener(event,function(e){if(e.pointerType==='touch'&&touch){touch=false;schedule();}});});
-    region.addEventListener('focusin',function(){focused=true;schedule();});
-    region.addEventListener('focusout',function(e){if(!region.contains(e.relatedTarget)){focused=false;schedule();}});
-    pause.onclick=function(){paused=!paused;toggleControl();};
-    motion.addEventListener('change',toggleControl);document.addEventListener('visibilitychange',schedule);
-    var modalWatch=new MutationObserver(schedule);['pdm','cartdr'].forEach(function(id){var dialog=document.getElementById(id);if(dialog)modalWatch.observe(dialog,{attributes:true,attributeFilter:['class']});});
-    toggleControl();
   }
   if(so){var tg=n,st=null,dur=1000;
     requestAnimationFrame(function tick(t){if(st===null)st=t;var p=Math.min(1,(t-st)/dur),e=1-Math.pow(1-p,3);
