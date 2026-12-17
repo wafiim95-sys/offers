@@ -1,0 +1,132 @@
+
+(function(){
+var CK='tyh_cart', WA='966506037875', EM='wafiim95@gmail.com', BANK_IBAN='SA2810000045400001125402';
+var fab=document.getElementById('cartfab'),cnt=document.getElementById('cartcnt'),dr=document.getElementById('cartdr'),sc=document.getElementById('scrim'),items=document.getElementById('citems'),foot=document.getElementById('cfoot'),tot=document.getElementById('ctot'),notep=document.getElementById('cnotep');
+
+var detailsKey='tay_checkout_details_v1', receiptKey='tay_order_receipts_v1', day=86400000;
+function readLocal(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback}catch(_){return fallback}}
+function saveLocal(key,value){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,JSON.stringify(value))}catch(_){}}
+var nameField=document.getElementById('cname'),phoneField=document.getElementById('cphone'),remember=document.getElementById('tay-remember-details'),forget=document.getElementById('tay-clear-details');
+var saved=readLocal(detailsKey,{});
+if(typeof saved.name==='string'&&typeof saved.phone==='string'&&Number.isFinite(saved.until)&&saved.until>Date.now()){
+ nameField.value=saved.name;phoneField.value=saved.phone;remember.checked=true;forget.hidden=false;
+}else saveLocal(detailsKey,null);
+function forgetDetails(clear){saveLocal(detailsKey,null);forget.hidden=true;remember.checked=false;if(clear){nameField.value='';phoneField.value='';nameField.focus();}}
+remember.addEventListener('change',function(){if(!remember.checked)forgetDetails(false)});
+forget.addEventListener('click',function(){forgetDetails(true)});
+function receipts(){var r=readLocal(receiptKey,[]),now=Date.now();return Array.isArray(r)?r.filter(function(o){return o&&typeof o.id==='string'&&o.time>now-30*day&&o.time<=now}):[]}
+var track=document.getElementById('tay-track'),trackId=document.getElementById('tay-track-id'),trackResult=document.getElementById('tay-track-result');
+function lookupOrder(){
+ var val=trackId.value.trim().toUpperCase();
+ var sent=receipts().some(function(o){return o.id===val});
+ trackResult.textContent=sent?'تأكّد إرسال طلبك من الموقع. هذه ليست حالة الشحن.':'ما لقينا تأكيد إرسال لهذا الرقم على هذا الجهاز. هذا ما يعني إن الطلب غير موجود، تواصل معنا على واتساب للتأكد.';
+ trackResult.hidden=false;
+}
+trackId.addEventListener('input',function(){trackResult.hidden=true});
+document.getElementById('tay-track-form').addEventListener('submit',function(e){e.preventDefault();lookupOrder()});
+function openTracking(){track.open=true;requestAnimationFrame(function(){track.scrollIntoView({block:'start',behavior:'instant'});trackId.focus({preventScroll:true})})}
+document.querySelector('.tay-track-nav').addEventListener('click',function(){track.open=true});
+if(location.hash==='#tay-track')track.open=true;
+function limitFor(name){return name==="منعم أقمشة كومفورت مركز 1.4 لتر"?3:1}
+var soldOutNames=new Set([...document.querySelectorAll('#s1grid > .card[data-stock="sold-out"] h3')].map(function(h){return h.textContent.trim();}));
+function soldOutProduct(name){return typeof name==='string' && (soldOutNames.has(name.trim()) || /(?:^|[^A-Z0-9])BG1024\s*[/／]\s*16(?:$|[^A-Z0-9])/i.test(name))}
+function livePhilipsPrice(name,price){return typeof name==='string' && /(?:^|[^A-Z0-9])S1151\s*[/／]\s*00(?:$|[^A-Z0-9])/i.test(name)?99:price}
+function currentCartName(name){return name==='أداة مرنة لتنظيف المصارف'?document.querySelector('#tay-p-2fa77848b4 h3').textContent.trim():name;}
+function refreshCartAvailability(){try{var current=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(current))return;var updated=current.filter(function(x){return !x||!soldOutProduct(x.name)}).map(function(x){if(!x)return x;var name=currentCartName(x.name),price=livePhilipsPrice(name,x.price);return name!==x.name||price!==x.price?Object.assign({},x,{name:name,price:price}):x});if(JSON.stringify(current)!==JSON.stringify(updated))localStorage.setItem(CK,JSON.stringify(updated))}catch(e){}}
+function gc(){try{var c=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(c))return [];var out=[];c.forEach(function(x){if(!x||typeof x.name!=='string'||soldOutProduct(x.name)||!Number.isInteger(x.qty)||x.qty<1)return;var name=currentCartName(x.name),same=out.find(function(y){return y.name===name});if(same)same.qty=Math.min(limitFor(name),same.qty+x.qty);else out.push({name:name,price:livePhilipsPrice(name,x.price),qty:Math.min(limitFor(name),x.qty)});});return out}catch(e){return[]}}
+function sc2(c){localStorage.setItem(CK,JSON.stringify(c));render()}
+function priceOf(h){var m=(h||'').match(/بـ\s*([\d.,]+)/);return m?parseFloat(m[1].replace(',','.')):null}
+var pickupFee=18;
+function money(v){return new Intl.NumberFormat('en-SA',{maximumFractionDigits:2}).format(v)+' ريال';}
+function priced(c){var cents=0,unknown=false;c.forEach(function(x){if(typeof x.price==='number'&&Number.isFinite(x.price)&&x.price>=0)cents+=Math.round(x.price*100)*x.qty;else unknown=true;});return {subtotal:cents/100,unknown:unknown};}
+function render(){
+var c=gc(),n=c.reduce(function(acc,x){return acc+x.qty;},0), bill=priced(c);
+cnt.textContent=n;fab.classList.toggle('on',n>0);document.getElementById('cpickfee').textContent=money(pickupFee);
+if(!c.length){items.innerHTML='<div class="cempty">السلة فارغة، أضف منتجاتك من الأعلى.</div>';foot.style.display='none';return}
+foot.style.display='block';
+document.getElementById('csubtotal').textContent=bill.unknown?'يُؤكّد مع الطلب':money(bill.subtotal);
+tot.textContent=bill.unknown?'يُؤكّد قبل التحويل':money(bill.subtotal+pickupFee);
+notep.style.display=bill.unknown?'block':'none';
+dr.querySelector('.bankbox').hidden=bill.unknown;
+function element(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+var rows=c.map(function(x,i){
+ var row=element('div','crow'),q=element('div','cq');
+ row.append(element('div','nm',x.name));
+ if(typeof x.price==='number'&&Number.isFinite(x.price)&&x.price>=0)row.append(element('div','pr',x.price+' ريال'));
+ function qtyButton(action,label,disabled){var b=element('button','',label);b.type='button';b.dataset.a=action;b.dataset.i=i;b.disabled=disabled;return b;}
+ q.append(qtyButton('m','−',false),element('b','',x.qty),qtyButton('p','+',x.qty>=limitFor(x.name)));row.append(q);return row;
+});items.replaceChildren(...rows);
+}
+window.tyhAdd=function(name,price){if(soldOutProduct(name))return;price=livePhilipsPrice(name,price);var c=gc(),f=null;for(var i=0;i<c.length;i++)if(c[i].name===name)f=c[i];if(f&&f.qty>=limitFor(name)){dr.classList.add('on');sc.classList.add('on');return;}if(f)f.qty++;else c.push({name:name,price:price,qty:1});sc2(c);dr.classList.add('on');sc.classList.add('on');};
+items.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=gc(),i=+b.dataset.i;if(!c[i])return;if(b.dataset.a==='p'){if(c[i].qty>=limitFor(c[i].name))return;c[i].qty++;}else{c[i].qty--;if(c[i].qty<1)c.splice(i,1)}sc2(c)});
+fab.onclick=function(){dr.classList.add('on');sc.classList.add('on')};
+document.getElementById('cartx').onclick=sc.onclick=function(){dr.classList.remove('on');sc.classList.remove('on')};
+function normalizeSaudiPhone(value){
+ var n=value.trim().replace(/[٠-٩۰-۹]/g,function(d){return '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹'.indexOf(d)%10;}).replace(/[\s().\-]/g,'');
+ if(/^05[0-9]{8}$/.test(n))return n;
+ if(/^(?:\+?966|00966)5[0-9]{8}$/.test(n))return '0'+n.slice(-9);
+ return '';
+}
+var phoneError=document.getElementById('cphone-error');
+phoneField.addEventListener('input',function(){phoneError.hidden=true;phoneField.removeAttribute('aria-invalid');});
+document.getElementById('sendord').onclick=function(){
+if(this.disabled)return;
+var c=gc();if(!c.length)return;
+var nm=nameField.value.trim().replace(/\s+/g,' ').slice(0,100),ph=normalizeSaudiPhone(phoneField.value);
+if(!ph){phoneError.hidden=false;phoneField.setAttribute('aria-invalid','true');phoneField.focus();return;}
+phoneError.hidden=true;phoneField.removeAttribute('aria-invalid');
+var city=document.getElementById('cpickcity').value.trim().replace(/\s+/g,' ').slice(0,75);
+var bill=priced(c);
+var lines=['السلام عليكم، طلب جديد من موقع طيحناها:',''];
+c.forEach(function(x){lines.push('• '+x.name+' × '+x.qty+(x.price!=null?' ('+x.price+' ريال)':''))});
+lines.push('');lines.push('مجموع المنتجات: '+(bill.unknown?'يُؤكّد مع الطلب':money(bill.subtotal)));lines.push('استلام من لوكر أو فرع: '+money(pickupFee));lines.push('الإجمالي للتحويل: '+(bill.unknown?'يُؤكّد قبل التحويل':money(bill.subtotal+pickupFee)));
+lines.push('الاسم: '+(nm||'-'));lines.push('الجوال: '+ph);lines.push('مدينة الاستلام: '+(city||'تُحدد مع العميل'));
+lines.push('الدفع: تحويل بنكي بعد تأكيد نقطة الاستلام والمبلغ النهائي مع العميل.');
+var oid='T'+Date.now().toString(36).toUpperCase();
+lines.unshift('رقم الطلب: '+oid);lines.push('الوقت: '+new Date().toLocaleString('ar-SA'));
+var txt=lines.join('\n');
+var btn=document.getElementById('sendord');btn.disabled=true;btn.textContent='جاري إرسال الطلب...';
+fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'طلب جديد '+oid+' - طيحناها',message:txt})}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(result){
+if(!result||(result.success!==true&&result.success!=='true'))throw 0;
+if(remember.checked&&nm&&ph){saveLocal(detailsKey,{name:nm,phone:ph,until:Date.now()+90*day});forget.hidden=!readLocal(detailsKey,null);}
+var recent=receipts();recent.unshift({id:oid,time:Date.now()});saveLocal(receiptKey,recent.slice(0,20));
+items.innerHTML='<div class="odone" role="status"><span class="tay-check" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16l6 6L26 9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>وصلنا طلبك رقم '+oid+'</b><p>بنتواصل معك على جوالك لتأكيد نقطة الاستلام والمبلغ النهائي. لا تحوّل قبل ما نأكد لك.</p></div>';
+var trackFromOrder=document.createElement('a');trackFromOrder.className='tay-track-link';trackFromOrder.href='#tay-track';trackFromOrder.textContent='متابعة الطلب';
+items.querySelector('.odone').appendChild(trackFromOrder);
+var closeDone;
+trackFromOrder.addEventListener('click',function(e){e.preventDefault();clearTimeout(closeDone);finishOrder();trackId.value=oid;lookupOrder();openTracking();});
+foot.style.display='none';localStorage.removeItem(CK);
+function finishOrder(){dr.classList.remove('on');sc.classList.remove('on');render();btn.disabled=false;btn.textContent='أرسل الطلب';}
+dr.scrollTop=0;items.querySelector('.odone').tabIndex=-1;items.querySelector('.odone').focus({preventScroll:true});closeDone=setTimeout(finishOrder,12000);
+}).catch(function(){btn.textContent='تعذر الإرسال، حاول مرة أخرى';btn.disabled=false;});
+
+};
+document.querySelectorAll('.card .ord a.btn.wa').forEach(function(a){
+if(a.href.indexOf('wa.me/'+WA)<0)return;
+var card=a.closest('.card'),h3=card.querySelector('h3'),name=h3?h3.textContent.trim():'منتج';
+if(card.parentElement.id==='s1grid'&&!card.dataset.stock){a.classList.add('tay-order');a.hidden=true;}
+var dp=card.getAttribute('data-price'),pr=dp?parseFloat(dp):priceOf(name);
+var b=document.createElement('button');b.type='button';b.className='btn cart';b.textContent='أضف للسلة';
+b.onclick=function(){window.tyhAdd(name,pr)};
+a.parentElement.appendChild(b);
+});
+// Only use this marker for manually verified low stock, with an expiry timestamp.
+document.querySelectorAll('#s1grid > .card[data-low-stock-until]').forEach(function(card){
+  var until=Date.parse(card.dataset.lowStockUntil), now=Date.now();
+  if(!Number.isFinite(until)||until<=now||card.dataset.stock||!card.querySelector(':scope>.ord a.tay-order'))return;
+  var badge=document.createElement('span');badge.className='tay-low-stock';badge.textContent='باقي قطع قليلة';
+  card.insertBefore(badge,card.querySelector(':scope>.ord'));
+  function expire(){var left=until-Date.now();if(left>0){setTimeout(expire,Math.min(left,2147483647));}else{badge.remove();}}
+  expire();
+});
+var barEl=document.getElementById('bar');
+addEventListener('scroll',function(){barEl.classList.toggle('scrolled',scrollY>140)},{passive:true});
+refreshCartAvailability();
+render();
+var direct=location.hash.match(/^#tay-add=([a-z-]+)$/);
+if(direct&&tayCatalogPage){
+ var product=[...document.querySelectorAll('#s1grid>[data-product-page]')].find(function(c){return c.dataset.productPage===direct[1];});
+ history.replaceState(null,'',location.pathname+location.search+(product?'#'+product.id:'#s1'));
+ if(product&&!product.dataset.stock){var add=product.querySelector('.btn.cart');if(add){add.click();document.getElementById('cartx').focus({preventScroll:true});}}
+}
+})();

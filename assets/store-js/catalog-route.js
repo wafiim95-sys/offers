@@ -1,0 +1,1 @@
+if(/^\/products\/?$/.test(location.pathname)){document.documentElement.classList.add('tay-catalog-page');}
