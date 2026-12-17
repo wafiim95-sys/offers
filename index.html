@@ -293,6 +293,38 @@ h2.section.in{opacity:1;transform:none}
 @keyframes tay-check-in{from{stroke-dashoffset:36}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){#s1grid .tay-pulse,#s1grid .in .tay-low-stock,.tay-check path{animation:none!important}#s1grid>.card{opacity:1;transform:none;transition:none}}
 </style>
+<style id="tay-motion-upgrade">
+@media (prefers-reduced-motion: no-preference){
+html.tay-motion body{animation:tay-page-in .45s ease-out both}
+@keyframes tay-page-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+html.tay-motion.tay-leaving body{animation:tay-page-out .17s ease-in both}
+@keyframes tay-page-out{to{opacity:0;transform:translateY(5px)}}
+html.tay-motion .hero h1 .tay-w{display:inline-block;opacity:0;transform:translateY(.6em) rotate(2.5deg);filter:blur(5px);animation:tay-word-in .72s cubic-bezier(.16,1.05,.3,1) forwards;animation-delay:var(--tay-wd,0ms)}
+@keyframes tay-word-in{to{opacity:1;transform:none;filter:blur(0)}}
+html.tay-motion .hero p.sub{animation:tay-fade-up .8s cubic-bezier(.2,.7,.3,1) .5s both}
+@keyframes tay-fade-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+html.tay-motion #s1grid>.card{opacity:0;transform:translateY(18px) scale(.975);transition:opacity .5s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.85,.3,1.06),box-shadow .25s ease}
+html.tay-motion #s1grid>.card.in,html.tay-motion #s1grid>.card:focus-within{opacity:1;transform:none}
+html.tay-motion #s1grid>.card>img,html.tay-motion #s1grid .tay-card-photo>img{transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+html.tay-motion #s1grid>.card:hover{transition-delay:0ms!important;transform:translateY(-5px);box-shadow:0 14px 30px rgba(10,30,50,.14),0 0 0 1px rgba(143,211,199,.55)}
+html.tay-motion #s1grid>.card:hover>img,html.tay-motion #s1grid>.card:hover .tay-card-photo>img{transform:scale(1.04) rotate(-.6deg)}
+html.tay-motion .btn.cart{transition:transform .16s ease,background .2s ease,box-shadow .25s ease}
+html.tay-motion .btn.cart:active{transform:scale(.94)}
+html.tay-motion #cartfab{transition:transform .22s cubic-bezier(.2,.85,.3,1.2),box-shadow .25s ease}
+html.tay-motion #cartfab:active{transform:scale(.93)}
+html.tay-motion #cartfab.tay-fab-pop{animation:tay-fab-pop .55s cubic-bezier(.2,.85,.3,1.25)}
+@keyframes tay-fab-pop{30%{transform:scale(1.12)}60%{transform:scale(.96)}}
+html.tay-motion #cartfab .cnt{transition:transform .3s ease,background .3s ease}
+html.tay-motion #cartfab .cnt.tay-cnt-pop{animation:tay-cnt-pop .5s ease}
+@keyframes tay-cnt-pop{40%{transform:scale(1.35);background:#ffd66b}}
+html.tay-motion #cartdr{transition:transform .42s cubic-bezier(.22,.9,.26,1)}
+html.tay-motion #cartdr.on #citems>*{animation:tay-fade-up .4s cubic-bezier(.2,.7,.3,1) both}
+html.tay-motion #scrim{display:block;opacity:0;pointer-events:none;transition:opacity .35s ease}
+html.tay-motion #scrim.on{opacity:1;pointer-events:auto}
+html.tay-motion #tay-stack-toggle{transition:transform .18s ease,box-shadow .25s ease}
+html.tay-motion #tay-stack-toggle:active{transform:scale(.97)}
+}
+</style>
 <style id="tay-ease-style">
 #tay-wa-float{position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:57;width:48px;height:48px;display:grid;place-items:center;background:#0c7663;color:#fff;border-radius:50%;box-shadow:0 4px 14px #0a1e3240}
 @media(max-width:640px){.topnav nav a.tay-track-nav{display:inline-flex;border:1px solid #8fd3c768;font-size:.78rem}}
@@ -1983,6 +2015,55 @@ function openProductLink(){
 addEventListener('hashchange',openProductLink);openProductLink();
 document.addEventListener('click',function(e){if(e.target.closest('a,button,input,select,textarea'))return;var c=e.target.closest('#s1grid>.card[data-cat]');if(c)open(c);});
 document.getElementById('pdk').onclick=function(){if(!cur)return;var b=cur.querySelector('.btn.cart');if(b){close(false);b.click();document.getElementById('cartx').focus({preventScroll:true});}else close();};
+})();
+</script>
+
+<script>
+(function(){
+try{
+var prm=window.matchMedia&&matchMedia('(prefers-reduced-motion: no-preference)');
+if(!prm||!prm.matches)return;
+document.documentElement.classList.add('tay-motion');
+var h1=document.querySelector('.hero h1');
+if(h1&&!h1.dataset.taySplit){
+  h1.dataset.taySplit='1';
+  var nodes=[].slice.call(h1.childNodes),d=0;
+  h1.textContent='';
+  nodes.forEach(function(n){
+    var words=(n.textContent||'').split(/(\s+)/);
+    words.forEach(function(w){
+      if(!w)return;
+      if(/^\s+$/.test(w)){h1.appendChild(document.createTextNode(w));return;}
+      var s=document.createElement('span');s.className='tay-w';s.style.setProperty('--tay-wd',(d+=95)+'ms');
+      if(n.nodeType===1){var c=n.cloneNode(false);c.textContent=w;s.appendChild(c);}else{s.textContent=w;}
+      h1.appendChild(s);
+    });
+  });
+}
+var fab=document.getElementById('cartfab'),cnt=document.getElementById('cartcnt');
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.btn.cart');
+  if(!b)return;
+  setTimeout(function(){
+    if(fab){fab.classList.remove('tay-fab-pop');void fab.offsetWidth;fab.classList.add('tay-fab-pop');}
+    if(cnt){cnt.classList.remove('tay-cnt-pop');void cnt.offsetWidth;cnt.classList.add('tay-cnt-pop');}
+  },120);
+});
+document.addEventListener('click',function(e){
+  if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href]');
+  if(!a||a.target||a.hasAttribute('download'))return;
+  var href=a.getAttribute('href');
+  if(!href||href[0]==='#')return;
+  var u;
+  try{u=new URL(href,location.href);}catch(_){return;}
+  if(u.origin!==location.origin)return;
+  if(u.pathname===location.pathname&&u.hash)return;
+  e.preventDefault();
+  document.documentElement.classList.add('tay-leaving');
+  setTimeout(function(){location.href=u.href;},165);
+});
+}catch(_){}
 })();
 </script>
 </body>
