@@ -14,7 +14,14 @@ if(typeof saved.name==='string'&&typeof saved.phone==='string'&&Number.isFinite(
 function forgetDetails(clear){saveLocal(detailsKey,null);forget.hidden=true;remember.checked=false;if(clear){nameField.value='';phoneField.value='';nameField.focus();}}
 remember.addEventListener('change',function(){if(!remember.checked)forgetDetails(false)});
 forget.addEventListener('click',function(){forgetDetails(true)});
-function receipts(){var r=readLocal(receiptKey,[]),now=Date.now();return Array.isArray(r)?r.filter(function(o){return o&&typeof o.id==='string'&&o.time>now-30*day&&o.time<=now}):[]}
+function receipts(){
+ var r=readLocal(receiptKey,null),now=Date.now();
+ if(!Array.isArray(r)){saveLocal(receiptKey,null);return [];}
+ var keep=r.filter(function(o){return o&&typeof o.id==='string'&&/^T[A-Z0-9]{1,23}$/.test(o.id)&&Number.isFinite(o.time)&&o.time>now-30*day&&o.time<=now;}).slice(0,20).map(function(o){return {id:o.id,time:o.time};});
+ if(!keep.length)saveLocal(receiptKey,null);else if(JSON.stringify(r)!==JSON.stringify(keep))saveLocal(receiptKey,keep);
+ return keep;
+}
+receipts();
 var track=document.getElementById('tay-track'),trackId=document.getElementById('tay-track-id'),trackResult=document.getElementById('tay-track-result');
 function lookupOrder(){
  var val=trackId.value.trim().toUpperCase();
