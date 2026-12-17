@@ -1005,7 +1005,7 @@ if(mic){if(!SR){mic.style.display='none';}else{mic.onclick=function(){try{var r=
 </script>
 <p style="margin:18px 0;text-align:center"><a id="ring-gallery-link" href="/ring-preview.html" style="display:inline-block;padding:10px 16px;border:1px solid #8fd3c7;border-radius:999px;color:#8fd3c7;text-decoration:underline;background:#0d253c">معاينة مجسّمات الخواتم</a></p>
 <h2 class="section" id="tay-price-tool">اختر سعر منتجك</h2>
-<div class="pickbox" id="pick">
+<div class="pickbox" id="pick" aria-labelledby="tay-price-tool">
 <style>
 .pickbox{margin:0 0 18px;background:linear-gradient(160deg,#0d2540,#071627) padding-box,linear-gradient(115deg,#8fd3c7,#1f6f62,#8fd3c7,#43e0ae,#8fd3c7) border-box;background-size:100% 100%,320% 320%;border:3px solid transparent;color:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 18px 44px rgba(4,16,30,.35),0 0 26px rgba(143,211,199,.22);position:relative;overflow:hidden;animation:borderflow 5.5s linear infinite,pkfloat 6s ease-in-out infinite}
 @keyframes borderflow{to{background-position:0 0,320% 0}}
@@ -1013,17 +1013,28 @@ if(mic){if(!SR){mic.style.display='none';}else{mic.onclick=function(){try{var r=
 .pkshine{position:absolute;top:-40%;bottom:-40%;width:90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:shine 3.8s ease-in-out infinite;pointer-events:none}
 @keyframes shine{0%{right:-140px}55%,100%{right:calc(100% + 140px)}}
 .pickbox::before{content:"";position:absolute;inset:-60% -20%;background:radial-gradient(420px 200px at 85% 0%,rgba(143,211,199,.22),transparent);pointer-events:none}
-.pickbox h2{margin:0 0 6px;font-size:1.35rem;color:#8fd3c7;border:none;padding:0}
-.pickbox .sub2{margin:0 0 16px;color:#b9d2cc;font-size:.95rem;line-height:1.8}
-.pickrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;position:relative}
-.pktext{flex:1;min-width:220px;border:2px solid rgba(143,211,199,.5);background:#0a1e32;color:#fff;font:inherit;border-radius:12px;padding:11px 14px}
-.pkinput{width:130px;border:2px solid rgba(143,211,199,.5);background:#0a1e32;color:#fff;font:inherit;border-radius:12px;padding:11px 14px;text-align:center}
-.pktext:focus,.pkinput:focus{outline:none;border-color:#8fd3c7}
-.pkchip{border:2px solid rgba(143,211,199,.5);background:transparent;color:#8fd3c7;font:inherit;font-weight:700;border-radius:999px;padding:8px 18px;cursor:pointer;font-size:.92rem;transition:all .2s}
-.pkchip.on{background:#8fd3c7;color:#071627;border-color:#8fd3c7;box-shadow:0 0 18px rgba(143,211,199,.7);transform:scale(1.05)}
-.pkview{display:flex;gap:14px;align-items:center;margin:0 0 14px;background:rgba(143,211,199,.08);border:1px solid rgba(143,211,199,.25);border-radius:14px;padding:12px;position:relative}
-.pkview img{width:88px;height:88px;object-fit:cover;border-radius:10px;background:#fff;flex:none}
-.pkview p{margin:0;color:#b9d2cc;font-size:.88rem;line-height:1.8}
+#pick .pk-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;position:relative}
+#pkprods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#pkprods .pkchip{display:grid;grid-template-rows:auto 1fr;justify-items:center;align-items:center;gap:5px;min-width:0;min-height:86px;padding:6px 5px;border:1px solid #648e8c;border-radius:11px;background:#132d43;color:#fff;font-family:inherit;font-size:.78rem;font-weight:700;line-height:1.35;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+#pkprods .pkchip.on{background:#c9eae2;color:#0a1e32;border-color:#8fd3c7;box-shadow:inset 0 0 0 1px #8fd3c7}
+#pkprods .pkchip:focus-visible,#pick .pkgo:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#pkprods .pk-thumb{width:64px;height:46px;object-fit:contain;border-radius:6px;background:#edf7f5;display:block}
+#pkprods .pk-thumb-other{display:grid;place-items:center;color:#145447;font-size:1.5rem;font-weight:700}
+#pick .pk-form{min-width:0;text-align:center}
+#pick .pkview{display:flex;align-items:center;gap:8px;margin:0 auto 9px;max-width:350px;text-align:start;border-radius:10px;background:#18374c;padding:6px 8px;color:#fff}
+#pick .pkview[hidden],#pick [hidden]{display:none!important}
+#pick .pkview img{width:48px;height:42px;object-fit:contain;display:block;background:#edf7f5;border-radius:7px;flex:none;cursor:default;will-change:auto}
+#pick .pkview p{margin:0;font-size:.87rem;font-weight:700;line-height:1.4}
+#pick .pktext{width:100%;max-width:350px;margin-bottom:9px;padding:10px;border:1px solid #8fd3c7;border-radius:10px;background:#0a1e32;color:#fff;font:inherit}
+#pick .pk-amount{position:relative;display:block;max-width:260px;margin:0 auto;color:#c2e8e0}
+#pick .pk-amount span{position:absolute;inset-inline-end:15px;top:50%;transform:translateY(-50%);pointer-events:none;font-weight:700}
+#pick .pkinput{width:100%;min-height:62px;border:2px solid #8fd3c7;border-radius:12px;padding:5px 54px;background:#0a1e32;color:#fff;font-family:inherit;font-size:1.6rem;font-weight:800;text-align:center;appearance:textfield}
+#pick .pkinput::-webkit-inner-spin-button,#pick .pkinput::-webkit-outer-spin-button{appearance:none;margin:0}
+#pick .pkinput::placeholder{color:#add2ca;font-size:1.08rem;font-weight:600;opacity:1}
+#pick .pkinput:focus-visible,#pick .pktext:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#pick .pk-current{margin:5px 0 10px;min-height:1.3em;color:#c2e8e0;font-size:.83rem}
+@media(min-width:720px){#pick .pk-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;max-width:880px;margin:auto}#pkprods .pk-thumb{width:86px;height:54px}}
+@media(max-width:480px){#pick{padding:12px}#pick .pk-layout{gap:11px}}
 .pkgo{display:inline-flex;align-items:center;gap:8px;background:#8fd3c7;color:#071627;font-weight:700;border-radius:12px;padding:13px 26px;text-decoration:none;font-size:1.02rem;position:relative;animation:pkglow 2s ease-in-out infinite}
 @keyframes pkglow{0%,100%{box-shadow:0 0 14px rgba(143,211,199,.45);transform:scale(1)}50%{box-shadow:0 0 38px rgba(143,211,199,.95);transform:scale(1.045)}}
 .pkgo:hover{background:#a3e0d5}
@@ -1031,9 +1042,8 @@ if(mic){if(!SR){mic.style.display='none';}else{mic.onclick=function(){try{var r=
 @media (prefers-reduced-motion: reduce){.pickbox,.pkshine,.pkgo{animation:none}}
 </style>
 <div class="pkshine"></div>
-<h2>اطلب منتج وحدد سعرك</h2>
-<p class="sub2">اختر المنتج وحدد السعر اللي يناسبك.</p>
-<div class="pickrow" id="pkprods">
+<div class="pk-layout">
+<div id="pkprods" role="group" aria-label="اختر المنتج">
 <button class="pkchip on" data-i="0" type="button">اشتراك شات جيبتي بلس - شهر كامل</button>
 <button class="pkchip" data-i="1" type="button">غطاء كاميرا ويب منزلق (6 قطع)</button>
 <button class="pkchip" data-i="2" type="button">طقم خواتم نسائية مرصعة (12 قطعة)</button>
@@ -1041,13 +1051,15 @@ if(mic){if(!SR){mic.style.display='none';}else{mic.onclick=function(){try{var r=
 <button class="pkchip" data-i="4" type="button">إسفنج تنظيف مطبخ (15 حبة)</button>
 <button class="pkchip" type="button">منتج آخر</button>
 </div>
-<div class="pkview" id="pkview" style="display:none"><span class="pk3dhint">3D · حرّك عليها</span><img id="pkimg" alt="صورة المنتج"><p id="pkdesc"></p></div>
-<div class="pickrow">
-<input class="pktext" id="pkprod" type="text" placeholder="اسم المنتج، مثال: اشتراك نتفلكس" style="display:none">
-<input class="pkinput" id="pkcustom" type="number" min="1" placeholder="سعرك بالريال">
-</div>
+<div class="pk-form">
+<div class="pkview" id="pkview" hidden><img id="pkimg" alt="" width="48" height="42"><p id="pkdesc"></p></div>
+<input class="pktext" id="pkprod" type="text" aria-label="اسم المنتج" placeholder="اسم المنتج، مثال: اشتراك نتفلكس" hidden>
+<label class="pk-amount"><input class="pkinput" id="pkcustom" type="number" min="1" aria-label="سعرك بالريال" aria-describedby="pk-current pk-note" placeholder="سعرك"><span aria-hidden="true">ريال</span></label>
+<p class="pk-current" id="pk-current" aria-live="polite"></p>
 <a class="pkgo" id="pkgo" href="https://wa.me/966506037875" target="_blank" rel="noopener">اطلب عبر واتساب</a>
-<p class="pknote">السعر اللي تكتبه مقبول إذا كان لا يقل عن 1 ريال.</p>
+<p class="pknote" id="pk-note">السعر اللي تكتبه مقبول إذا كان لا يقل عن 1 ريال.</p>
+</div>
+</div>
 </div>
 <script>
 (function(){
@@ -1057,8 +1069,6 @@ var price=document.getElementById('pkcustom');
 var view=document.getElementById('pkview');
 var vimg=document.getElementById('pkimg');
 var vdesc=document.getElementById('pkdesc');
-view.addEventListener('pointermove',function(e){if(!view.classList.contains('d3'))return;vimg.style.animation='none';var r=view.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5;var y=(e.clientY-r.top)/r.height-.5;vimg.style.transform='rotateY('+(x*26).toFixed(1)+'deg) rotateX('+(-y*26).toFixed(1)+'deg) scale(1.07)';});
-view.addEventListener('pointerleave',function(){vimg.style.transform='';vimg.style.animation='';});
 var IMG_CAM='/assets/catalog/f57687e0b55fe63a.webp';
 var spongeCard=document.querySelector('[data-pick-product="kitchen-sponge"]');
 var prods=[
@@ -1067,29 +1077,34 @@ var prods=[
  {name:'غطاء كاميرا ويب منزلق (6 قطع)',price:'',img:IMG_CAM,desc:'غطاء كاميرا رفيع للغاية منزلق لحماية خصوصية الكاميرا للابتوب/الجوال/الايباد/الكمبيوتر/التابلت، رائع لحماية خصوصيتك وأمانك - أسود'},
  {name:'فرشاة تنظيف سماعات الأذن برأس مزدوج',price:'',img:'/assets/catalog/d58bb6bbd2084e53.webp',desc:'رأسان للتنظيف الدقيق، مع حافظة شحن، متعددة الاستخدامات.'}
 ];
-prods.push({name:'إسفنج تنظيف مطبخ (15 حبة)',img:spongeCard.querySelector('img').src,desc:spongeCard.querySelector(':scope > p').textContent.trim()});
+if(spongeCard)prods.push({name:'إسفنج تنظيف مطبخ (15 حبة)',img:spongeCard.querySelector('img').src,price:spongeCard.dataset.price});
 var sel=prods[0].name;
 function upd(){
  var p=(sel==='__other__')?(prod.value.trim()||'منتج'):sel;
  var pr=(price.value&&+price.value>0)?(' بـ'+(+price.value)+' ريال'):'';
  go.href='https://wa.me/966506037875?text='+encodeURIComponent('السلام عليكم، أبغى أطلب '+p+pr);
 }
-document.querySelectorAll('#pkprods .pkchip').forEach(function(b){
- b.addEventListener('click',function(){
-  document.querySelectorAll('#pkprods .pkchip').forEach(function(x){x.classList.remove('on');});
-  b.classList.add('on');
-  var i=b.getAttribute('data-i');
-  if(i===null){sel='__other__';prod.style.display='';prod.focus();price.value='';view.style.display='none';}
-  else{var pr2=prods[+i];var nm0=b.textContent.trim();for(var q0=0;q0<prods.length;q0++){if(prods[q0].name===nm0){pr2=prods[q0];}}sel=pr2.name;prod.style.display='none';price.value='';
-   if(pr2.img){vimg.src=pr2.img;vdesc.textContent=pr2.desc;view.classList.toggle('d3',pr2.name.indexOf('خواتم')>=0);vimg.style.transform='';vimg.style.animation='';view.style.display='flex';}
-   else{view.style.display='none';}}
-  upd();
- });
+var options=[...document.querySelectorAll('#pkprods .pkchip')], current=document.getElementById('pk-current');
+function show(selected){
+ options.forEach(function(b){b.classList.toggle('on',b===selected);b.setAttribute('aria-pressed',b===selected?'true':'false');});
+ var item=prods.find(function(p){return p.name===selected.dataset.product;});
+ sel=item?item.name:'__other__';prod.hidden=!!item;view.hidden=!(item&&item.img);
+ if(item&&item.img){vimg.src=item.img;vdesc.textContent=item.name;}
+ current.textContent=item&&item.price?'سعر المنتج الحالي: '+item.price+' ريال':'';
+ upd();
+}
+options.forEach(function(b){
+ var title=b.textContent.trim(), item=prods.find(function(p){return p.name===title;});
+ if(b.hasAttribute('data-i')&&!item){b.hidden=true;return;}
+ var thumb=document.createElement(item?'img':'span');thumb.className='pk-thumb';
+ if(item){thumb.src=item.img;thumb.alt='';thumb.loading='lazy';thumb.decoding='async';b.dataset.product=item.name;}
+ else{thumb.classList.add('pk-thumb-other');thumb.textContent='+';thumb.setAttribute('aria-hidden','true');}
+ var label=document.createElement('span');label.textContent=title;b.replaceChildren(thumb,label);
+ b.addEventListener('click',function(){price.value='';show(b);if(sel==='__other__')prod.focus();});
 });
 prod.addEventListener('input',upd);
 price.addEventListener('input',upd);
-upd();
-if(prods[0].img){vimg.src=prods[0].img;vdesc.textContent=prods[0].desc;view.style.display='flex';}
+show(options[0]);
 })();
 </script>
 
@@ -1619,36 +1634,6 @@ ibbtn.addEventListener('click',function(){
 document.getElementById('ibx').addEventListener('click',function(){ib.style.display='none';});
 window.addEventListener('appinstalled',function(){ib.style.display='none';});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js').catch(function(){});}
-})();
-</script>
-<script>
-(function(){
- // دمج المعاينة ثلاثية الأبعاد + منتجات صندوق تحديد السعر
- var view=document.getElementById('pkview');
- if(!view)return;
- var SRC='viewer.html?embed=1';
- var go=document.getElementById('pkgo');
- var price=document.getElementById('pkcustom');
- var prod=document.getElementById('pkprod');
- var mySel=null;
- function wa(name){
-  var pr=(price.value&&+price.value>0)?(' بـ'+(+price.value)+' ريال'):'';
-  go.href='https://wa.me/966506037875?text='+encodeURIComponent('السلام عليكم، أبغى أطلب '+name+pr);
- }
- function show3d(){
-  view.style.display='block';
-  if(!view.querySelector('iframe')){
-   view.innerHTML='<iframe src="'+SRC+'" style="width:100%;height:min(74vh,560px);min-height:440px;border:0;border-radius:12px;display:block" loading="lazy" title="معاينة ثلاثية الأبعاد للمنتج"></iframe>';
-  }
- }
- document.querySelectorAll('#pkprods .pkchip').forEach(function(b){
-  b.addEventListener('click',function(){
-   mySel=null;
-   if(b.getAttribute('data-i')==='1'){show3d();}
-   else if(view.querySelector('iframe')){view.innerHTML='<img id="pkimg" alt="صورة المنتج"><p id="pkdesc"></p>';}
-  });
- });
- price.addEventListener('input',function(){if(mySel)wa(mySel);});
 })();
 </script>
 <style>
