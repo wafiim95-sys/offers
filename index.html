@@ -295,8 +295,11 @@ h2.section.in{opacity:1;transform:none}
 </style>
 <style id="tay-motion-upgrade">
 @media (prefers-reduced-motion: no-preference){
-html.tay-motion body{animation:tay-page-in .45s ease-out both}
-@keyframes tay-page-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Keep the page reveal without making the fixed product and cart panels relative to body. */
+html.tay-motion body{animation:tay-page-opacity .45s ease-out}
+html.tay-motion body>:is(header,main,footer){animation:tay-page-rise .45s ease-out}
+@keyframes tay-page-opacity{from{opacity:0}to{opacity:1}}
+@keyframes tay-page-rise{from{transform:translateY(6px)}to{transform:none}}
 html.tay-motion.tay-leaving body{animation:tay-page-out .17s ease-in both}
 @keyframes tay-page-out{to{opacity:0;transform:translateY(5px)}}
 html.tay-motion .hero h1 .tay-w{display:inline-block;opacity:0;transform:translateY(.6em) rotate(2.5deg);filter:blur(5px);animation:tay-word-in .72s cubic-bezier(.16,1.05,.3,1) forwards;animation-delay:var(--tay-wd,0ms)}
@@ -361,7 +364,7 @@ html.tay-motion #tay-stack-toggle:active{transform:scale(.97)}
 @keyframes tay-spot-glint{0%{opacity:0;transform:translateX(-130%) skewX(-18deg)}30%{opacity:.7}72%{opacity:.6}100%{opacity:0;transform:translateX(420%) skewX(-18deg)}}
 </style>
 <style id="tay-round-two">
-.tay-details{align-self:flex-start;border:0;background:none;color:#175f55;padding:4px 0;min-height:26px;text-align:start;font:inherit;font-size:.83rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.tay-details:focus-visible,#pd-link:focus-visible{outline:2px solid #0c7465;outline-offset:3px}.tay-field-error{color:#a41e19;font-size:.84rem;font-weight:700;margin:4px 0}#cartdr [aria-invalid=true]{border-color:#a41e19}#pd-link{color:#145e51;display:inline-block;margin:0 0 3px;text-underline-offset:4px}#pd-link[hidden]{display:none}#tay-confirm-next{font-weight:600;color:#33475c}#cphone{direction:ltr;text-align:left;unicode-bidi:isolate-override}.odone:focus{outline:2px solid #8fd3c7;outline-offset:1px;border-radius:12px}
+#pd-link:focus-visible{outline:2px solid #0c7465;outline-offset:3px}.tay-field-error{color:#a41e19;font-size:.84rem;font-weight:700;margin:4px 0}#cartdr [aria-invalid=true]{border-color:#a41e19}#pd-link{color:#145e51;display:inline-block;margin:0 0 3px;text-underline-offset:4px}#pd-link[hidden]{display:none}#tay-confirm-next{font-weight:600;color:#33475c}#cphone{direction:ltr;text-align:left;unicode-bidi:isolate-override}.odone:focus{outline:2px solid #8fd3c7;outline-offset:1px;border-radius:12px}
 </style>
 <style id="tay-rotating-spot">
 #spot-rotation{display:flex;align-items:center;padding:0 12px 6px}#spot-rotation[hidden]{display:none}#spot-pager{display:flex;align-items:center;gap:2px}#spot-pager button{appearance:none;border:0;background:transparent;border-radius:7px;cursor:pointer;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0}#spot-pager button::before{content:"";width:8px;height:8px;border-radius:99px;background:#99b2ad}#spot-pager button[aria-current=true]::before{background:#0b6556;width:14px}#spot-rotation button:focus-visible{outline:2px solid #0c7465;outline-offset:1px}.spot .spottitle{min-height:2.7em}.spot .tay-spot-copy{min-width:0}
@@ -1918,24 +1921,21 @@ if(!SR2){qmic.style.display='none';}else{qmic.onclick=function(){try{var r2=new 
 #s1grid>.card.tay-card-ready>p.tay-card-copy{display:none}
 #s1grid>.card>.tay-card-photo{position:relative;width:100%;border-radius:8px;overflow:hidden;background:#f5f8fa}
 #s1grid>.card>.tay-card-photo>img{display:block;width:100%;aspect-ratio:1;height:auto;max-height:136px;object-fit:contain;object-position:center;border-radius:8px}
-#s1grid .tay-details{position:absolute;inset-inline-end:0;inset-block-end:0;display:flex;align-items:flex-end;justify-content:flex-end;min-width:44px;min-height:44px;border:0;background:none;padding:0 3px 0 0;color:#1b4038;text-decoration:none;cursor:pointer}
-#s1grid .tay-details>span{display:inline-flex;align-items:center;gap:4px;background:#fbf0d5;border-radius:0 9px 0 0;box-shadow:0 -1px 4px #152e2c27;padding:4px 6px;font-size:clamp(.68rem,2.75vw,.79rem);font-weight:800;line-height:1.4;white-space:nowrap}
-#s1grid .tay-details svg{width:13px;height:13px;flex:none}
-#s1grid .tay-details:hover>span,#s1grid .tay-details:focus-visible>span{background:#174f45;color:#fff}
-#s1grid .tay-details:focus-visible{outline:0}
-#s1grid .tay-details:focus-visible>span{outline:2px solid #fff;outline-offset:-3px}
+#s1grid button.tay-card-photo{display:block;border:0;padding:0;cursor:pointer}
+#s1grid .tay-card-title{display:block;border:0;padding:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:pointer}
+#s1grid :is(.tay-card-photo,.tay-card-title):focus-visible{outline:2px solid #0c7465;outline-offset:2px}
 #pdm{position:fixed;inset:0;z-index:95;display:none;background:rgba(9,35,44,.72);align-items:center;justify-content:center;padding:14px}
 #pdm.on{display:flex}
-#pdm .bx{background:#f3f9fa;color:#0a1e32;width:100%;max-width:830px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;border-radius:18px;box-shadow:0 18px 45px #071c2980}
+#pdm .bx{background:#f3f9fa;color:#0a1e32;width:100%;max-width:830px;max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);display:flex;flex-direction:column;overflow:hidden;border-radius:18px;box-shadow:0 18px 45px #071c2980}
 @media(prefers-reduced-motion:no-preference){#pdm.on .bx{animation:tay-product-open .21s ease-out both}}
 @keyframes tay-product-open{from{transform:translateY(8px);opacity:.58}to{transform:none;opacity:1}}
-#pdm .tay-product-head{position:sticky;top:0;z-index:1;background:#0a1e32;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 16px;min-height:57px}
+#pdm .tay-product-head{flex:none;background:#0a1e32;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 16px;min-height:57px}
 #pdm .tay-product-brand{color:white;font-size:.97rem;font-weight:800;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 #pdm .tay-product-brand img{width:36px;height:36px;border-radius:50%;display:block}
 #pdm .x{min-height:44px;min-width:44px;border:0;background:none;color:#c8e9e3;text-decoration:underline;text-underline-offset:4px;border-radius:6px;font:inherit;font-size:.92rem;padding:4px 5px;cursor:pointer}
-#pdm .tay-product-body{padding:14px}
+#pdm .tay-product-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-behavior:auto;padding:14px}
 #pdm .tay-product-paper{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:start;gap:16px;background:#fff;border:1px solid #d8e8e7;border-radius:18px;padding:12px}
-#pdm #pdi{width:100%;height:min(40vw,340px);object-fit:contain;background:#f4f8f9;border-radius:12px;display:block}#pdm #pdi[hidden]{display:none}
+#pdm #pdi{width:100%;height:min(40vw,340px);object-fit:contain;object-position:center;background:#f4f8f9;border-radius:12px;display:block}#pdm #pdi[hidden]{display:none}
 #pdm h3{margin:0 0 7px;font-size:clamp(1.15rem,5.2vw,1.55rem);line-height:1.45;overflow-wrap:anywhere}
 #pdm .pr{display:inline-block;background:#0a1e32;color:#aee5d9;font-weight:800;font-size:1.1rem;padding:3px 10px;border-radius:9px}
 #pdm .ob{color:#941c1c;font-weight:800;font-size:.85rem;margin-inline-start:6px}
@@ -1948,7 +1948,6 @@ if(!SR2){qmic.style.display='none';}else{qmic.onclick=function(){try{var r2=new 
 #pdm .x:focus-visible,#pdm .acts>*:focus-visible{outline:2px solid #0f7161;outline-offset:3px}#pdm .x:focus-visible{outline-color:#fff}
 #pdm #tay-pd-copyline{margin-top:9px}
 @media(max-width:630px){#pdm{padding:0}#pdm .bx{height:100%;max-width:none;max-height:none;border-radius:0;box-shadow:none}#pdm .tay-product-body{padding:12px 13px 16px}#pdm .tay-product-paper{grid-template-columns:1fr;gap:10px}#pdm #pdi{height:min(60vw,280px)}#pdm .tay-drain-photos #pdi,#pdm .tay-socks-photos #pdi,#pdm .tay-sponge-photos #pdi{height:min(85vw,364px)}}
-#s1grid>.card[data-cat]{cursor:pointer}
 @media(max-width:640px){#s1grid>.card>.tay-card-photo>img{max-height:108px}}
 </style>
 <div id="pdm" role="dialog" aria-modal="true" aria-labelledby="pdn"><div class="bx"><div class="tay-product-head"><span class="tay-product-brand"><img src="/1-icon-192.png" width="36" height="36" alt="">طيحناها</span><button class="x" type="button" aria-label="إغلاق الأوصاف والرجوع إلى كل المنتجات">كل المنتجات</button></div><div class="tay-product-body"><div class="tay-product-paper"><div class="tay-product-gallery"><img id="pdi" alt=""><div class="tay-shot-choices" role="group" hidden></div></div><div class="tay-product-copy"><h3 id="pdn"></h3><div><span class="pr" id="pdp"></span><span class="ob" id="pdo" style="display:none"></span></div><p class="ds" id="pdd"></p><p id="pd-box" class="tay-product-box" hidden><strong>محتويات الطلب:</strong> <span></span></p><p id="pd-delivery" class="tay-product-delivery" hidden></p><p id="pd-opt-note" class="tay-flip-opt" hidden></p><div class="acts"><a class="w" id="pdw" target="_blank" rel="noopener noreferrer">اطلب عبر واتساب</a><button class="c" id="pdk" type="button">أضف للسلة</button><span id="pd-stock" class="stock-note" hidden></span></div><div id="tay-pd-copyline"><button id="tay-pd-copy" type="button">انسخ رابط المنتج</button><span id="tay-pd-status" role="status"></span><input id="tay-pd-url" aria-label="رابط المنتج" type="url" readonly hidden></div></div></div></div></div></div>
@@ -1977,7 +1976,7 @@ addEventListener('keydown',function(e){
 });
 function open(c,trigger){
  if(!c||!c.querySelector('h3')||m.classList.contains('on'))return;
- returnTo=trigger||c.querySelector('.tay-details');scrollStyle=document.body.style.overflow;
+ returnTo=trigger||c.querySelector('.tay-card-title');scrollStyle=document.body.style.overflow;
 var img=c.querySelector('img'),h=c.querySelector('h3'),p=c.querySelector('.price'),d=c.querySelector(':scope>p'),ob=c.querySelector('.offbadge'),w=c.querySelector('.ord a.btn.wa');
 cur=c;
 var i=document.getElementById('pdi');i.hidden=!img;if(img)i.src=img.currentSrc||img.src;else i.removeAttribute('src');i.alt=h?h.textContent.trim():''; i.parentElement.hidden=!img; i.parentElement.classList.toggle('tay-drain-photos',c.id==='tay-p-2fa77848b4'); i.parentElement.classList.toggle('tay-socks-photos',c.id==='tay-p-9dd027bdc5'); i.parentElement.classList.toggle('tay-sponge-photos',c.id==='tay-p-421bdba295'); var gallery=i.nextElementSibling; var shotSet=c.id==='oil-sprayer'?['tay-oil-gallery','صور بخاخ الزيت']:c.id==='tay-p-fe4d02bc0c'?['tay-glasses-gallery','صور مسّاحة النظارات']:c.id==='tay-p-2fa77848b4'?['tay-drain-gallery','صور أداة تنظيف المصارف']:c.id==='tay-p-9dd027bdc5'?['tay-socks-gallery','صور الجوارب النسائية']:c.id==='tay-p-421bdba295'?['tay-sponge-gallery','صور إسفنج تنظيف المطبخ']:null; gallery.hidden=!shotSet||!img; var withThumbs=c.id==='tay-p-fe4d02bc0c'||c.id==='tay-p-9dd027bdc5'||c.id==='tay-p-421bdba295'; gallery.classList.toggle('tay-swipe-dots',withThumbs); i.draggable=!withThumbs; if(c.id==='tay-p-fe4d02bc0c'&&img)i.alt=img.alt; gallery.replaceChildren(); if(!gallery.hidden){gallery.setAttribute('aria-label',shotSet[1]);gallery.append(document.getElementById(shotSet[0]).content.cloneNode(true));}else gallery.removeAttribute('aria-label');
@@ -1995,12 +1994,14 @@ var note=document.getElementById('pd-opt-note'),foot=soon?c.querySelector(':scop
 var delivery=document.getElementById('pd-delivery'),fee=document.getElementById('cpickfee').textContent.trim();
 delivery.hidden=!buyable;delivery.textContent=buyable?(fee?'استلام من لوكر أو فرع بـ'+fee+'، وليس توصيلًا للباب. ':'الاستلام من لوكر أو فرع، وليس توصيلًا للباب. ')+'نؤكد نقطة الاستلام والمبلغ النهائي قبل التحويل.':'';
 var path=sharePath(c);shareBtn.hidden=!path;shareField.value=path?new URL(path,location.origin).href:'';shareField.hidden=true;shareStatus.textContent='';
-m.classList.add('on');document.body.style.overflow='hidden';m.querySelector('.bx').scrollTop=0;closeBtn.focus({preventScroll:true});
+m.classList.add('on');document.body.style.overflow='hidden';m.querySelector('.tay-product-body').scrollTop=0;closeBtn.focus({preventScroll:true});
 }
 document.querySelectorAll('#s1grid > .card[data-cat]').forEach(function(c){
- var title=c.querySelector('h3'),img=c.querySelector(':scope>img'),desc=c.querySelector(':scope>p');if(!title||!img)return;
- var photo=document.createElement('div');photo.className='tay-card-photo';img.before(photo);photo.appendChild(img);
- var b=document.createElement('button');b.type='button';b.className='tay-details';b.innerHTML='<span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" aria-hidden="true"><path d="M3 2.5h6l4 4v7H3zM9 2.5v4h4"/></svg>الأوصاف</span>';b.setAttribute('aria-label','الأوصاف: '+title.textContent.trim());b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','pdm');b.onclick=function(){open(c,b)};photo.appendChild(b);
+ var title=c.querySelector('h3'),img=c.querySelector(':scope>img'),desc=c.querySelector(':scope>p');if(!title)return;
+ var label=title.textContent.trim();
+ function trigger(className){var b=document.createElement('button');b.type='button';b.className=className;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls','pdm');b.onclick=function(){open(c,b)};return b;}
+ var name=trigger('tay-card-title');name.append(...title.childNodes);title.appendChild(name);
+ if(img){var photo=trigger('tay-card-photo');photo.setAttribute('aria-label',label);img.before(photo);photo.appendChild(img);}
  if(desc)desc.classList.add('tay-card-copy');c.classList.add('tay-card-ready');
 });
 window.tayOpenProduct=function(c,trigger){open(c,trigger)};
@@ -2010,10 +2011,9 @@ function openProductLink(){
  var key;try{key=decodeURIComponent(raw[1]);}catch(_){return;}var c=document.getElementById(key);
  if(!c||!c.matches('#s1grid>.card')){notice=document.createElement('p');notice.id='tay-shared-missing';notice.setAttribute('role','status');notice.textContent='رابط المنتج غير متاح حاليًا. تقدر تتصفح المنتجات هنا.';document.getElementById('s1').after(notice);return;}
  if(c.hidden&&window.tayResetFilters)window.tayResetFilters();
- if(m.classList.contains('on'))close(false);c.scrollIntoView({block:'center'});open(c,c.querySelector('.tay-details'));
+ if(m.classList.contains('on'))close(false);c.scrollIntoView({block:'center',behavior:'instant'});open(c,c.querySelector('.tay-card-title'));
 }
 addEventListener('hashchange',openProductLink);openProductLink();
-document.addEventListener('click',function(e){if(e.target.closest('a,button,input,select,textarea'))return;var c=e.target.closest('#s1grid>.card[data-cat]');if(c)open(c);});
 document.getElementById('pdk').onclick=function(){if(!cur)return;var b=cur.querySelector('.btn.cart');if(b){close(false);b.click();document.getElementById('cartx').focus({preventScroll:true});}else close();};
 })();
 </script>
