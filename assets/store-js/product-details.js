@@ -42,6 +42,7 @@ var note=document.getElementById('pd-opt-note'),foot=soon?c.querySelector(':scop
 var delivery=document.getElementById('pd-delivery'),fee=document.getElementById('cpickfee').textContent.trim();
 delivery.hidden=!buyable;delivery.textContent=buyable?(fee?'استلام من لوكر أو فرع بـ'+fee+'، وليس توصيلًا للباب. ':'الاستلام من لوكر أو فرع، وليس توصيلًا للباب. ')+'نؤكد نقطة الاستلام والمبلغ النهائي قبل التحويل.':'';
 var path=sharePath(c);shareBtn.hidden=!path;shareField.value=path?new URL(path,location.origin).href:'';shareField.hidden=true;shareStatus.textContent='';
+if(window.tayRenderBundle)window.tayRenderBundle(c);
 m.classList.add('on');document.body.style.overflow='hidden';m.querySelector('.tay-product-body').scrollTop=0;closeBtn.focus({preventScroll:true});
 }
 document.querySelectorAll('#s1grid > .card[data-cat]').forEach(function(c){
