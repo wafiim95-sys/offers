@@ -36,17 +36,19 @@ function chosenPrice(value){
  var parts=normalized.match(/^(\d*)(?:\.(\d{1,2}))?$/);
  if(!parts||!/[1-9]/.test(normalized))return '';
  var whole=parts[1].replace(/^0+(?=\d)/,'')||'0';
- return whole+(parts[2]?'.'+parts[2].padEnd(2,'0'):'');
+ var amount=whole+'.'+(parts[2]||'').padEnd(2,'0');
+ var valueAsNumber=Number(amount);
+ return Number.isSafeInteger(Math.round(valueAsNumber*100))&&valueAsNumber.toFixed(2)===amount ? valueAsNumber : 0;
 }
 function upd(){
- var amount=chosenPrice(price.value),ready=Boolean(sel&&amount);
- if(!ready){go.removeAttribute('href');go.setAttribute('aria-disabled','true');}
- else{
-  go.href='https://wa.me/966506037875?text='+encodeURIComponent('السلام عليكم، أبغى أطلب '+sel+' بسعر '+amount+' ريال للمنتج.');
-  go.removeAttribute('aria-disabled');
- }
- if(sel)hint.textContent=price.value.trim()&&!amount?'اكتب سعرًا من ٠٫٠١ ريال فأكثر، بخانتين عشريتين كحد أقصى.':'السعر اللي تختاره للمنتج مقبول. اطلب مباشرة عبر واتساب من ٠٫٠١ ريال.';
+ var amount=chosenPrice(price.value);
+ go.disabled=!(sel&&amount);
+ if(sel)hint.textContent=price.value.trim()&&!amount?'اكتب سعرًا صالحًا من ٠٫٠١ ريال، بخانتين عشريتين كحد أقصى.':'السعر اللي تختاره للمنتج مقبول. كمّل طلبك من الموقع.';
 }
+go.addEventListener('click',function(){
+ var amount=chosenPrice(price.value);
+ if(sel&&amount)window.tyhAddChosen(sel,amount);
+});
 function show(selected){
  options.forEach(function(b){b.classList.toggle('on',b===selected);b.setAttribute('aria-pressed',b===selected?'true':'false');});
  sel=selected.dataset.product;

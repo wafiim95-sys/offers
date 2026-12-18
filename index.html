@@ -1029,10 +1029,10 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 #pick .pkinput:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(min-width:720px){#pick .pk-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;max-width:880px;margin:auto}#pkprods{--pk-thumb-height:110px}}
 @media(max-width:480px){#pick{padding:12px}#pick .pk-layout{gap:11px}}
-.pkgo{display:inline-flex;align-items:center;gap:8px;background:#8fd3c7;color:#071627;font-weight:700;border-radius:12px;padding:13px 26px;text-decoration:none;font-size:1.02rem;position:relative;margin-top:12px;animation:pkglow 2s ease-in-out infinite}
+.pkgo{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font-family:inherit;background:#f5b301;color:#071627;font-weight:700;border-radius:12px;padding:13px 26px;text-decoration:none;font-size:1.02rem;position:relative;margin-top:12px;animation:pkglow 2s ease-in-out infinite}
 @keyframes pkglow{0%,100%{box-shadow:0 0 14px rgba(143,211,199,.45);transform:scale(1)}50%{box-shadow:0 0 38px rgba(143,211,199,.95);transform:scale(1.045)}}
-.pkgo:hover{background:#a3e0d5}
-#pick .pkgo[aria-disabled="true"]{background:#203c52;color:#b6c6ce;box-shadow:none;animation:none;cursor:default}
+.pkgo:hover{background:#ffd24d}
+#pick .pkgo:disabled{background:#203c52;color:#b6c6ce;box-shadow:none;animation:none;cursor:default}
 #pick .pkinput:disabled{opacity:.68;cursor:default}.pk-start-hint{margin:8px 0 0;color:#cadadf;font-size:.82rem}
 @media (prefers-reduced-motion: reduce){.pickbox,.pkshine,.pkgo{animation:none}}
 </style>
@@ -1048,7 +1048,7 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <div class="pk-form">
 <label class="pk-amount"><input class="pkinput" id="pkcustom" type="text" inputmode="decimal" autocomplete="off" disabled aria-describedby="pk-start-hint" aria-label="سعرك بالريال" placeholder="سعرك"><span aria-hidden="true">ريال</span></label>
 <p id="pk-start-hint" class="pk-start-hint" aria-live="polite">اختر منتج أول عشان تحدّد سعرك.</p>
-<a class="pkgo" id="pkgo" role="link" aria-disabled="true" target="_blank" rel="noopener">اطلب مباشرة عبر واتساب</a>
+<button class="pkgo" id="pkgo" type="button" disabled>اطلب من الموقع</button>
 </div>
 </div>
 </div>
@@ -1064,7 +1064,7 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <a id="pk-details-reminder" target="_blank" rel="noopener" hidden>ذكّرني عند التوفر</a>
 </div>
 </dialog>
-<script src="/assets/store-js/choose-price.js?v=231d18b3b924"></script>
+<script src="/assets/store-js/choose-price.js?v=40d6f6e677ab"></script>
 <div class="askband" id="ask">
 <div class="askbox">
 <label>✦ اطلب من طيحناها — وش تدور عليه؟</label>
@@ -1175,7 +1175,8 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 </div>
 <div class="cnote" id="cnotep" style="display:none">فيه منتج سعره يحتاج تأكيد. أرسل طلبك وانتظر تأكيد المبلغ قبل التحويل.</div>
 <label class="clab" for="cname">الاسم</label>
-<input class="cin" id="cname" type="text" autocomplete="name" placeholder="اسمك الكريم">
+<input class="cin" id="cname" type="text" autocomplete="name" placeholder="اسمك الكريم" aria-describedby="cname-error">
+<p class="tay-field-error" id="cname-error" role="alert" hidden>أدخل اسمك لإكمال الطلب.</p>
 <label class="clab" for="cphone">رقم الجوال</label>
 <input class="cin" id="cphone" type="tel" inputmode="tel" autocomplete="tel" required maxLength="25" dir="ltr" placeholder="05xxxxxxxx" aria-describedby="cphone-error">
 <p class="tay-field-error" id="cphone-error" role="alert" hidden>أدخل رقم جوال سعودي صحيح: 05XXXXXXXX أو ‎+9665XXXXXXXX.</p>
@@ -1196,7 +1197,7 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <div class="cnote">يصلنا طلبك مباشرة، وبنتواصل معك للتأكيد.</div>
 </div>
 </div>
-<script src="/assets/store-js/cart.js?v=c23acd3b3eab"></script>
+<script src="/assets/store-js/cart.js?v=4f4bf867041a"></script>
 
 <script src="/assets/store-js/voice-search.js?v=a3274feac6ce"></script>
 
