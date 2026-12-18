@@ -35,7 +35,10 @@
       price.className='tay-live-price';price.textContent=c.querySelector('.price').textContent.trim().replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});
       slot.dataset.pid=c.id;b.append(photo,name,price);slot.appendChild(b);deck.appendChild(slot);
       if(slot!==deck.firstElementChild){slot.setAttribute('aria-hidden','true');b.disabled=true;}
-      b.addEventListener('click',function(){location.href='/products/#tay-product='+encodeURIComponent(c.id);});
+      b.addEventListener('click',function(){
+        if(window.tayOpenProduct){window.tayOpenProduct(c,b,'home');return;}
+        location.href='/products/#tay-product='+encodeURIComponent(c.id);
+      });
       return slot;
     });
     panel.hidden=false;

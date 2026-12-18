@@ -20,9 +20,10 @@ addEventListener('keydown',function(e){
  if(e.shiftKey&&(document.activeElement===first||!m.contains(document.activeElement))){e.preventDefault();last.focus();}
  else if(!e.shiftKey&&(document.activeElement===last||!m.contains(document.activeElement))){e.preventDefault();first.focus();}
 });
-function open(c,trigger){
+function open(c,trigger,entry){
  if(!c||!c.querySelector('h3')||m.classList.contains('on'))return;
  returnTo=trigger||c.querySelector('.tay-card-title');scrollStyle=document.body.style.overflow;
+closeBtn.querySelector('span').textContent=entry==='home'?'الرجوع للقائمة الرئيسية':'الرجوع للمنتجات';
 var img=c.querySelector('img'),h=c.querySelector('h3'),p=c.querySelector('.price'),d=c.querySelector(':scope>p'),ob=c.querySelector('.offbadge'),w=c.querySelector('.ord a.btn.wa');
 cur=c;
 var i=document.getElementById('pdi');i.hidden=!img;if(img)i.src=img.currentSrc||img.src;else i.removeAttribute('src');i.alt=h?h.textContent.trim():''; i.parentElement.hidden=!img; i.parentElement.classList.toggle('tay-drain-photos',c.id==='tay-p-2fa77848b4'); i.parentElement.classList.toggle('tay-socks-photos',c.id==='tay-p-9dd027bdc5'); i.parentElement.classList.toggle('tay-sponge-photos',c.id==='tay-p-421bdba295'); var gallery=i.nextElementSibling; var shotSet=c.id==='oil-sprayer'?['tay-oil-gallery','صور بخاخ الزيت']:c.id==='tay-p-fe4d02bc0c'?['tay-glasses-gallery','صور مسّاحة النظارات']:c.id==='tay-p-2fa77848b4'?['tay-drain-gallery','صور أداة تنظيف المصارف']:c.id==='tay-p-9dd027bdc5'?['tay-socks-gallery','صور الجوارب النسائية']:c.id==='tay-p-421bdba295'?['tay-sponge-gallery','صور إسفنج تنظيف المطبخ']:null; gallery.hidden=!shotSet||!img; var withThumbs=c.id==='tay-p-fe4d02bc0c'||c.id==='tay-p-9dd027bdc5'||c.id==='tay-p-421bdba295'; gallery.classList.toggle('tay-swipe-dots',withThumbs); i.draggable=!withThumbs; if(c.id==='tay-p-fe4d02bc0c'&&img)i.alt=img.alt; gallery.replaceChildren(); if(!gallery.hidden){gallery.setAttribute('aria-label',shotSet[1]);gallery.append(document.getElementById(shotSet[0]).content.cloneNode(true));}else gallery.removeAttribute('aria-label');
@@ -50,7 +51,7 @@ document.querySelectorAll('#s1grid > .card[data-cat]').forEach(function(c){
  if(img){var photo=trigger('tay-card-photo');photo.setAttribute('aria-label',label);img.before(photo);photo.appendChild(img);}
  if(desc)desc.classList.add('tay-card-copy');c.classList.add('tay-card-ready');
 });
-window.tayOpenProduct=function(c,trigger){open(c,trigger)};
+window.tayOpenProduct=function(c,trigger,entry){open(c,trigger,entry)};
 function openProductLink(){
  if(!tayCatalogPage)return;
  var raw=location.hash.match(/^#tay-product=(.+)$/),notice=document.getElementById('tay-shared-missing');if(notice)notice.remove();if(!raw)return;
