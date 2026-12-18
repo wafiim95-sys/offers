@@ -90,6 +90,7 @@ h2.section{color:#0a1e32;border-right:5px solid #8fd3c7;padding-right:12px;margi
 .note{background:#e7f4f1;border:1px solid #bfe3db;border-radius:12px;padding:10px 14px;font-size:.9rem;color:#135043;margin-bottom:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start}
 .grid+.grid{margin-top:16px}
+.tay-coupon-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.tay-coupon-row code{direction:ltr;unicode-bidi:isolate;background:#e1f2ee;color:#0a1e32;padding:8px 12px;border-radius:8px;overflow-wrap:anywhere}.tay-coupon-row button{border:0;border-radius:999px;background:#0a1e32;color:#bce9e1;min-height:44px;padding:5px 14px;font:inherit;cursor:pointer}.tay-coupon-row [role=status]{font-size:.84rem;color:#145447}.tay-coupon-empty{grid-column:1/-1;color:#145447;margin:0;padding:14px;background:#fff;border-radius:12px}
 .card{background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(10,30,50,.07);padding:18px;display:flex;flex-direction:column;gap:10px;border-top:4px solid #0a1e32;transition:transform .18s ease,box-shadow .18s ease;position:relative}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(10,30,50,.13)}
 .card h3{margin:0;font-size:1.08rem;color:#0a1e32;line-height:1.55}
@@ -426,7 +427,7 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <span class="brand">طيحناها</span>
 <nav>
 <a href="/products/">المنتجات</a>
-<a href="/#s3">أكواد خصم</a>
+<a href="/#s3">كوبونات خصم</a>
 <a href="/#ask">اطلب</a>
 <a href="#tay-track" class="tay-track-nav">تابع حالة طلبك</a>
 
@@ -1010,99 +1011,9 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 </div>
 <script src="/assets/store-js/request-product.js?v=87dc4eeb6892"></script>
 
-<h2 class="section" id="s3">أكواد خصم وتطبيقات (من حسابات العروض في إكس)</h2>
-<div class="grid">
-
-<div class="card">
-<h3>SPICE - رصيد 100 ريال للمستخدم الجديد</h3>
-<p>بعد أول طلب بـ100 ريال، وكاش باك 20% عند الدفع بالبطاقة عبر التطبيق.</p>
-</div>
-
-<div class="card">
-<h3>هاف مليون - 30 كوب قهوة بـ77 ريال</h3>
-<p>اشتراك قهوة مختصة (الكوب بـ2.5 ريال).</p>
-</div>
-
-<div class="card">
-<h3>جاهز × كرسبي كريم - 3 دونات بـ3 ريال</h3>
-<p>عبر تطبيق جاهز.</p>
-</div>
-
-<div class="card">
-<h3>عروض البيتزا</h3>
-<p>مايسترو: خصم 40% بالكود SAB40. بابا جونز: 3 وسط بـ33 ريال كل اثنين 1-6 مساء. بيتزا هت: 3 كبيرة بسعر 2.</p>
-</div>
-
-<div class="card">
-<h3>شييس - خصم 50% بالكود SHEE50</h3>
-<p>حد أدنى للطلب 50 ريال.</p>
-</div>
-
-<div class="card">
-<h3>شي إن - خصم 50% إلى 65%</h3>
-<p>حساب جديد + الرمز 7N6W3ZA في خانة البحث.</p>
-</div>
-
-<div class="card">
-<h3>هنقرستيشن ماركت - منتجات بريال</h3>
-<p>لبعض الحسابات، حد أدنى للطلب 20 ريال.</p>
-</div>
-
-<div class="card">
-<h3>جاهز × بابا جونز - 400 نقطة (16 ريال)</h3>
-<p>طلب 25 ريال فأكثر مع تحديد كسب النقاط عند الدفع.</p>
-</div>
-
-<div class="card">
-<h3>جاهز - خصم حتى 30% على الاستلام + كود J35</h3>
-<p>الاستلام من بنر "استلم ووفر" (حتى 100 ريال)، وJ35 خصم 35% على اشتراك الوجبات.</p>
-</div>
-
-<div class="card">
-<h3>بوبايز - خصم 50% لأول 3 طلبات بالكود HALAPOP1</h3>
-<p>استلام فقط، حد أقصى 50 ريال.</p>
-</div>
-
-<div class="card">
-<h3>هنقرستيشن ماركت - خصم 15 ريال</h3>
-<p>عند الطلب بـ35 ريال.</p>
-</div>
-
-<div class="card">
-<h3>نينجا - كاش باك 100% على الخضار والفواكه</h3>
-<p>حتى 80 ريال.</p>
-</div>
-
-<div class="card">
-<h3>هنقرستيشن بلس - اشتراك سنوي بـ1 ريال</h3>
-<p>وقسائم خصم 10 ريال ×3 بريال واحد.</p>
-</div>
-
-<div class="card">
-<h3>هنقرستيشن - 15 قسيمة × 10 ريال للجوال الجديد</h3>
-<p>سجّل برقم جديد وأضف كود القسائم @WCKB8ZZ.</p>
-</div>
-
-<div class="card">
-<h3>eZhire - يوم إيجار سيارة بـ0 ريال</h3>
-<p>كود الدعوة ASEELQIGNSO + كود KSA عند الدفع (إيجار ez flex).</p>
-</div>
-
-<div class="card">
-<h3>نون (قسم جاهز) - خصم 50% بالكود FOODNOON</h3>
-<p>لأول 1000 عميل، حد أقصى 20 ريال.</p>
-</div>
-
-<div class="card" data-end="2026-12-31">
-<h3>التميمي - كيلو موز مجاناً لأعضاء ثمري</h3>
-<p>عند شراء فواكه وخضار بـ50 ريال فأكثر.</p>
-</div>
-
-<div class="card" data-end="2026-12-31">
-<h3>إكسترا - خصم حتى 28% على كاميرات كوداك</h3>
-<p>في الفروع والموقع.</p>
-</div>
-
+<h2 class="section" id="s3">كوبونات خصم</h2>
+<div class="grid" id="tay-coupon-grid" aria-labelledby="s3">
+<p class="tay-coupon-empty">ما فيه كوبونات مؤكدة حاليًا.</p>
 </div>
 
 </main>
@@ -1114,10 +1025,9 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <a class="tay-track-link" style="margin-inline-start:12px" href="/returns/#request">طلب استرجاع</a>
 </details>
 <a id="tay-wa-float" href="https://wa.me/966506037875?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C+%D8%B9%D9%86%D8%AF%D9%8A+%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1+%D8%B9%D9%86+%D9%85%D8%AA%D8%AC%D8%B1+%D8%B7%D9%8A%D8%AD%D9%86%D8%A7%D9%87%D8%A7." target="_blank" rel="noopener noreferrer" aria-label="اسأل متجر طيحناها على واتساب" title="اسألنا على واتساب"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 11.7a8.8 8.8 0 0 1-13 7.7L3 20.7l1.3-4.6A8.8 8.8 0 1 1 20.8 11.7Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.4 7.5c.9-.5 1.8 2.2 1.7 2.5-.1.3-.7.7-.7 1s1.8 2.2 2.9 2.5c.5.2.7-.9 1.2-1 .2 0 2.4.8 2.5 1.2.2.7-.6 2-1.7 2-3.1.2-7-3.5-7.1-6.3 0-.7.4-1.5 1.2-1.9Z" fill="currentColor"/></svg></a>
-<footer><div style="margin-bottom:6px">العروض من مصادرها المذكورة، وقد تنتهي قبل تاريخها. تحقق من المصدر قبل الطلب.</div>المصادر: حسابات العروض في منصة إكس ومواقع المتاجر الرسمية والصحافة. الأسعار والتوفر يتغيران بسرعة، وآخر تحديث 13 ديسمبر 2026.<nav aria-label="سياسات المتجر" style="margin-top:9px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a href="/returns/">سياسة الاسترجاع</a><a href="/privacy/">سياسة الخصوصية</a></nav></footer>
+<footer><div style="margin-bottom:6px">تأكد من شروط الكوبون لدى المتجر قبل الطلب.</div><nav aria-label="سياسات المتجر" style="margin-top:9px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center"><a href="/returns/">سياسة الاسترجاع</a><a href="/privacy/">سياسة الخصوصية</a></nav></footer>
+<script src="/assets/store-js/coupon-copy.js?v=97572e55779c"></script>
 <script src="/assets/store-js/expired-offers.js?v=00cde3fece75"></script>
-
-<!-- last-sync: 2026-11-30 -->
 
 <script src="/assets/store-js/catalog-filter.js?v=1fa174c7f8c2"></script>
 <script src="/assets/store-js/catalog-stack.js?v=a76d986753d8"></script>
