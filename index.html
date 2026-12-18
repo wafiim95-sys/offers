@@ -969,8 +969,8 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 @keyframes shine{0%{right:-140px}55%,100%{right:calc(100% + 140px)}}
 .pickbox::before{content:"";position:absolute;inset:-60% -20%;background:radial-gradient(420px 200px at 85% 0%,rgba(143,211,199,.22),transparent);pointer-events:none}
 #pick .pk-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;position:relative}
-#pkprods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#pkprods .pkchip{display:grid;grid-template-rows:auto 1fr;justify-items:center;align-items:center;gap:5px;min-width:0;min-height:86px;padding:6px 5px;border:1px solid #648e8c;border-radius:11px;background:#132d43;color:#fff;font-family:inherit;font-size:.78rem;font-weight:700;line-height:1.35;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+#pkprods{--pk-thumb-height:clamp(82px,23vw,94px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#pkprods .pkchip{display:grid;grid-template-rows:var(--pk-thumb-height) 1fr;justify-items:center;align-items:center;gap:5px;min-width:0;min-height:86px;padding:6px 5px;border:1px solid #648e8c;border-radius:11px;background:#132d43;color:#fff;font-family:inherit;font-size:.78rem;font-weight:700;line-height:1.35;text-align:center;cursor:pointer;overflow-wrap:anywhere}
 #pkprods .pkchip > span,#pkprods .pkchip .pk-photo-note{color:inherit}
 #pk-details{width:min(92vw,540px);max-height:90dvh;margin:auto;padding:0;border:1px solid #8fd3c7;border-radius:20px;background:white;color:#0a1e32;box-shadow:0 20px 58px #0a1e3266;overflow:auto}
 #pk-details::backdrop{background:#071627b8}
@@ -984,7 +984,7 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 #pkprods .pkchip{transition:none}
 #pkprods .pkchip.on{background:#c9eae2;color:#0a1e32;border-color:#8fd3c7;box-shadow:inset 0 0 0 1px #8fd3c7}
 #pkprods .pkchip:focus-visible,#pick .pkgo:focus-visible{outline:2px solid #fff;outline-offset:3px}
-#pkprods .pk-thumb{width:min(100%,110px);height:76px;object-fit:contain;border-radius:8px;background:#edf7f5;display:block}
+#pkprods .pk-thumb{width:auto;max-width:100%;height:var(--pk-thumb-height);object-fit:contain;border-radius:8px;display:block}
 #pick .pk-form{min-width:0;text-align:center}
 #pick .pk-amount{position:relative;display:block;max-width:260px;margin:0 auto;color:#c2e8e0}
 #pick .pk-amount span{position:absolute;inset-inline-end:15px;top:50%;transform:translateY(-50%);pointer-events:none;font-weight:700}
@@ -993,7 +993,7 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 #pick .pkinput::placeholder{color:#add2ca;font-size:1.08rem;font-weight:600;opacity:1}
 #pick [hidden]{display:none!important}
 #pick .pkinput:focus-visible{outline:2px solid #fff;outline-offset:3px}
-@media(min-width:720px){#pick .pk-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;max-width:880px;margin:auto}#pkprods .pk-thumb{width:min(100%,132px);height:96px}}
+@media(min-width:720px){#pick .pk-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;max-width:880px;margin:auto}#pkprods{--pk-thumb-height:110px}}
 @media(max-width:480px){#pick{padding:12px}#pick .pk-layout{gap:11px}}
 .pkgo{display:inline-flex;align-items:center;gap:8px;background:#8fd3c7;color:#071627;font-weight:700;border-radius:12px;padding:13px 26px;text-decoration:none;font-size:1.02rem;position:relative;margin-top:12px;animation:pkglow 2s ease-in-out infinite}
 @keyframes pkglow{0%,100%{box-shadow:0 0 14px rgba(143,211,199,.45);transform:scale(1)}50%{box-shadow:0 0 38px rgba(143,211,199,.95);transform:scale(1.045)}}
