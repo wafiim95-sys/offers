@@ -35,13 +35,13 @@ function openTracking(){track.open=true;requestAnimationFrame(function(){track.s
 document.querySelector('.tay-track-nav').addEventListener('click',function(){track.open=true});
 if(location.hash==='#tay-track')track.open=true;
 function limitFor(name){return name==="منعم أقمشة كومفورت مركز 1.4 لتر"?3:1}
-var soldOutNames=new Set([...document.querySelectorAll('#s1grid > .card[data-stock="sold-out"] h3')].map(function(h){return h.textContent.trim();}));
-soldOutNames.add('إسفنج تنظيف مطبخ (15 حبة)');
-function soldOutProduct(name){return typeof name==='string' && (soldOutNames.has(name.trim()) || /(?:^|[^A-Z0-9])BG1024\s*[/／]\s*16(?:$|[^A-Z0-9])/i.test(name))}
+var unavailableNames=new Set([...document.querySelectorAll('#s1grid > .card:is([data-stock="sold-out"],[data-stock="coming-soon"]) h3')].map(function(h){return h.textContent.trim();}));
+unavailableNames.add('إسفنج تنظيف مطبخ (15 حبة)');
+function unavailableProduct(name){return typeof name==='string' && (unavailableNames.has(name.trim()) || /(?:^|[^A-Z0-9])BG1024\s*[/／]\s*16(?:$|[^A-Z0-9])/i.test(name))}
 function livePhilipsPrice(name,price){return typeof name==='string' && /(?:^|[^A-Z0-9])S1151\s*[/／]\s*00(?:$|[^A-Z0-9])/i.test(name)?99:price}
 function currentCartName(name){if(name==='ميرو نوجا بالكراميل، علبة 24 حبة')return 'ميرو نوجا بالكراميل، علبة 16 حبة';return name==='أداة مرنة لتنظيف المصارف'?document.querySelector('#tay-p-2fa77848b4 h3').textContent.trim():name;}
-function refreshCartAvailability(){try{var current=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(current))return;var updated=current.filter(function(x){return !x||!soldOutProduct(x.name)}).map(function(x){if(!x)return x;var name=currentCartName(x.name),price=livePhilipsPrice(name,x.price);return name!==x.name||price!==x.price?Object.assign({},x,{name:name,price:price}):x});if(JSON.stringify(current)!==JSON.stringify(updated))localStorage.setItem(CK,JSON.stringify(updated))}catch(e){}}
-function gc(){try{var c=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(c))return [];var out=[];c.forEach(function(x){if(!x||typeof x.name!=='string'||soldOutProduct(x.name)||!Number.isInteger(x.qty)||x.qty<1)return;var name=currentCartName(x.name),same=out.find(function(y){return y.name===name});if(same)same.qty=Math.min(limitFor(name),same.qty+x.qty);else out.push({name:name,price:livePhilipsPrice(name,x.price),qty:Math.min(limitFor(name),x.qty)});});return out}catch(e){return[]}}
+function refreshCartAvailability(){try{var current=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(current))return;var updated=current.filter(function(x){return !x||!unavailableProduct(x.name)}).map(function(x){if(!x)return x;var name=currentCartName(x.name),price=livePhilipsPrice(name,x.price);return name!==x.name||price!==x.price?Object.assign({},x,{name:name,price:price}):x});if(JSON.stringify(current)!==JSON.stringify(updated))localStorage.setItem(CK,JSON.stringify(updated))}catch(e){}}
+function gc(){try{var c=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(c))return [];var out=[];c.forEach(function(x){if(!x||typeof x.name!=='string'||unavailableProduct(x.name)||!Number.isInteger(x.qty)||x.qty<1)return;var name=currentCartName(x.name),same=out.find(function(y){return y.name===name});if(same)same.qty=Math.min(limitFor(name),same.qty+x.qty);else out.push({name:name,price:livePhilipsPrice(name,x.price),qty:Math.min(limitFor(name),x.qty)});});return out}catch(e){return[]}}
 function sc2(c){localStorage.setItem(CK,JSON.stringify(c));render()}
 function priceOf(h){var m=(h||'').match(/بـ\s*([\d.,]+)/);return m?parseFloat(m[1].replace(',','.')):null}
 var pickupFee=18;
@@ -65,7 +65,7 @@ var rows=c.map(function(x,i){
  q.append(qtyButton('m','−',false),element('b','',x.qty),qtyButton('p','+',x.qty>=limitFor(x.name)));row.append(q);return row;
 });items.replaceChildren(...rows);
 }
-window.tyhAdd=function(name,price){if(soldOutProduct(name))return;price=livePhilipsPrice(name,price);var c=gc(),f=null;for(var i=0;i<c.length;i++)if(c[i].name===name)f=c[i];if(f&&f.qty>=limitFor(name)){dr.classList.add('on');sc.classList.add('on');return;}if(f)f.qty++;else c.push({name:name,price:price,qty:1});sc2(c);dr.classList.add('on');sc.classList.add('on');};
+window.tyhAdd=function(name,price){if(unavailableProduct(name))return;price=livePhilipsPrice(name,price);var c=gc(),f=null;for(var i=0;i<c.length;i++)if(c[i].name===name)f=c[i];if(f&&f.qty>=limitFor(name)){dr.classList.add('on');sc.classList.add('on');return;}if(f)f.qty++;else c.push({name:name,price:price,qty:1});sc2(c);dr.classList.add('on');sc.classList.add('on');};
 items.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=gc(),i=+b.dataset.i;if(!c[i])return;if(b.dataset.a==='p'){if(c[i].qty>=limitFor(c[i].name))return;c[i].qty++;}else{c[i].qty--;if(c[i].qty<1)c.splice(i,1)}sc2(c)});
 fab.onclick=function(){dr.classList.add('on');sc.classList.add('on')};
 document.getElementById('cartx').onclick=sc.onclick=function(){dr.classList.remove('on');sc.classList.remove('on')};
