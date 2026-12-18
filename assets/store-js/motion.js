@@ -39,6 +39,7 @@ document.addEventListener('click',function(e){
   try{u=new URL(href,location.href);}catch(_){return;}
   if(u.origin!==location.origin)return;
   if(u.pathname===location.pathname&&u.hash)return;
+  if(a.matches('.tay-home-browse,.tay-catalog-back'))return;
   e.preventDefault();
   document.documentElement.classList.add('tay-leaving');
   setTimeout(function(){location.href=u.href;},165);
