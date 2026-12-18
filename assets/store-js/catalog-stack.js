@@ -31,15 +31,10 @@
     var count=document.getElementById('tay-stack-count'),prev=document.getElementById('tay-stack-prev'),next=document.getElementById('tay-stack-next');
     function arabic(str){return String(str).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
     var reduced=matchMedia('(prefers-reduced-motion: reduce)');
-    var wave=document.getElementById('tay-stack-wave');
-    var canWatch='IntersectionObserver' in window,visible=false,waveOn=true;
+    var canWatch='IntersectionObserver' in window,visible=false;
     function refresh(){
-      wave.hidden=reduced.matches||!canWatch||cards.length<2;
-      panel.classList.toggle('tay-wave-running',!wave.hidden&&waveOn&&visible&&!document.hidden&&document.hasFocus());
+      panel.classList.toggle('tay-wave-running',canWatch&&cards.length>1&&!reduced.matches&&visible&&!document.hidden&&document.hasFocus());
     }
-    wave.addEventListener('click',function(){
-      waveOn=!waveOn;wave.textContent=waveOn?'إيقاف حركة الموجة':'تشغيل حركة الموجة';refresh();
-    });
     reduced.addEventListener('change',refresh);
     document.addEventListener('visibilitychange',refresh);
     addEventListener('blur',refresh);addEventListener('focus',refresh);
