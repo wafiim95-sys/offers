@@ -30,12 +30,17 @@
     try{var stored=sessionStorage.getItem('tay-stack-active');var match=cards.findIndex(function(c){return c.id===stored;});if(match>=0)active=match;}catch(_){}
     var count=document.getElementById('tay-stack-count'),prev=document.getElementById('tay-stack-prev'),next=document.getElementById('tay-stack-next');
     function arabic(str){return String(str).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+    var reduced=matchMedia('(prefers-reduced-motion: reduce)');
     function move(step,focus){
       active=(active+step+cards.length)%cards.length;
       try{sessionStorage.setItem('tay-stack-active',cards[active].id);}catch(_){}
-      draw();if(focus)deck.querySelector('[data-step="0"] button').focus({preventScroll:true});
+      draw(step);if(focus)deck.querySelector('[data-step="0"] button').focus({preventScroll:true});
     }
-    function draw(){
+    function draw(direction){
+      var animate=!!direction&&!reduced.matches&&typeof deck.animate==='function',last=new Map();
+      if(animate)Array.from(deck.children).forEach(function(slot){
+        var style=getComputedStyle(slot);last.set(slot.dataset.pid,{x:slot.offsetLeft,y:slot.offsetTop,transform:style.transform,opacity:style.opacity});
+      });
       var fragment=document.createDocumentFragment();
       for(var step=-Math.min(2,Math.floor((cards.length-1)/2));step<=Math.min(2,Math.floor(cards.length/2));step++){
         var card=cards[(active+step+cards.length)%cards.length],slot=document.createElement('div'),button=document.createElement('button');
@@ -57,6 +62,15 @@
         button.append(media,name,badge);slot.appendChild(button);fragment.appendChild(slot);
       }
       deck.replaceChildren(fragment);count.textContent=arabic(active+1)+' / '+arabic(cards.length);
+      if(!animate)return;
+      Array.from(deck.children).forEach(function(slot){
+        var previous=last.get(slot.dataset.pid),target=getComputedStyle(slot).transform;
+        var dx=previous?previous.x-slot.offsetLeft:(direction>0?-24:24),dy=previous?previous.y-slot.offsetTop:6;
+        var start=(previous?previous.transform:target);if(start==='none')start='';
+        slot.animate([{transform:'translate('+dx+'px,'+dy+'px) '+start,opacity:previous?Number(previous.opacity):.38},
+          {transform:target,opacity:1}],{duration:360,easing:'cubic-bezier(.21,.72,.26,1)'});
+        if(slot.dataset.step==='0')slot.querySelector('button').classList.add('tay-card-arrived');
+      });
     }
     prev.addEventListener('click',function(){move(-1,false);});
     next.addEventListener('click',function(){move(1,false);});

@@ -416,6 +416,11 @@ html.tay-catalog-page main>.section:not(#s1),html.tay-catalog-page main>.tay-cat
 html.tay-catalog-page #s1{margin-block-start:4px}
 @media(max-width:360px){.tay-live-offer{padding:6px}.tay-live-name{font-size:.73rem}}
 @media(min-width:641px){#tay-live-stack{--stack-height:260px;--stack-width:31%;padding-inline:13px}.tay-live-offer{padding:10px;gap:6px}.tay-live-offer img{max-height:149px}.tay-live-name{font-size:.96rem}}
+@media(prefers-reduced-motion:no-preference){
+ .tay-live-offer.tay-card-arrived{position:relative;isolation:isolate}
+ .tay-live-offer.tay-card-arrived::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px #7fbead;animation:tay-card-rim .58s ease-out both}
+ @keyframes tay-card-rim{0%{opacity:0}32%{opacity:.55}100%{opacity:0}}
+}
 @media(prefers-reduced-motion:reduce){#tay-live-deck,#tay-live-stack .tay-live-slot,#tay-stack-toggle svg{transition:none}}
 </style>
 <style id="tay-inline-catalog-style">
@@ -992,10 +997,10 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <h2 class="section" id="tay-price-tool">اختر سعر منتجك</h2>
 <div class="pickbox" id="pick" aria-labelledby="tay-price-tool">
 <style>
-.pickbox{margin:0 0 18px;background:linear-gradient(160deg,#0d2540,#071627) padding-box,linear-gradient(115deg,#8fd3c7,#1f6f62,#8fd3c7,#43e0ae,#8fd3c7) border-box;background-size:100% 100%,320% 320%;border:3px solid transparent;color:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 18px 44px rgba(4,16,30,.35),0 0 26px rgba(143,211,199,.22);position:relative;overflow:hidden;animation:borderflow 5.5s linear infinite,pkfloat 6s ease-in-out infinite}
+.pickbox{margin:0 0 18px;background:linear-gradient(160deg,#0d2540,#071627) padding-box,linear-gradient(115deg,#8fd3c7,#1f6f62,#8fd3c7,#43e0ae,#8fd3c7) border-box;background-size:100% 100%,320% 320%;border:3px solid transparent;color:#fff;border-radius:20px;padding:24px 20px;box-shadow:0 18px 44px rgba(4,16,30,.35),0 0 26px rgba(143,211,199,.22);position:relative;overflow:hidden;animation:none}
 @keyframes borderflow{to{background-position:0 0,320% 0}}
 @keyframes pkfloat{50%{transform:translateY(-5px);box-shadow:0 26px 54px rgba(4,16,30,.45),0 0 40px rgba(143,211,199,.35)}}
-.pkshine{position:absolute;top:-40%;bottom:-40%;width:90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:shine 3.8s ease-in-out infinite;pointer-events:none}
+.pkshine{position:absolute;top:-40%;bottom:-40%;width:90px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);display:none;pointer-events:none}
 @keyframes shine{0%{right:-140px}55%,100%{right:calc(100% + 140px)}}
 .pickbox::before{content:"";position:absolute;inset:-60% -20%;background:radial-gradient(420px 200px at 85% 0%,rgba(143,211,199,.22),transparent);pointer-events:none}
 #pick .pk-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;position:relative}
@@ -1018,6 +1023,14 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 .pk-detail-use{justify-self:start;min-height:48px;padding:8px 20px;border:0;border-radius:12px;color:#071627;background:#8fd3c7;font:inherit;font-weight:800;cursor:pointer}
 #pkprods .pk-photo-note{display:block;font-size:.72rem;font-weight:500;margin-top:3px;line-height:1.3}
 #pkprods .pkchip{transition:none}
+@media(prefers-reduced-motion:no-preference){
+ #pkprods .pkchip{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,background-color .2s ease}
+ #pkprods .pkchip:active{transform:scale(.98)}
+ #pkprods .pkchip:focus-visible{border-color:#a4dcd0}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ #pkprods .pkchip:hover{transform:translateY(-3px);border-color:#a4dcd0;box-shadow:0 4px 13px #060f2180}
+}
 #pkprods .pkchip.on{background:#c9eae2;color:#0a1e32;border-color:#8fd3c7;box-shadow:inset 0 0 0 1px #8fd3c7}
 #pkprods .pkchip:focus-visible,#pick .pkgo:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #pkprods .pk-thumb{width:auto;max-width:100%;height:var(--pk-thumb-height);object-fit:contain;border-radius:8px;display:block}
@@ -1111,7 +1124,7 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <script src="/assets/store-js/expired-offers.js?v=00cde3fece75"></script>
 
 <script src="/assets/store-js/catalog-filter.js?v=1fa174c7f8c2"></script>
-<script src="/assets/store-js/catalog-stack.js?v=af3536cda7f2"></script>
+<script src="/assets/store-js/catalog-stack.js?v=5125b7e603ee"></script>
 <script src="/assets/store-js/search-assistant.js?v=5fbdf44581c7"></script>
 <div id="installbox" style="display:none">
 <style>
