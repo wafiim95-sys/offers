@@ -379,25 +379,30 @@ html.tay-motion #tay-stack-toggle:active{transform:scale(.97)}
 #spot-rotation{display:flex;align-items:center;padding:0 12px 6px}#spot-rotation[hidden]{display:none}#spot-pager{display:flex;align-items:center;gap:2px}#spot-pager button{appearance:none;border:0;background:transparent;border-radius:7px;cursor:pointer;display:grid;place-items:center;min-width:44px;min-height:44px;padding:0}#spot-pager button::before{content:"";width:8px;height:8px;border-radius:99px;background:#99b2ad}#spot-pager button[aria-current=true]::before{background:#0b6556;width:14px}#spot-rotation button:focus-visible{outline:2px solid #0c7465;outline-offset:1px}.spot .spottitle{min-height:2.7em}.spot .tay-spot-copy{min-width:0}
 </style>
 <style id="tay-live-stack-style">
-#tay-live-stack{--stack-gap:8px;--stack-height:242px;--stack-width:calc((100% - 2 * var(--stack-gap)) / 3);min-width:0;margin:0 auto 12px;background:#edf3f8;border-radius:16px;padding-block:15px 12px;color:#0a1e32}
+#tay-live-stack{--stack-height:224px;--stack-width:34%;min-width:0;width:100%;margin:0 auto 12px;background:#edf3f8;border:2px solid #40606e;border-radius:18px;padding:12px 8px 8px;color:#0a1e32;overflow:hidden}
 #tay-live-stack[hidden]{display:none}
 .tay-home-browse{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:calc(100% - 24px);min-height:44px;margin:0 auto 18px;padding:8px 18px;border-radius:10px;background:#f5b301;color:#172838;text-decoration:none;text-align:center;font-weight:800}
 .tay-home-browse:focus-visible{outline:3px solid #126e61;outline-offset:3px}
 html.tay-catalog-page .tay-home-browse{display:none!important}
-#tay-live-deck{position:relative;isolation:isolate;height:calc(var(--stack-height) + 18px);transition:height .33s cubic-bezier(.18,.8,.25,1)}
-#tay-live-stack[data-open=true] #tay-live-deck{height:var(--stack-height)}
-.tay-live-slot{position:absolute;inset-inline-start:0;width:var(--stack-width);height:var(--stack-height);z-index:3;transform:translateX(-100%) translateX(calc(-1 * var(--stack-gap)));transition:transform .42s cubic-bezier(.18,.8,.24,1)}
-.tay-live-slot:nth-child(2){z-index:2;transform:translateX(-100%) translateX(calc(-1 * var(--stack-gap))) translate(-9px,8px) rotate(-3deg)}
-.tay-live-slot:nth-child(3){z-index:1;transform:translateX(-100%) translateX(calc(-1 * var(--stack-gap))) translate(-17px,14px) rotate(-5deg)}
-#tay-live-stack[data-open=true] .tay-live-slot:nth-child(1){transform:translateX(0)}
-#tay-live-stack[data-open=true] .tay-live-slot:nth-child(2){transform:translateX(-100%) translateX(calc(-1 * var(--stack-gap)))}
-#tay-live-stack[data-open=true] .tay-live-slot:nth-child(3){transform:translateX(-200%) translateX(calc(-2 * var(--stack-gap)));transition-delay:45ms}
+#tay-live-deck{position:relative;isolation:isolate;height:calc(var(--stack-height) + 20px);touch-action:pan-y}
+.tay-live-slot{position:absolute;left:var(--peek,50%);top:var(--drop,0px);width:var(--stack-width);height:var(--stack-height);z-index:var(--depth,3);transform:translateX(-50%) rotate(var(--tilt,0deg));transform-origin:center 85%}
+.tay-live-slot[data-step="-2"]{--peek:82%;--drop:17px;--depth:1;--tilt:4deg}
+.tay-live-slot[data-step="-1"]{--peek:66%;--drop:8px;--depth:2;--tilt:3deg}
+.tay-live-slot[data-step="1"]{--peek:34%;--drop:8px;--depth:2;--tilt:-3deg}
+.tay-live-slot[data-step="2"]{--peek:18%;--drop:17px;--depth:1;--tilt:-4deg}
 .tay-live-offer{border:0;border-block-start:3px solid #0a1e32;background:#fff;color:#0a1e32;border-radius:12px;box-shadow:0 2px 12px #0a1e3212;padding:9px;width:100%;height:100%;display:flex;flex-direction:column;gap:6px;text-align:start;cursor:pointer;font:inherit}
-.tay-live-slot:nth-child(2) .tay-live-offer{border-block-start-color:#539481}.tay-live-slot:nth-child(3) .tay-live-offer{border-block-start-color:#55718d}
-.tay-live-slot[aria-hidden=true] .tay-live-offer{pointer-events:none}
+.tay-live-slot:not([data-step="0"]) .tay-live-offer{border-block-start-color:#548476;background:#f7fbfc}
+.tay-live-slot[data-step="-2"] .tay-live-offer,.tay-live-slot[data-step="2"] .tay-live-offer{border-block-start-color:#55718d}
+.tay-live-slot[data-step="0"] .tay-live-offer{box-shadow:0 4px 16px #0a1e3240}
 .tay-live-offer img{display:block;width:100%;aspect-ratio:1;height:auto;max-height:108px;object-fit:contain;background:#f5f8fa;border-radius:8px;min-height:0}
 .tay-live-name{font-size:.78rem;line-height:1.45;overflow-wrap:anywhere;font-weight:750}
-.tay-live-price{align-self:flex-start;margin-block:auto 12px;font-size:.76rem;line-height:1.45;background:#e4f4ee;color:#124134;border-radius:7px;padding:3px 6px;font-weight:750}
+.tay-live-price{align-self:flex-start;margin-block:auto 4px;font-size:.76rem;line-height:1.45;background:#e4f4ee;color:#124134;border-radius:7px;padding:3px 6px;font-weight:750}
+.tay-live-price[data-status]{background:#edf0f2;color:#31444f;font-size:.72rem}
+.tay-live-img-fallback{display:grid;place-items:center;background:#eef4f6;border-radius:8px;color:#405d68;width:100%;min-height:68px;font-size:.7rem;text-align:center}
+.tay-live-controls{display:flex;align-items:center;justify-content:center;gap:12px;direction:rtl;margin-top:6px}
+.tay-live-controls button{min-width:44px;height:44px;border:1px solid #8da9b4;border-radius:9px;background:#fff;color:#18374c;font:inherit;font-size:23px;cursor:pointer}
+.tay-live-controls button:hover{background:#e3f4ef}
+.tay-live-count{min-width:64px;text-align:center;color:#3a5564;font-size:.82rem;font-weight:700}
 #tay-stack-toggle{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 0;min-height:44px;max-width:95%;background:#ffc220;color:#172838;border:0;border-radius:10px;font:inherit;font-size:14px;font-weight:800;padding:8px 15px;cursor:pointer}
 #tay-stack-toggle{width:fit-content;text-decoration:none;text-align:center}#tay-stack-toggle:focus-visible,.tay-catalog-back:focus-visible{outline:3px solid #126e61;outline-offset:2px}
 #tay-live-stack button:focus-visible{outline:3px solid #126e61;outline-offset:-4px}
@@ -408,8 +413,8 @@ html.tay-catalog-page main>.section:not(#s1),html.tay-catalog-page main>.tay-cat
 .tay-catalog-back:hover{background:#18374c;border-color:#18374c;color:#fff}
 .tay-catalog-back svg{flex:none}
 html.tay-catalog-page #s1{margin-block-start:4px}
-@media(max-width:360px){#tay-live-stack{--stack-height:246px}}
-@media(min-width:641px){#tay-live-stack{width:min(100%,616px);justify-self:center;--stack-height:270px}.tay-live-offer{padding:8px;gap:4px}.tay-live-offer img{max-height:136px}.tay-live-name{font-size:.93rem}}
+@media(max-width:360px){.tay-live-offer{padding:6px}.tay-live-name{font-size:.73rem}}
+@media(min-width:641px){#tay-live-stack{--stack-height:260px;--stack-width:31%;padding-inline:13px}.tay-live-offer{padding:10px;gap:6px}.tay-live-offer img{max-height:149px}.tay-live-name{font-size:.96rem}}
 @media(prefers-reduced-motion:reduce){#tay-live-deck,#tay-live-stack .tay-live-slot,#tay-stack-toggle svg{transition:none}}
 </style>
 <style id="tay-inline-catalog-style">
@@ -446,9 +451,14 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <a class="tay-catalog-back" href="/"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m10 5 7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>الرجوع للرئيسية</a>
 <h2 class="section" id="s1">المنتجات</h2>
 
-<div id="tay-live-stack" data-open="false" hidden>
+<section id="tay-live-stack" aria-label="استعراض المنتجات" hidden>
 <div id="tay-live-deck" role="group" aria-label="بطاقات المنتجات"></div>
+<div class="tay-live-controls">
+<button type="button" id="tay-stack-prev" aria-label="المنتج السابق">›</button>
+<span class="tay-live-count" id="tay-stack-count" dir="ltr" role="status"></span>
+<button type="button" id="tay-stack-next" aria-label="المنتج التالي">‹</button>
 </div>
+</section>
 <a class="tay-home-browse" href="/products/">شوف باقي المنتجات <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m14 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <div id="tay-catalog-controls">
 <div id="bar"><div id="qrow"><input id="q" type="search" placeholder="ابحث عن منتج أو عرض..." aria-label="بحث"><button id="qmic" type="button" aria-label="بحث بالصوت">🎙</button><button class="tay-inline-hide" id="tay-inline-hide" type="button" aria-expanded="false" aria-controls="s1grid">إخفاء المنتجات ⌃</button></div><div id="pills"></div></div><div id="empty" role="status">ما لقينا نتائج تطابق البحث والفلاتر. <a id="emptywa" href="#ask" style="color:#0b6b57;font-weight:800">تقدر تطلب المنتج من هنا</a></div>
@@ -1074,7 +1084,7 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <script src="/assets/store-js/expired-offers.js?v=00cde3fece75"></script>
 
 <script src="/assets/store-js/catalog-filter.js?v=1fa174c7f8c2"></script>
-<script src="/assets/store-js/catalog-stack.js?v=77d713f5efc6"></script>
+<script src="/assets/store-js/catalog-stack.js?v=af3536cda7f2"></script>
 <script src="/assets/store-js/search-assistant.js?v=5fbdf44581c7"></script>
 <div id="installbox" style="display:none">
 <style>

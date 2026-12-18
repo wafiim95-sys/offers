@@ -24,22 +24,54 @@
     if(legacyDestination())return;
     addEventListener('hashchange',legacyDestination);
     var panel=document.getElementById('tay-live-stack'),deck=document.getElementById('tay-live-deck');
-    var preferred=['tay-p-9dd027bdc5','tay-p-2fa77848b4','tay-p-77d5520296'];
-    var cards=preferred.map(function(id){return document.getElementById(id);});
-    if(cards.some(function(c){return !c||!c.querySelector('img')||!c.querySelector('h3')||!c.querySelector('.price');}))return;
-    var slots=cards.map(function(c){
-      var slot=document.createElement('div'),b=document.createElement('button'),photo=document.createElement('img'),name=document.createElement('span'),price=document.createElement('strong');
-      slot.className='tay-live-slot';b.type='button';b.className='tay-live-offer';
-      photo.src=c.querySelector('img').getAttribute('src');photo.alt='';photo.decoding='async';
-      name.className='tay-live-name';name.textContent=c.querySelector('h3').textContent.trim().replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});
-      price.className='tay-live-price';price.textContent=c.querySelector('.price').textContent.trim().replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});
-      slot.dataset.pid=c.id;b.append(photo,name,price);slot.appendChild(b);deck.appendChild(slot);
-      if(slot!==deck.firstElementChild){slot.setAttribute('aria-hidden','true');b.disabled=true;}
-      b.addEventListener('click',function(){
-        location.href='/products/?from=home#tay-product='+encodeURIComponent(c.id);
-      });
-      return slot;
+    var cards=Array.from(document.querySelectorAll('#s1grid>.card[data-cat]')).filter(function(c){return c.id&&c.querySelector('h3')&&c.querySelector('.price');});
+    if(!cards.length)return;
+    var active=Math.max(0,cards.findIndex(function(c){return c.id==='tay-p-9dd027bdc5';}));
+    try{var stored=sessionStorage.getItem('tay-stack-active');var match=cards.findIndex(function(c){return c.id===stored;});if(match>=0)active=match;}catch(_){}
+    var count=document.getElementById('tay-stack-count'),prev=document.getElementById('tay-stack-prev'),next=document.getElementById('tay-stack-next');
+    function arabic(str){return String(str).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
+    function move(step,focus){
+      active=(active+step+cards.length)%cards.length;
+      try{sessionStorage.setItem('tay-stack-active',cards[active].id);}catch(_){}
+      draw();if(focus)deck.querySelector('[data-step="0"] button').focus({preventScroll:true});
+    }
+    function draw(){
+      var fragment=document.createDocumentFragment();
+      for(var step=-Math.min(2,Math.floor((cards.length-1)/2));step<=Math.min(2,Math.floor(cards.length/2));step++){
+        var card=cards[(active+step+cards.length)%cards.length],slot=document.createElement('div'),button=document.createElement('button');
+        var title=arabic(card.querySelector('h3').textContent.trim()),source=card.querySelector('img[src]');
+        slot.className='tay-live-slot';slot.dataset.step=step;slot.dataset.pid=card.id;button.type='button';button.className='tay-live-offer';
+        var media=document.createElement(source?'img':'span');
+        if(source){media.src=source.getAttribute('src');media.alt='';media.decoding='async';}
+        else{media.className='tay-live-img-fallback';media.textContent='بدون صورة';}
+        var name=document.createElement('span');name.className='tay-live-name';name.textContent=title;
+        var badge=document.createElement('strong');badge.className='tay-live-price';
+        if(card.dataset.stock==='coming-soon'||card.dataset.stock==='sold-out'){
+          badge.dataset.status=card.dataset.stock;badge.textContent=card.dataset.stock==='sold-out'?'نفدت الكمية':'قريب إن شاء الله';
+        }else{badge.textContent=arabic(card.querySelector('.price').textContent.trim());}
+        if(step){button.tabIndex=-1;button.setAttribute('aria-label','اعرض '+title+' في الوسط');}
+        (function(offset,id){button.addEventListener('click',function(){
+          if(offset){move(offset,true);return;}
+          location.href='/products/?from=home#tay-product='+encodeURIComponent(id);
+        });})(step,card.id);
+        button.append(media,name,badge);slot.appendChild(button);fragment.appendChild(slot);
+      }
+      deck.replaceChildren(fragment);count.textContent=arabic(active+1)+' / '+arabic(cards.length);
+    }
+    prev.addEventListener('click',function(){move(-1,false);});
+    next.addEventListener('click',function(){move(1,false);});
+    deck.addEventListener('keydown',function(e){
+      if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+      e.preventDefault();move(e.key==='ArrowLeft'?1:-1,true);
     });
+    var touchStart=null,swipedAt=0;
+    deck.addEventListener('touchstart',function(e){var t=e.touches[0];touchStart=e.touches.length===1?[t.clientX,t.clientY]:null;},{passive:true});
+    deck.addEventListener('touchend',function(e){
+      if(!touchStart)return;var t=e.changedTouches[0],dx=t.clientX-touchStart[0],dy=t.clientY-touchStart[1];touchStart=null;
+      if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5){swipedAt=Date.now();move(dx<0?1:-1,false);}
+    },{passive:true});
+    deck.addEventListener('click',function(e){if(Date.now()-swipedAt<350){e.stopImmediatePropagation();e.preventDefault();}},true);
+    prev.hidden=next.hidden=cards.length<2;draw();
     panel.hidden=false;
   })();
   if(so){var tg=n,st=null,dur=1000;
