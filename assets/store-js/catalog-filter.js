@@ -23,11 +23,11 @@ const tayCatalogPage=document.documentElement.classList.contains('tay-catalog-pa
 const tenCorner=tayCatalogPage&&new URLSearchParams(location.search).get('corner')==='10';
 if(tenCorner){
  document.documentElement.classList.add('tay-ten-corner');
- ownHeading.textContent='ركن ١٠ ريال';
+ ownHeading.textContent='ركن ابو 10 أو أقل';
  document.getElementById('tay-ten-intro').hidden=false;
  state.price='lo';available.checked=true;
 }
-if(tayCatalogPage){document.title=tenCorner?'ركن ١٠ ريال | طيحناها':'المنتجات | طيحناها';groups.forEach(function(g,i){if(secs[i]!==ownHeading)g.forEach(function(n){if(n.id!=='empty'&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE')n.classList.add('tay-catalog-exclude');});});}
+if(tayCatalogPage){document.title=tenCorner?'ركن ابو 10 أو أقل | طيحناها':'المنتجات | طيحناها';groups.forEach(function(g,i){if(secs[i]!==ownHeading)g.forEach(function(n){if(n.id!=='empty'&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE')n.classList.add('tay-catalog-exclude');});});}
 const listing=cards.filter(function(c){return !tayCatalogPage||c.parentElement===ownGrid;}).map(function(c){return {card:c,own:c.parentElement===ownGrid,sec:groups.findIndex(function(g){return g.some(function(n){return n.contains(c)})}),words:norm((c.querySelector('h3')?.textContent||'')+' '+[...c.querySelectorAll(':scope>p,.price')].map(function(n){return n.textContent}).join(' '))};});
 function expired(c){return !!c.dataset.end&&new Date(c.dataset.end+'T23:59:59+03:00')<new Date();}
 function syncButtons(list,predicate){list.forEach(function(b,i){const on=predicate(b,i);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
