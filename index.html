@@ -384,6 +384,18 @@ html.tay-motion #tay-stack-toggle:active{transform:scale(.97)}
 #tay-live-stack[hidden]{display:none}
 .tay-home-browse{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:calc(100% - 24px);min-height:44px;margin:0 auto 18px;padding:8px 18px;border-radius:10px;background:#f5b301;color:#172838;text-decoration:none;text-align:center;font-weight:800}
 .tay-home-browse:focus-visible{outline:3px solid #126e61;outline-offset:3px}
+.tay-ten-link{display:flex;align-items:center;justify-content:center;gap:6px;width:fit-content;min-height:44px;box-sizing:border-box;margin:0 auto 18px;padding:6px 15px;border:1px solid #98cac1;background:#e3f4ee;border-radius:999px;color:#0a1e32;text-decoration:none;font-weight:800;font-size:.87rem}
+.tay-ten-link:hover{background:#ccebe2}.tay-ten-link:focus-visible{outline:2px solid #126e61;outline-offset:3px}
+#tay-ten-catalog-link{display:none;margin:12px 0 8px}
+html.tay-catalog-page:not(.tay-ten-corner) #tay-ten-catalog-link{display:flex}
+html.tay-catalog-page #tay-ten-home-link,html.tay-ten-corner #pcats,html.tay-ten-corner #tay-filter-actions>label{display:none!important}
+#tay-ten-intro{background:#e9f6f2;border:1px solid #c8e5dd;border-radius:14px;padding:10px 13px;margin:0 0 10px;color:#173c40}
+#tay-ten-intro[hidden]{display:none!important}
+#tay-ten-intro p{margin:0 0 4px;font-size:.91rem}
+#tay-ten-intro a{display:inline-flex;align-items:center;min-height:44px;color:#124f49;text-decoration:underline;font-weight:700;font-size:.88rem}
+.askkicker{display:inline-block;background:#17394d;color:#bce8de;border-radius:999px;padding:3px 10px;font-size:.77rem;font-weight:750;margin:0 0 7px}
+.askfine{font-size:.8rem;color:#bdcfda;line-height:1.55;margin:8px 0 0}
+
 html.tay-catalog-page .tay-home-browse{display:none!important}
 #tay-live-deck{position:relative;isolation:isolate;height:calc(var(--stack-height) + 20px);touch-action:pan-y}
 .tay-live-slot{position:absolute;left:var(--peek,50%);top:var(--drop,0px);width:var(--stack-width);height:var(--stack-height);z-index:var(--depth,3);transform:translateX(-50%) rotate(var(--tilt,0deg));transform-origin:center 85%}
@@ -447,7 +459,7 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <nav>
 <a href="/products/">المنتجات</a>
 <a href="/#s3">كوبونات خصم</a>
-<a href="/#ask">اطلب</a>
+<a href="/#ask">اطلبها لك</a>
 <a href="#tay-track" class="tay-track-nav"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 12l2 2 4-4"/></svg>تابع حالة طلبك</a>
 
 </nav>
@@ -467,7 +479,10 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 </div>
 </section>
 <a class="tay-home-browse" href="/products/">شوف باقي المنتجات <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m14 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<a class="tay-ten-link" id="tay-ten-home-link" href="/products/?corner=10">ركن ١٠ ريال أو أقل</a>
 <div id="tay-catalog-controls">
+<div id="tay-ten-intro" hidden><p>منتجات متوفرة بـ١٠ ريال أو أقل. الأسعار للمنتجات، بدون الشحن.</p><a href="/products/">شوف كل المنتجات</a></div>
+<a class="tay-ten-link" id="tay-ten-catalog-link" href="/products/?corner=10">ركن ١٠ ريال أو أقل</a>
 <div id="bar"><div id="qrow"><input id="q" type="search" placeholder="ابحث عن منتج أو عرض..." aria-label="بحث"><button id="qmic" type="button" aria-label="بحث بالصوت">🎙</button><button class="tay-inline-hide" id="tay-inline-hide" type="button" aria-expanded="false" aria-controls="s1grid">إخفاء المنتجات ⌃</button></div><div id="pills"></div></div><div id="empty" role="status">ما لقينا نتائج تطابق البحث والفلاتر. <a id="emptywa" href="#ask" style="color:#0b6b57;font-weight:800">تقدر تطلب المنتج من هنا</a></div>
 
 <script src="/assets/store-js/search-empty.js?v=92de6003b6f4"></script>
@@ -1082,9 +1097,11 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <script src="/assets/store-js/choose-price.js?v=7617503c5621"></script>
 <div class="askband" id="ask">
 <div class="askbox">
-<label>✦ اطلب من طيحناها — وش تدور عليه؟</label>
-<p class="asksub">ما لقيت المنتج أو العرض اللي تبيه؟ اكتبه أو انطقه هنا، ويوصلنا طلبك تلقائيًا بدون ما تضغط أي زر، وبندوره لك ونوفره بأفضل سعر.</p>
-<div class="askrow"><button id="askmic" type="button" aria-label="اطلب بصوتك" style="flex:none;border:2px solid rgba(143,211,199,.5);background:#0a1e32;color:#fff;border-radius:14px;padding:0 14px;font-size:1.15rem;cursor:pointer">🎙</button><input id="askq" type="text" placeholder="اكتب أو انطق المنتج اللي تبيه… مثل: زيت شل، عطر، قهوة"><button id="askgo" type="button">دُر لي</button></div>
+<span class="askkicker">خدمة توفير المنتجات</span>
+<label for="askq">✦ اطلبها لك</label>
+<p class="asksub">ما لقيت المنتج اللي تبيه؟ اكتب اسمه أو قله بصوتك. ندور عليه لك في حراج ونحاول نوفره حسب المتاح.</p>
+<div class="askrow"><button id="askmic" type="button" aria-label="اطلب بصوتك" style="flex:none;border:2px solid rgba(143,211,199,.5);background:#0a1e32;color:#fff;border-radius:14px;padding:0 14px;font-size:1.15rem;cursor:pointer">🎙</button><input id="askq" type="text" aria-describedby="tay-ask-fine" placeholder="مثال: اسم المنتج أو الموديل"><button id="askgo" type="button">دُر لي</button></div>
+<p class="askfine" id="tay-ask-fine">يوصلنا طلب التوفير تلقائيًا بعد ما توقف عن الكتابة أو الكلام.</p>
 <div class="askans" id="askans" hidden></div>
 </div>
 </div>
@@ -1123,7 +1140,7 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <script src="/assets/store-js/coupon-copy.js?v=97572e55779c"></script>
 <script src="/assets/store-js/expired-offers.js?v=00cde3fece75"></script>
 
-<script src="/assets/store-js/catalog-filter.js?v=1fa174c7f8c2"></script>
+<script src="/assets/store-js/catalog-filter.js?v=9c13725087f0"></script>
 <script src="/assets/store-js/catalog-stack.js?v=5125b7e603ee"></script>
 <script src="/assets/store-js/search-assistant.js?v=5fbdf44581c7"></script>
 <div id="installbox" style="display:none">

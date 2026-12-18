@@ -20,7 +20,14 @@ function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[٠-٩]/g,fun
 function groupOf(h){const r=[];let n=h.nextElementSibling;while(n&&n.tagName!=='H2'&&n.tagName!=='FOOTER'){r.push(n);n=n.nextElementSibling;}return r;}
 const groups=secs.map(function(s){return groupOf(s)});
 const tayCatalogPage=document.documentElement.classList.contains('tay-catalog-page');
-if(tayCatalogPage){document.title='المنتجات | طيحناها';groups.forEach(function(g,i){if(secs[i]!==ownHeading)g.forEach(function(n){if(n.id!=='empty'&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE')n.classList.add('tay-catalog-exclude');});});}
+const tenCorner=tayCatalogPage&&new URLSearchParams(location.search).get('corner')==='10';
+if(tenCorner){
+ document.documentElement.classList.add('tay-ten-corner');
+ ownHeading.textContent='ركن ١٠ ريال';
+ document.getElementById('tay-ten-intro').hidden=false;
+ state.price='lo';available.checked=true;
+}
+if(tayCatalogPage){document.title=tenCorner?'ركن ١٠ ريال | طيحناها':'المنتجات | طيحناها';groups.forEach(function(g,i){if(secs[i]!==ownHeading)g.forEach(function(n){if(n.id!=='empty'&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE')n.classList.add('tay-catalog-exclude');});});}
 const listing=cards.filter(function(c){return !tayCatalogPage||c.parentElement===ownGrid;}).map(function(c){return {card:c,own:c.parentElement===ownGrid,sec:groups.findIndex(function(g){return g.some(function(n){return n.contains(c)})}),words:norm((c.querySelector('h3')?.textContent||'')+' '+[...c.querySelectorAll(':scope>p,.price')].map(function(n){return n.textContent}).join(' '))};});
 function expired(c){return !!c.dataset.end&&new Date(c.dataset.end+'T23:59:59+03:00')<new Date();}
 function syncButtons(list,predicate){list.forEach(function(b,i){const on=predicate(b,i);b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));});}
@@ -34,7 +41,7 @@ function apply(){
   let ok=!expired(c)&&(state.section<0||state.section===x.sec)&&(!ownFacets||x.own)&&terms.every(function(word){return /^\d+$/.test(word)?x.words.split(' ').includes(word):x.words.includes(word);});
   if(ok&&x.own){
    if(state.cat!=='all'&&c.dataset.cat!==state.cat)ok=false;
-   if(state.price==='lo'&&!(price>=1&&price<=10))ok=false;
+   if(state.price==='lo'&&!(price>=(tenCorner?.01:1)&&price<=10))ok=false;
    if(state.price==='hi'&&!(price>10&&price<=50))ok=false;
    if(state.price==='hi2'&&!(price>50))ok=false;
    if(available.checked&&(c.dataset.stock||!c.querySelector('.ord a.btn.wa')))ok=false;
@@ -50,7 +57,7 @@ function apply(){
  count.hidden=!narrowed;count.textContent=hits.toLocaleString('ar-SA')+' نتيجة';resetBtn.hidden=!narrowed;
  empty.style.display=!hits&&narrowed?'block':'none';document.getElementById('emptywa').hidden=!q.value.trim();
 }
-function clearFacets(){state.cat='all';state.price='all';available.checked=false;}
+function clearFacets(){state.cat='all';state.price=tenCorner?'lo':'all';available.checked=tenCorner;}
 function reset(){state.section=-1;q.value='';clearFacets();apply();}
 function selectSection(i){state.section=i;clearFacets();apply();if(i>=0&&secs[i]&&getComputedStyle(secs[i]).display!=='none')secs[i].scrollIntoView({block:'start'});}
 function makeSection(label,i){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=function(){selectSection(i);};pills.appendChild(b);sections.push(b);}
