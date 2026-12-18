@@ -372,6 +372,9 @@ html.tay-motion #tay-stack-toggle:active{transform:scale(.97)}
 <style id="tay-live-stack-style">
 #tay-live-stack{--stack-gap:8px;--stack-height:242px;--stack-width:calc((100% - 2 * var(--stack-gap)) / 3);min-width:0;margin:0 auto 12px;background:#edf3f8;border-radius:16px;padding-block:15px 12px;color:#0a1e32}
 #tay-live-stack[hidden]{display:none}
+.tay-home-browse{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:calc(100% - 24px);min-height:44px;margin:0 auto 18px;padding:8px 18px;border-radius:10px;background:#f5b301;color:#172838;text-decoration:none;text-align:center;font-weight:800}
+.tay-home-browse:focus-visible{outline:3px solid #126e61;outline-offset:3px}
+html.tay-catalog-page .tay-home-browse{display:none!important}
 #tay-live-deck{position:relative;isolation:isolate;height:calc(var(--stack-height) + 18px);transition:height .33s cubic-bezier(.18,.8,.25,1)}
 #tay-live-stack[data-open=true] #tay-live-deck{height:var(--stack-height)}
 .tay-live-slot{position:absolute;inset-inline-start:0;width:var(--stack-width);height:var(--stack-height);z-index:3;transform:translateX(-100%) translateX(calc(-1 * var(--stack-gap)));transition:transform .42s cubic-bezier(.18,.8,.24,1)}
@@ -437,6 +440,7 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <div id="tay-live-stack" data-open="false" hidden>
 <div id="tay-live-deck" role="group" aria-label="بطاقات المنتجات"></div>
 </div>
+<a class="tay-home-browse" href="/products/">شوف باقي المنتجات <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m14 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <div id="tay-catalog-controls">
 <div id="bar"><div id="qrow"><input id="q" type="search" placeholder="ابحث عن منتج أو عرض..." aria-label="بحث"><button id="qmic" type="button" aria-label="بحث بالصوت">🎙</button><button class="tay-inline-hide" id="tay-inline-hide" type="button" aria-expanded="false" aria-controls="s1grid">إخفاء المنتجات ⌃</button></div><div id="pills"></div></div><div id="empty" role="status">ما لقينا نتائج تطابق البحث والفلاتر. <a id="emptywa" href="#ask" style="color:#0b6b57;font-weight:800">تقدر تطلب المنتج من هنا</a></div>
 
