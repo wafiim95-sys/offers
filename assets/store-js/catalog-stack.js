@@ -24,7 +24,7 @@
     if(legacyDestination())return;
     addEventListener('hashchange',legacyDestination);
     var panel=document.getElementById('tay-live-stack'),deck=document.getElementById('tay-live-deck');
-    var preferred=['tay-p-421bdba295','tay-p-9dd027bdc5','tay-p-2fa77848b4'];
+    var preferred=['tay-p-9dd027bdc5','tay-p-2fa77848b4','tay-p-77d5520296'];
     var cards=preferred.map(function(id){return document.getElementById(id);});
     if(cards.some(function(c){return !c||!c.querySelector('img')||!c.querySelector('h3')||!c.querySelector('.price');}))return;
     var slots=cards.map(function(c){

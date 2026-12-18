@@ -36,6 +36,7 @@ document.querySelector('.tay-track-nav').addEventListener('click',function(){tra
 if(location.hash==='#tay-track')track.open=true;
 function limitFor(name){return name==="منعم أقمشة كومفورت مركز 1.4 لتر"?3:1}
 var soldOutNames=new Set([...document.querySelectorAll('#s1grid > .card[data-stock="sold-out"] h3')].map(function(h){return h.textContent.trim();}));
+soldOutNames.add('إسفنج تنظيف مطبخ (15 حبة)');
 function soldOutProduct(name){return typeof name==='string' && (soldOutNames.has(name.trim()) || /(?:^|[^A-Z0-9])BG1024\s*[/／]\s*16(?:$|[^A-Z0-9])/i.test(name))}
 function livePhilipsPrice(name,price){return typeof name==='string' && /(?:^|[^A-Z0-9])S1151\s*[/／]\s*00(?:$|[^A-Z0-9])/i.test(name)?99:price}
 function currentCartName(name){return name==='أداة مرنة لتنظيف المصارف'?document.querySelector('#tay-p-2fa77848b4 h3').textContent.trim():name;}
