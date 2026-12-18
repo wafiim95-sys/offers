@@ -8,7 +8,7 @@ var prods=[
  {name:'غطاء كاميرا ويب منزلق (6 قطع)',img:IMG_CAM},
  {name:'فرشاة تنظيف سماعات الأذن برأس مزدوج',img:'/assets/catalog/d58bb6bbd2084e53.webp'}
 ];
-prods.push({name:'إسفنجة تنظيف مطبخ (حبة واحدة)',img:'/assets/catalog/kitchen-sponge-green.webp',note:'الصورة للتوضيح'});
+prods.push({name:'إسفنجة تنظيف مطبخ (حبة واحدة)',img:'/assets/catalog/kitchen-sponge-owner-single.webp'});
 var options=[...document.querySelectorAll('#pkprods .pkchip')];
 var sel=prods[0].name;
 function upd(){
