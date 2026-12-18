@@ -67,7 +67,7 @@ options=options.filter(function(b){
    sel=null;price.value='';price.disabled=true;hint.textContent='اختر منتجًا متوفرًا عشان تحدّد سعرك.';upd();
   }else{show(b);}
   previewUse.hidden=!!item.soon;previewReminder.hidden=!item.soon;previewStatus.hidden=!item.soon;
-  if(item.soon){previewReminder.href='https://wa.me/966506037875?text='+encodeURIComponent('السلام عليكم، أوافق على التواصل معي هنا لإبلاغي مرة واحدة عند توفر: '+item.name+'.');}
+  if(item.soon){previewReminder.href='https://wa.me/966506037875?text=%D8%B0%D9%83%D8%B1%D9%86%D9%8A+%D9%84%D9%85%D8%A7+%D9%8A%D9%88%D8%B5%D9%84+%D9%87%D8%B0%D8%A7+%D8%A7%D9%84%D9%85%D9%86%D8%AA%D8%AC%3A+'+encodeURIComponent(item.name);}
   else{previewReminder.removeAttribute('href');}
   previewBrand.hidden=!item.brand;
   previewPhoto.classList.toggle('pk-official-img',!!item.brand);
