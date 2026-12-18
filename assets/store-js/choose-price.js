@@ -28,17 +28,26 @@ var prods=[
 prods.push({name:'إسفنجة تنظيف مطبخ (حبة واحدة)',img:'/assets/catalog/kitchen-sponge-owner-single.webp'});
 var options=[...document.querySelectorAll('#pkprods .pkchip')];
 var sel=null;
+function chosenPrice(value){
+ var normalized=value.trim().replace(/[٠-٩]/g,function(d){return String(d.charCodeAt(0)-0x660);}).replace(/[۰-۹]/g,function(d){return String(d.charCodeAt(0)-0x6f0);}).replace(/[٫,]/g,'.');
+ var parts=normalized.match(/^(\d*)(?:\.(\d{1,2}))?$/);
+ if(!parts||!/[1-9]/.test(normalized))return '';
+ var whole=parts[1].replace(/^0+(?=\d)/,'')||'0';
+ return whole+(parts[2]?'.'+parts[2].padEnd(2,'0'):'');
+}
 function upd(){
- if(!sel)return;
- var pr=(price.value&&+price.value>0)?(' بـ'+(+price.value)+' ريال'):'';
- go.href='https://wa.me/966506037875?text='+encodeURIComponent('السلام عليكم، أبغى أطلب '+sel+pr);
+ var amount=chosenPrice(price.value),ready=Boolean(sel&&amount);
+ if(!ready){go.removeAttribute('href');go.setAttribute('aria-disabled','true');}
+ else{
+  go.href='https://wa.me/966506037875?text='+encodeURIComponent('السلام عليكم، أبغى أطلب '+sel+' بسعر '+amount+' ريال للمنتج.');
+  go.removeAttribute('aria-disabled');
+ }
+ if(sel)hint.textContent=price.value.trim()&&!amount?'اكتب سعرًا من ٠٫٠١ ريال فأكثر، بخانتين عشريتين كحد أقصى.':'السعر اللي تختاره للمنتج مقبول. اطلب مباشرة عبر واتساب من ٠٫٠١ ريال.';
 }
 function show(selected){
  options.forEach(function(b){b.classList.toggle('on',b===selected);b.setAttribute('aria-pressed',b===selected?'true':'false');});
  sel=selected.dataset.product;
  price.disabled=false;
- go.removeAttribute('aria-disabled');
- hint.hidden=true;
  upd();
 }
 options=options.filter(function(b){
