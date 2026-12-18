@@ -60,7 +60,7 @@ options=options.filter(function(b){
  if(!item){b.hidden=true;return false;}
  var thumb=document.createElement('img');thumb.className=item.brand?'pk-thumb pk-official-img':'pk-thumb';thumb.src=item.img;thumb.alt='';thumb.loading='lazy';thumb.decoding='async';b.dataset.product=item.name;
  var label=document.createElement('span');label.textContent=title;if(item.note){var note=document.createElement('small');note.className='pk-photo-note';note.textContent=item.note;label.append(note);}b.replaceChildren(thumb,label);
- if(item.soon){var stock=document.createElement('small');stock.className='pk-stock';stock.textContent='قريب إن شاء الله';label.append(stock);}
+ if(item.soon){var stock=document.createElement('small');stock.className='chip pk-stock';stock.textContent='قريب إن شاء الله';label.append(stock);}
  b.setAttribute('aria-haspopup','dialog');
  b.addEventListener('click',function(){
   if(sel!==b.dataset.product)price.value='';
