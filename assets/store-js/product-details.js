@@ -1,6 +1,6 @@
 
 (function(){
-var m=document.getElementById('pdm'),cur=null,returnTo=null,closeBtn=m.querySelector('.x'),scrollStyle='';
+var m=document.getElementById('pdm'),cur=null,returnTo=null,closeBtn=m.querySelector('.x'),scrollStyle='',homeEntry=false;
 var richProduct={"blue-teardrop-set":{"description":"قلادة بتعليقة زرقاء على شكل دمعة وقرطان مطابقان.","contents":"قلادة واحدة وقرطان مطابقان."},"motion-sensor-lamp":{"description":"مصباح LED مغناطيسي بطول 20 سم، قابل لإعادة الشحن ويعمل بمستشعر حركة في الظلام.","contents":"مصباح واحد بطول 20 سم."},"oil-sprayer":{"description":"عبوة زيت واحدة برأس يتيح الرش أو الصب، للطبخ وتحضير الأطباق.","contents":"عبوة بخاخ زيت واحدة للرش والصب."}};
 var shareBtn=document.getElementById('tay-pd-copy'),shareStatus=document.getElementById('tay-pd-status'),shareField=document.getElementById('tay-pd-url');
 function sharePath(c){return c.dataset.productPage?'/products/'+c.dataset.productPage+'/':c.id?'/#tay-product='+encodeURIComponent(c.id):'';}
@@ -8,7 +8,7 @@ shareBtn.addEventListener('click',async function(){
  var url=shareField.value;shareStatus.textContent='';if(!url)return;
  try{await navigator.clipboard.writeText(url);if(shareField.value===url&&m.classList.contains('on'))shareStatus.textContent='تم نسخ الرابط';}catch(_){if(shareField.value!==url||!m.classList.contains('on'))return;shareField.hidden=false;shareField.focus();shareField.select();shareStatus.textContent='انسخ الرابط المحدد';}
 });
-function close(restore){if(!m.classList.contains('on'))return;m.classList.remove('on');document.body.style.overflow=scrollStyle;if(restore!==false&&returnTo&&returnTo.isConnected)returnTo.focus({preventScroll:true});}
+function close(restore){if(!m.classList.contains('on'))return;m.classList.remove('on');document.body.style.overflow=scrollStyle;if(restore!==false&&homeEntry){location.assign('/');return;}if(restore!==false&&returnTo&&returnTo.isConnected)returnTo.focus({preventScroll:true});}
 closeBtn.onclick=function(){close()};
 m.onclick=function(e){if(e.target===m)close()};
 addEventListener('keydown',function(e){
@@ -23,7 +23,8 @@ addEventListener('keydown',function(e){
 function open(c,trigger,entry){
  if(!c||!c.querySelector('h3')||m.classList.contains('on'))return;
  returnTo=trigger||c.querySelector('.tay-card-title');scrollStyle=document.body.style.overflow;
-closeBtn.querySelector('span').textContent=entry==='home'?'الرجوع للقائمة الرئيسية':'الرجوع للمنتجات';
+homeEntry=entry==='home';
+ closeBtn.querySelector('span').textContent=homeEntry?'الرجوع للقائمة الرئيسية':'الرجوع للمنتجات';
 var img=c.querySelector('img'),h=c.querySelector('h3'),p=c.querySelector('.price'),d=c.querySelector(':scope>p'),ob=c.querySelector('.offbadge'),w=c.querySelector('.ord a.btn.wa');
 cur=c;
 var i=document.getElementById('pdi');i.hidden=!img;if(img)i.src=img.currentSrc||img.src;else i.removeAttribute('src');i.alt=h?h.textContent.trim():''; i.parentElement.hidden=!img; i.parentElement.classList.toggle('tay-drain-photos',c.id==='tay-p-2fa77848b4'); i.parentElement.classList.toggle('tay-socks-photos',c.id==='tay-p-9dd027bdc5'); i.parentElement.classList.toggle('tay-sponge-photos',c.id==='tay-p-421bdba295'); var gallery=i.nextElementSibling; var shotSet=c.id==='oil-sprayer'?['tay-oil-gallery','صور بخاخ الزيت']:c.id==='tay-p-fe4d02bc0c'?['tay-glasses-gallery','صور مسّاحة النظارات']:c.id==='tay-p-2fa77848b4'?['tay-drain-gallery','صور أداة تنظيف المصارف']:c.id==='tay-p-9dd027bdc5'?['tay-socks-gallery','صور الجوارب النسائية']:c.id==='tay-p-421bdba295'?['tay-sponge-gallery','صور إسفنج تنظيف المطبخ']:null; gallery.hidden=!shotSet||!img; var withThumbs=c.id==='tay-p-fe4d02bc0c'||c.id==='tay-p-9dd027bdc5'||c.id==='tay-p-421bdba295'; gallery.classList.toggle('tay-swipe-dots',withThumbs); i.draggable=!withThumbs; if(c.id==='tay-p-fe4d02bc0c'&&img)i.alt=img.alt; gallery.replaceChildren(); if(!gallery.hidden){gallery.setAttribute('aria-label',shotSet[1]);gallery.append(document.getElementById(shotSet[0]).content.cloneNode(true));}else gallery.removeAttribute('aria-label');
@@ -51,14 +52,16 @@ document.querySelectorAll('#s1grid > .card[data-cat]').forEach(function(c){
  if(img){var photo=trigger('tay-card-photo');photo.setAttribute('aria-label',label);img.before(photo);photo.appendChild(img);}
  if(desc)desc.classList.add('tay-card-copy');c.classList.add('tay-card-ready');
 });
-window.tayOpenProduct=function(c,trigger,entry){open(c,trigger,entry)};
+window.tayOpenProduct=function(c,trigger){open(c,trigger)};
 function openProductLink(){
  if(!tayCatalogPage)return;
  var raw=location.hash.match(/^#tay-product=(.+)$/),notice=document.getElementById('tay-shared-missing');if(notice)notice.remove();if(!raw)return;
  var key;try{key=decodeURIComponent(raw[1]);}catch(_){return;}var c=document.getElementById(key);
  if(!c||!c.matches('#s1grid>.card')){notice=document.createElement('p');notice.id='tay-shared-missing';notice.setAttribute('role','status');notice.textContent='رابط المنتج غير متاح حاليًا. تقدر تتصفح المنتجات هنا.';document.getElementById('s1').after(notice);return;}
  if(c.hidden&&window.tayResetFilters)window.tayResetFilters();
- if(m.classList.contains('on'))close(false);c.scrollIntoView({block:'center',behavior:'instant'});open(c,c.querySelector('.tay-card-title'));
+ if(m.classList.contains('on'))close(false);c.scrollIntoView({block:'center',behavior:'instant'});var entry=new URLSearchParams(location.search).get('from')==='home'?'home':undefined;
+ if(entry){var clean=new URL(location.href);clean.searchParams.delete('from');history.replaceState(history.state,'',clean);}
+ open(c,c.querySelector('.tay-card-title'),entry);
 }
 addEventListener('hashchange',openProductLink);openProductLink();
 document.getElementById('pdk').onclick=function(){if(!cur)return;var b=cur.querySelector('.btn.cart');if(b){close(false);b.click();document.getElementById('cartx').focus({preventScroll:true});}else close();};

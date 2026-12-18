@@ -36,8 +36,7 @@
       slot.dataset.pid=c.id;b.append(photo,name,price);slot.appendChild(b);deck.appendChild(slot);
       if(slot!==deck.firstElementChild){slot.setAttribute('aria-hidden','true');b.disabled=true;}
       b.addEventListener('click',function(){
-        if(window.tayOpenProduct){window.tayOpenProduct(c,b,'home');return;}
-        location.href='/products/#tay-product='+encodeURIComponent(c.id);
+        location.href='/products/?from=home#tay-product='+encodeURIComponent(c.id);
       });
       return slot;
     });
