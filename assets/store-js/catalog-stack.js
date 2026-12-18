@@ -31,51 +31,24 @@
     var count=document.getElementById('tay-stack-count'),prev=document.getElementById('tay-stack-prev'),next=document.getElementById('tay-stack-next');
     function arabic(str){return String(str).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
     var reduced=matchMedia('(prefers-reduced-motion: reduce)');
-    var reduced=matchMedia('(prefers-reduced-motion: reduce)');
-    var swap=document.getElementById('tay-stack-swap'),tilt=document.getElementById('tay-stack-tilt'),notice=document.getElementById('tay-stack-motion-status');
+    var swap=document.getElementById('tay-stack-swap');
     var canWatch='IntersectionObserver' in window,visible=false,swapOn=true,swapTimer=0,hovered=false;
-    var canTilt=window.isSecureContext&&'DeviceOrientationEvent' in window&&matchMedia('(any-pointer: coarse)').matches;
-    var orientation=window.DeviceOrientationEvent,requiresTap=canTilt&&typeof orientation.requestPermission==='function',tiltOn=canTilt&&!requiresTap;
-    var tiltListening=false,tiltFrame=0,rx=0,ry=0;
     function stopTimer(){clearTimeout(swapTimer);swapTimer=0;}
     function autoAllowed(){return swapOn&&canWatch&&visible&&!document.hidden&&!reduced.matches&&!hovered&&document.hasFocus();}
     function queueSwap(){
       stopTimer();
       if(!autoAllowed()||cards.length<2)return;
-      swapTimer=setTimeout(function(){if(!autoAllowed())return;move(cards.length>2?2:1,false);queueSwap();},6500);
+      swapTimer=setTimeout(function(){if(!autoAllowed())return;move(cards.length>2?2:1,false,true);queueSwap();},6500);
     }
     function setSwap(on){
       swapOn=on;swap.textContent=on?'إيقاف تبديل البطاقتين':'تشغيل تبديل البطاقتين';
       count.setAttribute('aria-live',on?'off':'polite');queueSwap();
     }
-    function clearTilt(){
-      cancelAnimationFrame(tiltFrame);tiltFrame=0;rx=ry=0;
-      deck.style.removeProperty('--tay-tilt-x');deck.style.removeProperty('--tay-tilt-y');
-    }
-    function onTilt(e){
-      if(!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return;
-      var clamp=function(x){return Math.min(7,Math.max(-7,x));};
-      var lr=clamp(e.gamma*.20),ud=clamp((Math.max(-90,Math.min(90,e.beta))-35)*.14);
-      var angle=screen.orientation?.angle??window.orientation??0;
-      if(angle===90){rx=-lr;ry=ud;}else if(angle===270||angle===-90){rx=lr;ry=-ud;}else if(angle===180){rx=ud;ry=-lr;}else{rx=-ud;ry=lr;}
-      if(!tiltFrame)tiltFrame=requestAnimationFrame(function(){tiltFrame=0;deck.style.setProperty('--tay-tilt-x',rx.toFixed(2)+'deg');deck.style.setProperty('--tay-tilt-y',ry.toFixed(2)+'deg');});
-    }
     function refresh(){
-      swap.hidden=reduced.matches||!canWatch||cards.length<2;tilt.hidden=reduced.matches||!requiresTap;
-      var listen=tiltOn&&visible&&!document.hidden&&!reduced.matches&&document.hasFocus();
-      if(listen!==tiltListening){tiltListening=listen;if(listen)addEventListener('deviceorientation',onTilt,{passive:true});else{removeEventListener('deviceorientation',onTilt);clearTilt();}}
+      swap.hidden=reduced.matches||!canWatch||cards.length<2;
       queueSwap();
     }
     swap.addEventListener('click',function(){setSwap(!swapOn);});
-    tilt.addEventListener('click',async function(){
-      if(tiltOn){tiltOn=false;tilt.textContent='فعّل إمالة البطاقة';notice.textContent='';refresh();return;}
-      try{
-        tiltOn=(await orientation.requestPermission())==='granted';
-        if(tiltOn){tilt.textContent='أوقف إمالة البطاقة';notice.textContent='';}
-        else notice.textContent='الإمالة غير مفعّلة. تقدر تتصفح البطاقات عادي.';
-      }catch(_){notice.textContent='الإمالة غير متاحة هنا. تقدر تتصفح البطاقات عادي.';}
-      refresh();
-    });
     panel.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){hovered=true;queueSwap();}});
     panel.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){hovered=false;queueSwap();}});
     panel.addEventListener('pointerdown',function(e){if(!swap.contains(e.target))setSwap(false);},{passive:true});
@@ -85,10 +58,10 @@
     document.addEventListener('visibilitychange',refresh);
     addEventListener('blur',refresh);addEventListener('focus',refresh);
     if(canWatch)new IntersectionObserver(function(entries){visible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.60;refresh();},{threshold:[0,.60]}).observe(deck);
-    function move(step,focus){
+    function move(step,focus,animateSwap){
       active=(active+step+cards.length)%cards.length;
       try{sessionStorage.setItem('tay-stack-active',cards[active].id);}catch(_){}
-      draw(step);if(focus)deck.querySelector('[data-step="0"] button').focus({preventScroll:true});
+      draw(animateSwap?step:0);if(focus)deck.querySelector('[data-step="0"] button').focus({preventScroll:true});
     }
     function draw(direction){
       var animate=!!direction&&!reduced.matches&&typeof deck.animate==='function',last=new Map();
@@ -123,7 +96,6 @@
         var start=(previous?previous.transform:target);if(start==='none')start='';
         slot.animate([{transform:'translate('+dx+'px,'+dy+'px) '+start,opacity:previous?Number(previous.opacity):.38},
           {transform:target,opacity:1}],{duration:360,easing:'cubic-bezier(.21,.72,.26,1)'});
-        if(slot.dataset.step==='0')slot.querySelector('button').classList.add('tay-card-arrived');
       });
     }
     prev.addEventListener('click',function(){move(-1,false);});
