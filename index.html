@@ -395,7 +395,9 @@ html.tay-catalog-page .tay-home-browse{display:none!important}
 html:not(.tay-catalog-page):not(.tay-inline-catalog) #s1,html:not(.tay-catalog-page):not(.tay-inline-catalog) #s1grid,html:not(.tay-catalog-page):not(.tay-inline-catalog) #tay-catalog-controls,html:not(.tay-catalog-page):not(.tay-inline-catalog) .tay-catalog-back{display:none!important}
 html.tay-catalog-page .hero,html.tay-catalog-page #tay-live-stack,html.tay-catalog-page #pills{display:none!important}
 html.tay-catalog-page main>.section:not(#s1),html.tay-catalog-page main>.tay-catalog-exclude{display:none!important}
-.tay-catalog-back{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border-radius:8px;border:1px solid #bcd5cc;color:#145447;font-weight:700;margin:5px 0 12px}
+.tay-catalog-back{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:7px 15px;border-radius:999px;border:1px solid #0a1e32;background:#0a1e32;color:#bce9e1;font-size:.9rem;font-weight:750;text-decoration:none;line-height:1.35;margin:5px 0 12px}
+.tay-catalog-back:hover{background:#18374c;border-color:#18374c;color:#fff}
+.tay-catalog-back svg{flex:none}
 html.tay-catalog-page #s1{margin-block-start:4px}
 @media(max-width:360px){#tay-live-stack{--stack-height:246px}}
 @media(min-width:641px){#tay-live-stack{width:min(100%,616px);justify-self:center;--stack-height:270px}.tay-live-offer{padding:8px;gap:4px}.tay-live-offer img{max-height:136px}.tay-live-name{font-size:.93rem}}
@@ -434,7 +436,7 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 
 </header>
 <main>
-<a class="tay-catalog-back" href="/">الرجوع للرئيسية</a>
+<a class="tay-catalog-back" href="/"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m10 5 7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg>الرجوع للرئيسية</a>
 <h2 class="section" id="s1">المنتجات</h2>
 
 <div id="tay-live-stack" data-open="false" hidden>
