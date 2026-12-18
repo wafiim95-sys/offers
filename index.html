@@ -333,7 +333,9 @@ html.tay-motion #tay-stack-toggle:active{transform:scale(.97)}
 </style>
 <style id="tay-ease-style">
 #tay-wa-float{position:fixed;right:14px;bottom:calc(78px + env(safe-area-inset-bottom,0px));z-index:57;width:48px;height:48px;display:grid;place-items:center;background:#0c7663;color:#fff;border-radius:50%;box-shadow:0 4px 14px #0a1e3240}
-@media(max-width:640px){.topnav nav a.tay-track-nav{display:inline-flex;border:1px solid #8fd3c768;font-size:.78rem}}
+.topnav nav a.tay-track-nav{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:7px 13px;background:#f5b301;color:#0a1e32;border:1px solid #ffd05a;font-size:.88rem;font-weight:800;line-height:1.25}
+.topnav nav a.tay-track-nav:hover{background:#ffd05a;color:#0a1e32}.topnav nav a.tay-track-nav:focus-visible{outline:2px solid #fff;outline-offset:3px}.tay-track-nav svg{flex:none}
+@media(max-width:370px){.topnav nav a.tay-track-nav{padding-inline:9px;font-size:.8rem;gap:4px}}
 #tay-wa-float svg{width:25px;height:25px;pointer-events:none}
 #tay-wa-float:focus-visible,.tay-track-link:focus-visible{outline:3px solid #0a1e32;outline-offset:3px}
 .tay-track-link{display:inline-block;margin-top:8px;text-decoration:underline;text-underline-offset:3px;color:#075c4b;font-weight:700}
@@ -434,7 +436,7 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <a href="/products/">المنتجات</a>
 <a href="/#s3">كوبونات خصم</a>
 <a href="/#ask">اطلب</a>
-<a href="#tay-track" class="tay-track-nav">تابع حالة طلبك</a>
+<a href="#tay-track" class="tay-track-nav"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 12l2 2 4-4"/></svg>تابع حالة طلبك</a>
 
 </nav>
 </div>
