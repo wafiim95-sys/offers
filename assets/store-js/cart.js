@@ -1,7 +1,7 @@
 
 (function(){
 var CK='tyh_cart', WA='966506037875', EM='wafiim95@gmail.com', BANK_IBAN='SA2810000045400001125402';
-var fab=document.getElementById('cartfab'),cnt=document.getElementById('cartcnt'),dr=document.getElementById('cartdr'),sc=document.getElementById('scrim'),items=document.getElementById('citems'),foot=document.getElementById('cfoot'),tot=document.getElementById('ctot'),notep=document.getElementById('cnotep');
+var fab=document.getElementById('cartfab'),cnt=document.getElementById('cartcnt'),dr=document.getElementById('cartdr'),sc=document.getElementById('scrim'),items=document.getElementById('citems'),foot=document.getElementById('cfoot'),notep=document.getElementById('cnotep');
 
 var detailsKey='tay_checkout_details_v1', receiptKey='tay_order_receipts_v1', day=86400000;
 function readLocal(key,fallback){try{return JSON.parse(localStorage.getItem(key))||fallback}catch(_){return fallback}}
@@ -44,18 +44,16 @@ function refreshCartAvailability(){try{var current=JSON.parse(localStorage.getIt
 function gc(){try{var c=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(c))return [];var out=[];c.forEach(function(x){if(!x||typeof x.name!=='string'||unavailableProduct(x.name)||!Number.isInteger(x.qty)||x.qty<1)return;var name=currentCartName(x.name),chosen=x.chosen===true;var same=out.find(function(y){return y.name===name&&(y.chosen===true)===chosen;});if(same)same.qty=Math.min(chosen?1:limitFor(name),same.qty+x.qty);else{var item={name:name,price:livePhilipsPrice(name,x.price),qty:Math.min(chosen?1:limitFor(name),x.qty)};if(chosen)item.chosen=true;out.push(item);}});return out}catch(e){return[]}}
 function sc2(c){localStorage.setItem(CK,JSON.stringify(c));render()}
 function priceOf(h){var m=(h||'').match(/بـ\s*([\d.,]+)/);return m?parseFloat(m[1].replace(',','.')):null}
-var pickupFee=18;
 function money(v){return new Intl.NumberFormat('en-SA',{maximumFractionDigits:2}).format(v)+' ريال';}
 function priced(c){var cents=0,unknown=false;c.forEach(function(x){if(typeof x.price==='number'&&Number.isFinite(x.price)&&x.price>=0)cents+=Math.round(x.price*100)*x.qty;else unknown=true;});return {subtotal:cents/100,unknown:unknown};}
 function render(){
 var c=gc(),n=c.reduce(function(acc,x){return acc+x.qty;},0), bill=priced(c);
 nameField.required=c.some(function(x){return x.chosen;});
 if(!nameField.required){nameError.hidden=true;nameField.removeAttribute('aria-invalid');}
-cnt.textContent=n;fab.classList.toggle('on',n>0);document.getElementById('cpickfee').textContent=money(pickupFee);
+cnt.textContent=n;fab.classList.toggle('on',n>0);
 if(!c.length){items.innerHTML='<div class="cempty">السلة فارغة، أضف منتجاتك من الأعلى.</div>';foot.style.display='none';return}
 foot.style.display='block';
 document.getElementById('csubtotal').textContent=bill.unknown?'يُؤكّد مع الطلب':money(bill.subtotal);
-tot.textContent=bill.unknown?'يُؤكّد قبل التحويل':money(bill.subtotal+pickupFee);
 notep.style.display=bill.unknown?'block':'none';
 dr.querySelector('.bankbox').hidden=bill.unknown;
 function element(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
@@ -98,9 +96,9 @@ var city=document.getElementById('cpickcity').value.trim().replace(/\s+/g,' ').s
 var bill=priced(c);
 var lines=['السلام عليكم، طلب جديد من موقع طيحناها:',''];
 c.forEach(function(x){lines.push('• '+x.name+' × '+x.qty+(x.price!=null?' ('+x.price+' ريال)':''))});
-lines.push('');lines.push('مجموع المنتجات: '+(bill.unknown?'يُؤكّد مع الطلب':money(bill.subtotal)));lines.push('استلام من لوكر أو فرع: '+money(pickupFee));lines.push('الإجمالي للتحويل: '+(bill.unknown?'يُؤكّد قبل التحويل':money(bill.subtotal+pickupFee)));
+lines.push('');lines.push('مجموع المنتجات: '+(bill.unknown?'يُؤكّد مع الطلب':money(bill.subtotal)));lines.push('تكلفة الشحن: تُؤكّد مع العميل قبل التحويل.');lines.push('الإجمالي النهائي: بعد تأكيد تكلفة الشحن.');
 lines.push('الاسم: '+(nm||'-'));lines.push('الجوال: '+ph);lines.push('مدينة الاستلام: '+(city||'تُحدد مع العميل'));
-lines.push('الدفع: تحويل بنكي بعد تأكيد نقطة الاستلام والمبلغ النهائي مع العميل.');
+lines.push('الدفع: تحويل بنكي بعد تأكيد الشحن والمبلغ النهائي مع العميل.');
 var oid='T'+Date.now().toString(36).toUpperCase();
 lines.unshift('رقم الطلب: '+oid);lines.push('الوقت: '+new Date().toLocaleString('ar-SA'));
 var txt=lines.join('\n');
@@ -109,7 +107,7 @@ fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'a
 if(!result||(result.success!==true&&result.success!=='true'))throw 0;
 if(remember.checked&&nm&&ph){saveLocal(detailsKey,{name:nm,phone:ph,until:Date.now()+90*day});forget.hidden=!readLocal(detailsKey,null);}
 var recent=receipts();recent.unshift({id:oid,time:Date.now()});saveLocal(receiptKey,recent.slice(0,20));
-items.innerHTML='<div class="odone" role="status"><span class="tay-check" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16l6 6L26 9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>وصلنا طلبك رقم '+oid+'</b><p>بنتواصل معك على جوالك لتأكيد نقطة الاستلام والمبلغ النهائي. لا تحوّل قبل ما نأكد لك.</p></div>';
+items.innerHTML='<div class="odone" role="status"><span class="tay-check" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M7 16l6 6L26 9" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>وصلنا طلبك رقم '+oid+'</b><p>بنتواصل معك على جوالك لتأكيد الشحن والمبلغ النهائي. لا تحوّل قبل ما نأكد لك.</p></div>';
 var trackFromOrder=document.createElement('a');trackFromOrder.className='tay-track-link';trackFromOrder.href='#tay-track';trackFromOrder.textContent='متابعة الطلب';
 items.querySelector('.odone').appendChild(trackFromOrder);
 var closeDone;
