@@ -11,14 +11,13 @@ cards.forEach(c=>{
   if(o && c.dataset.stock !== 'sold-out'){for(const k in PAY){if(t.includes(k)){const a=document.createElement('a');a.className='btn pay';a.href=PAY[k];a.target='_blank';a.rel='noopener';a.textContent='ادفع الآن';o.appendChild(a);}}}
   c.querySelectorAll('img').forEach(i=>i.loading='lazy');
 });
-const sectionSelector='h2.section, [data-section-label]';
-const secs=[...document.querySelectorAll(sectionSelector)],pills=document.getElementById('pills'),q=document.getElementById('q');
+const secs=[...document.querySelectorAll('h2.section')],pills=document.getElementById('pills'),q=document.getElementById('q');
 const ownGrid=document.getElementById('s1grid'), ownHeading=document.getElementById('s1'),empty=document.getElementById('empty');
 const count=document.getElementById('tay-found'),available=document.getElementById('tay-available'),resetBtn=document.getElementById('tay-reset');
 const category=[...document.querySelectorAll('#cats button')],prices=[...document.querySelectorAll('#pcats button')];
 const state={section:-1,cat:'all',price:'all'};const sections=[];
 function norm(s){return s.normalize('NFKC').toLowerCase().replace(/[٠-٩]/g,function(x){return String(x.charCodeAt(0)-1632)}).replace(/[۰-۹]/g,function(x){return String(x.charCodeAt(0)-1776)}).replace(/[\u0610-\u061a\u064b-\u065f\u0670\u0640]/g,'').replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/(^|[^\p{L}])(?:كيبل|كبل)(?=$|[^\p{L}])/gu,'$1كابل').replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
-function groupOf(h){const r=[];let n=h.nextElementSibling;while(n&&n.tagName!=='H2'&&n.tagName!=='FOOTER'&&!n.matches(sectionSelector)){r.push(n);n=n.nextElementSibling;}return r;}
+function groupOf(h){const r=[];let n=h.nextElementSibling;while(n&&n.tagName!=='H2'&&n.tagName!=='FOOTER'){r.push(n);n=n.nextElementSibling;}return r;}
 const groups=secs.map(function(s){return groupOf(s)});
 const tayCatalogPage=document.documentElement.classList.contains('tay-catalog-page');
 if(tayCatalogPage){document.title='المنتجات | طيحناها';groups.forEach(function(g,i){if(secs[i]!==ownHeading)g.forEach(function(n){if(n.id!=='empty'&&n.tagName!=='SCRIPT'&&n.tagName!=='STYLE')n.classList.add('tay-catalog-exclude');});});}
@@ -55,7 +54,7 @@ function clearFacets(){state.cat='all';state.price='all';available.checked=false
 function reset(){state.section=-1;q.value='';clearFacets();apply();}
 function selectSection(i){state.section=i;clearFacets();apply();if(i>=0&&secs[i]&&getComputedStyle(secs[i]).display!=='none')secs[i].scrollIntoView({block:'start'});}
 function makeSection(label,i){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=function(){selectSection(i);};pills.appendChild(b);sections.push(b);}
-makeSection('الكل',-1);secs.forEach(function(s,i){const text=(s.dataset.sectionLabel||s.textContent).replace(/\(.*?\)/g,'').replace('عرض خاص من صاحب الموقع','منتجاتنا').replace('أكواد خصم وتطبيقات','أكواد خصم').trim();makeSection(text,i);});
+makeSection('الكل',-1);secs.forEach(function(s,i){const text=s.textContent.replace(/\(.*?\)/g,'').replace('عرض خاص من صاحب الموقع','منتجاتنا').replace('أكواد خصم وتطبيقات','أكواد خصم').trim();makeSection(text,i);});
 function limitToCatalog(){if(state.section!==-1)state.section=secs.indexOf(ownHeading);}
 category.forEach(function(b){b.onclick=function(){state.cat=b.dataset.cat;limitToCatalog();apply();}});
 prices.forEach(function(b){b.onclick=function(){state.price=b.dataset.pr;limitToCatalog();apply();}});
