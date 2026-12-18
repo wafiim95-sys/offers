@@ -7,6 +7,9 @@ var previewPhoto=preview.querySelector('img');
 var previewTitle=document.getElementById('pk-details-title');
 var previewText=document.getElementById('pk-details-text');
 var previewBrand=document.getElementById('pk-details-brand');
+var previewUse=preview.querySelector('[data-pk-use]');
+var previewReminder=document.getElementById('pk-details-reminder');
+var previewStatus=document.getElementById('pk-details-stock');
 var returnToPrice=false;
 var details=[
  'اشتراك شات جيبتي بلس لمدة شهر كامل.',
@@ -15,13 +18,13 @@ var details=[
  'فرشاة برأسين لتنظيف سماعات الأذن.',
  'إسفنجة واحدة لتنظيف المطبخ. وجه أخضر للفرك ووجه أصفر للتنظيف.'
 ];
-preview.querySelector('[data-pk-use]').addEventListener('click',function(){returnToPrice=true;preview.close();});
+previewUse.addEventListener('click',function(){returnToPrice=true;preview.close();});
 preview.addEventListener('close',function(){if(returnToPrice)price.focus();returnToPrice=false;});
 preview.addEventListener('click',function(event){if(event.target===preview)preview.close();});
 var IMG_CAM='/assets/catalog/webcam-slider-single-real.webp';
 var prods=[
  {name:'اشتراك شات جيبتي بلس - شهر كامل',img:'/assets/catalog/chatgpt-ios-official-icon.png',brand:true},
- {name:'خاتم نسائي مرصع (حبة واحدة)',img:'/assets/catalog/84c87db0f432816f.webp',note:'الصورة لعرض الأشكال'},
+ {name:'خاتم نسائي مرصع (حبة واحدة)',img:'/assets/catalog/rings-picker-square-mint.webp',note:'الصورة لعرض الأشكال',soon:true},
  {name:'غطاء كاميرا ويب منزلق (6 قطع)',img:IMG_CAM},
  {name:'فرشاة تنظيف سماعات الأذن برأس مزدوج',img:'/assets/catalog/d58bb6bbd2084e53.webp'}
 ];
@@ -55,10 +58,17 @@ options=options.filter(function(b){
  if(!item){b.hidden=true;return false;}
  var thumb=document.createElement('img');thumb.className=item.brand?'pk-thumb pk-official-img':'pk-thumb';thumb.src=item.img;thumb.alt='';thumb.loading='lazy';thumb.decoding='async';b.dataset.product=item.name;
  var label=document.createElement('span');label.textContent=title;if(item.note){var note=document.createElement('small');note.className='pk-photo-note';note.textContent=item.note;label.append(note);}b.replaceChildren(thumb,label);
+ if(item.soon){var stock=document.createElement('small');stock.className='pk-stock';stock.textContent='قريب إن شاء الله';label.append(stock);}
  b.setAttribute('aria-haspopup','dialog');
  b.addEventListener('click',function(){
   if(sel!==b.dataset.product)price.value='';
-  show(b);
+  if(item.soon){
+   options.forEach(function(option){option.classList.remove('on');option.setAttribute('aria-pressed','false');});
+   sel=null;price.value='';price.disabled=true;hint.textContent='اختر منتجًا متوفرًا عشان تحدّد سعرك.';upd();
+  }else{show(b);}
+  previewUse.hidden=!!item.soon;previewReminder.hidden=!item.soon;previewStatus.hidden=!item.soon;
+  if(item.soon){previewReminder.href='https://wa.me/966506037875?text='+encodeURIComponent('السلام عليكم، أوافق على التواصل معي هنا لإبلاغي مرة واحدة عند توفر: '+item.name+'.');}
+  else{previewReminder.removeAttribute('href');}
   previewBrand.hidden=!item.brand;
   previewPhoto.classList.toggle('pk-official-img',!!item.brand);
   previewPhoto.src=item.img;previewPhoto.alt=title;previewTitle.textContent=title;
