@@ -964,7 +964,9 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 #pick .pk-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;position:relative}
 #pkprods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #pkprods .pkchip{display:grid;grid-template-rows:auto 1fr;justify-items:center;align-items:center;gap:5px;min-width:0;min-height:86px;padding:6px 5px;border:1px solid #648e8c;border-radius:11px;background:#132d43;color:#fff;font-family:inherit;font-size:.78rem;font-weight:700;line-height:1.35;text-align:center;cursor:pointer;overflow-wrap:anywhere}
+#pkprods .pkchip > span,#pkprods .pkchip .pk-photo-note{color:inherit}
 #pkprods .pk-photo-note{display:block;font-size:.72rem;font-weight:500;margin-top:3px;line-height:1.3}
+#pkprods .pkchip{transition:none}
 #pkprods .pkchip.on{background:#c9eae2;color:#0a1e32;border-color:#8fd3c7;box-shadow:inset 0 0 0 1px #8fd3c7}
 #pkprods .pkchip:focus-visible,#pick .pkgo:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #pkprods .pk-thumb{width:min(100%,110px);height:76px;object-fit:contain;border-radius:8px;background:#edf7f5;display:block}
