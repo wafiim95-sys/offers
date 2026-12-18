@@ -998,20 +998,23 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 .pkgo{display:inline-flex;align-items:center;gap:8px;background:#8fd3c7;color:#071627;font-weight:700;border-radius:12px;padding:13px 26px;text-decoration:none;font-size:1.02rem;position:relative;margin-top:12px;animation:pkglow 2s ease-in-out infinite}
 @keyframes pkglow{0%,100%{box-shadow:0 0 14px rgba(143,211,199,.45);transform:scale(1)}50%{box-shadow:0 0 38px rgba(143,211,199,.95);transform:scale(1.045)}}
 .pkgo:hover{background:#a3e0d5}
+#pick .pkgo[aria-disabled="true"]{background:#203c52;color:#b6c6ce;box-shadow:none;animation:none;cursor:default}
+#pick .pkinput:disabled{opacity:.68;cursor:default}.pk-start-hint{margin:8px 0 0;color:#cadadf;font-size:.82rem}
 @media (prefers-reduced-motion: reduce){.pickbox,.pkshine,.pkgo{animation:none}}
 </style>
 <div class="pkshine"></div>
 <div class="pk-layout">
 <div id="pkprods" role="group" aria-label="اختر المنتج">
-<button class="pkchip on" data-i="0" type="button">اشتراك شات جيبتي بلس - شهر كامل</button>
-<button class="pkchip" data-i="1" type="button">غطاء كاميرا ويب منزلق (6 قطع)</button>
-<button class="pkchip" data-i="2" type="button">خاتم نسائي مرصع (حبة واحدة)</button>
-<button class="pkchip" data-i="3" type="button">فرشاة تنظيف سماعات الأذن برأس مزدوج</button>
-<button class="pkchip" data-i="4" type="button">إسفنجة تنظيف مطبخ (حبة واحدة)</button>
+<button class="pkchip" data-i="0" type="button" aria-pressed="false">اشتراك شات جيبتي بلس - شهر كامل</button>
+<button class="pkchip" data-i="1" type="button" aria-pressed="false">غطاء كاميرا ويب منزلق (6 قطع)</button>
+<button class="pkchip" data-i="2" type="button" aria-pressed="false">خاتم نسائي مرصع (حبة واحدة)</button>
+<button class="pkchip" data-i="3" type="button" aria-pressed="false">فرشاة تنظيف سماعات الأذن برأس مزدوج</button>
+<button class="pkchip" data-i="4" type="button" aria-pressed="false">إسفنجة تنظيف مطبخ (حبة واحدة)</button>
 </div>
 <div class="pk-form">
-<label class="pk-amount"><input class="pkinput" id="pkcustom" type="number" min="1" aria-label="سعرك بالريال" placeholder="سعرك"><span aria-hidden="true">ريال</span></label>
-<a class="pkgo" id="pkgo" href="https://wa.me/966506037875" target="_blank" rel="noopener">اطلب عبر واتساب</a>
+<label class="pk-amount"><input class="pkinput" id="pkcustom" type="number" disabled min="1" aria-label="سعرك بالريال" placeholder="سعرك"><span aria-hidden="true">ريال</span></label>
+<p id="pk-start-hint" class="pk-start-hint">اختر منتج أول عشان تحدّد سعرك.</p>
+<a class="pkgo" id="pkgo" role="link" aria-disabled="true" target="_blank" rel="noopener">اطلب عبر واتساب</a>
 </div>
 </div>
 </div>
@@ -1024,7 +1027,7 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <button class="pk-detail-use" type="button" data-pk-use>حدّد سعرك</button>
 </div>
 </dialog>
-<script src="/assets/store-js/choose-price.js?v=85cf924a09a0"></script>
+<script src="/assets/store-js/choose-price.js?v=578885ed9d2f"></script>
 <div class="askband" id="ask">
 <div class="askbox">
 <label>✦ اطلب من طيحناها — وش تدور عليه؟</label>

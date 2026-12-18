@@ -1,6 +1,7 @@
 (function(){
 var go=document.getElementById('pkgo');
 var price=document.getElementById('pkcustom');
+var hint=document.getElementById('pk-start-hint');
 var preview=document.getElementById('pk-details');
 var previewPhoto=preview.querySelector('img');
 var previewTitle=document.getElementById('pk-details-title');
@@ -25,14 +26,18 @@ var prods=[
 ];
 prods.push({name:'إسفنجة تنظيف مطبخ (حبة واحدة)',img:'/assets/catalog/kitchen-sponge-owner-single.webp'});
 var options=[...document.querySelectorAll('#pkprods .pkchip')];
-var sel=prods[0].name;
+var sel=null;
 function upd(){
+ if(!sel)return;
  var pr=(price.value&&+price.value>0)?(' بـ'+(+price.value)+' ريال'):'';
  go.href='https://wa.me/966506037875?text='+encodeURIComponent('السلام عليكم، أبغى أطلب '+sel+pr);
 }
 function show(selected){
  options.forEach(function(b){b.classList.toggle('on',b===selected);b.setAttribute('aria-pressed',b===selected?'true':'false');});
  sel=selected.dataset.product;
+ price.disabled=false;
+ go.removeAttribute('aria-disabled');
+ hint.hidden=true;
  upd();
 }
 options=options.filter(function(b){
@@ -51,5 +56,5 @@ options=options.filter(function(b){
  return true;
 });
 price.addEventListener('input',upd);
-if(options.length)show(options[0]);
+
 })();
