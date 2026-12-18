@@ -382,17 +382,20 @@ html.tay-motion #tay-stack-toggle:active{transform:scale(.97)}
 <style id="tay-live-stack-style">
 #tay-live-stack{--stack-height:224px;--stack-width:34%;min-width:0;width:100%;margin:0 auto 12px;background:#edf3f8;border:2px solid #40606e;border-radius:18px;padding:12px 8px 8px;color:#0a1e32;overflow:hidden}
 #tay-live-stack[hidden]{display:none}
-.tay-home-browse{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:calc(100% - 24px);min-height:44px;margin:0 auto 18px;padding:8px 18px;border-radius:10px;background:#f5b301;color:#172838;text-decoration:none;text-align:center;font-weight:800}
-.tay-home-browse:focus-visible{outline:3px solid #126e61;outline-offset:3px}
+.tay-home-browse,.tay-ten-all{display:flex;align-items:center;justify-content:center;gap:8px;width:fit-content;max-width:calc(100% - 24px);min-height:44px;margin:0 auto 18px;padding:8px 18px;border-radius:10px;background:#f5b301;color:#172838;text-decoration:none;text-align:center;font-weight:800}
+.tay-home-browse:focus-visible,.tay-ten-all:focus-visible{outline:3px solid #126e61;outline-offset:3px}
 .tay-ten-link{display:flex;align-items:center;justify-content:center;gap:6px;width:fit-content;min-height:44px;box-sizing:border-box;margin:0 auto 18px;padding:6px 15px;border:1px solid #98cac1;background:#e3f4ee;border-radius:999px;color:#0a1e32;text-decoration:none;font-weight:800;font-size:.87rem}
 .tay-ten-link:hover{background:#ccebe2}.tay-ten-link:focus-visible{outline:2px solid #126e61;outline-offset:3px}
 #tay-ten-catalog-link{display:none;margin:12px 0 8px}
 html.tay-catalog-page:not(.tay-ten-corner) #tay-ten-catalog-link{display:flex}
 html.tay-catalog-page #tay-ten-home-link,html.tay-ten-corner #pcats,html.tay-ten-corner #tay-filter-actions>label{display:none!important}
-#tay-ten-intro{background:#e9f6f2;border:1px solid #c8e5dd;border-radius:14px;padding:10px 13px;margin:0 0 10px;color:#173c40}
+#tay-ten-intro{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;background:#e9f6f2;border:1px solid #c8e5dd;border-radius:14px;padding:10px 13px;margin:0 0 10px;color:#173c40}
 #tay-ten-intro[hidden]{display:none!important}
-#tay-ten-intro p{margin:0 0 4px;font-size:.91rem}
-#tay-ten-intro a{display:inline-flex;align-items:center;min-height:44px;color:#124f49;text-decoration:underline;font-weight:700;font-size:.88rem}
+#tay-ten-intro p{margin:0;font-size:.91rem}
+#tay-ten-intro .tay-ten-all{box-sizing:border-box;max-width:100%;margin:0;font-size:.89rem}
+#tay-ten-intro .tay-ten-all:hover{background:#eaaa00}
+.tay-ten-all svg{flex:none}
+@media(max-width:520px){#tay-ten-intro .tay-ten-all{width:100%}}
 .askkicker{display:inline-block;background:#17394d;color:#bce8de;border-radius:999px;padding:3px 10px;font-size:.77rem;font-weight:750;margin:0 0 7px}
 .askfine{font-size:.8rem;color:#bdcfda;line-height:1.55;margin:8px 0 0}
 
@@ -481,7 +484,7 @@ html.tay-inline-catalog:not(.tay-catalog-page) #pills{display:none!important}
 <a class="tay-home-browse" href="/products/">شوف باقي المنتجات <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m14 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <a class="tay-ten-link" id="tay-ten-home-link" href="/products/?corner=10">ركن ١٠ ريال أو أقل</a>
 <div id="tay-catalog-controls">
-<div id="tay-ten-intro" hidden><p>منتجات متوفرة بـ١٠ ريال أو أقل. الأسعار للمنتجات، بدون الشحن.</p><a href="/products/">شوف كل المنتجات</a></div>
+<div id="tay-ten-intro" hidden><p>منتجات متوفرة بـ١٠ ريال أو أقل.</p><a class="tay-ten-all" href="/products/">شوف كل المنتجات <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m14 5-7 7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 <a class="tay-ten-link" id="tay-ten-catalog-link" href="/products/?corner=10">ركن ١٠ ريال أو أقل</a>
 <div id="bar"><div id="qrow"><input id="q" type="search" placeholder="ابحث عن منتج أو عرض..." aria-label="بحث"><button id="qmic" type="button" aria-label="بحث بالصوت">🎙</button><button class="tay-inline-hide" id="tay-inline-hide" type="button" aria-expanded="false" aria-controls="s1grid">إخفاء المنتجات ⌃</button></div><div id="pills"></div></div><div id="empty" role="status">ما لقينا نتائج تطابق البحث والفلاتر. <a id="emptywa" href="#ask" style="color:#0b6b57;font-weight:800">تقدر تطلب المنتج من هنا</a></div>
 
