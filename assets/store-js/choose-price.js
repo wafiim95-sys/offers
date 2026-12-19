@@ -58,7 +58,8 @@ function show(selected){
 options=options.filter(function(b){
  var title=b.textContent.trim(), item=prods.find(function(p){return p.name===title;});
  if(!item){b.hidden=true;return false;}
- var thumb=document.createElement('img');thumb.className=item.brand?'pk-thumb pk-official-img':'pk-thumb';thumb.src=item.img;thumb.alt='';thumb.loading='lazy';thumb.decoding='async';b.dataset.product=item.name;
+ var override=b.dataset.adminPhoto, photo=override||item.img;
+ var thumb=document.createElement('img');thumb.className=item.brand?'pk-thumb pk-official-img':'pk-thumb';thumb.src=photo;thumb.alt='';thumb.loading='lazy';thumb.decoding='async';b.dataset.product=item.name;
  var label=document.createElement('span');label.textContent=title;if(item.note){var note=document.createElement('small');note.className='pk-photo-note';note.textContent=item.note;label.append(note);}b.replaceChildren(thumb,label);
  if(item.soon){var stock=document.createElement('small');stock.className='chip pk-stock';stock.textContent='قريب إن شاء الله';label.append(stock);}
  b.setAttribute('aria-haspopup','dialog');
@@ -73,7 +74,7 @@ options=options.filter(function(b){
   else{previewReminder.removeAttribute('href');}
   previewBrand.hidden=!item.brand;
   previewPhoto.classList.toggle('pk-official-img',!!item.brand);
-  previewPhoto.src=item.img;previewPhoto.alt=title;previewTitle.textContent=title;
+  previewPhoto.src=photo;previewPhoto.alt=title;previewTitle.textContent=title;
   previewText.textContent=details[Number(b.dataset.i)];
   preview.showModal();
  });

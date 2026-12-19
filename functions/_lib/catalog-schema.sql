@@ -21,3 +21,7 @@ CREATE TABLE IF NOT EXISTS owner_login_limits (
   attempts INTEGER NOT NULL,
   PRIMARY KEY(bucket, window)
 );
+CREATE TABLE IF NOT EXISTS owner_product_archive (
+  product_id TEXT PRIMARY KEY REFERENCES owner_products(id),
+  was_visible INTEGER NOT NULL CHECK (was_visible IN (0,1))
+);

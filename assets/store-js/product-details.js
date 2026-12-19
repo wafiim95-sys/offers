@@ -27,7 +27,7 @@ homeEntry=entry==='home';
  closeBtn.querySelector('span').textContent=homeEntry?'الرجوع للقائمة الرئيسية':'الرجوع للمنتجات';
 var img=c.querySelector('img'),h=c.querySelector('h3'),p=c.querySelector('.price'),d=c.querySelector(':scope>p'),ob=c.querySelector('.offbadge'),w=c.querySelector('.ord a.btn.wa');
 cur=c;
-var i=document.getElementById('pdi');i.hidden=!img;if(img)i.src=img.currentSrc||img.src;else i.removeAttribute('src');i.alt=h?h.textContent.trim():''; i.parentElement.hidden=!img; i.parentElement.classList.toggle('tay-drain-photos',c.id==='tay-p-2fa77848b4'); i.parentElement.classList.toggle('tay-socks-photos',c.id==='tay-p-9dd027bdc5'); i.parentElement.classList.toggle('tay-sponge-photos',c.id==='tay-p-421bdba295'); var gallery=i.nextElementSibling;gallery.replaceChildren();gallery.hidden=c.id!=='oil-sprayer'||!img;
+var i=document.getElementById('pdi');i.hidden=!img;if(img)i.src=img.currentSrc||img.src;else i.removeAttribute('src');i.alt=h?h.textContent.trim():''; i.parentElement.hidden=!img; i.parentElement.classList.toggle('tay-drain-photos',c.id==='tay-p-2fa77848b4'); i.parentElement.classList.toggle('tay-socks-photos',c.id==='tay-p-9dd027bdc5'); i.parentElement.classList.toggle('tay-sponge-photos',c.id==='tay-p-421bdba295'); var gallery=i.nextElementSibling;gallery.replaceChildren();gallery.hidden=c.id!=='oil-sprayer'||!img||!!c.dataset.tayOwnerPhotoCount;
  if(!gallery.hidden){gallery.setAttribute('aria-label','صور بخاخ الزيت');gallery.append(document.getElementById('tay-oil-gallery').content.cloneNode(true));}else if(img&&Number(c.dataset.tayOwnerPhotoCount)>1){
   gallery.hidden=false;gallery.setAttribute('aria-label','صور المنتج');
   for(var n=1;n<=Number(c.dataset.tayOwnerPhotoCount);n++){

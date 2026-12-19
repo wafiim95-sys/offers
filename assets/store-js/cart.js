@@ -35,14 +35,27 @@ function openTracking(){track.open=true;requestAnimationFrame(function(){track.s
 document.querySelector('.tay-track-nav').addEventListener('click',function(){track.open=true});
 if(location.hash==='#tay-track')track.open=true;
 function limitFor(name){return name==="منعم أقمشة كومفورت مركز 1.4 لتر"?3:1}
-var unavailableNames=new Set([...document.querySelectorAll('#s1grid > .card:is([data-stock="sold-out"],[data-stock="coming-soon"]) h3')].map(function(h){return h.textContent.trim();}));
-unavailableNames.add('إسفنج تنظيف مطبخ (15 حبة)');
-function unavailableProduct(name){return typeof name==='string' && (unavailableNames.has(name.trim()) || /(?:^|[^A-Z0-9])BG1024\s*[/／]\s*16(?:$|[^A-Z0-9])/i.test(name))}
-var updatedCatalogPrices=new Map(["tay-p-eac556d65f","tay-p-908d5de3b6","philips-s1151-00","drosh-short-pants-30"].map(function(id){return document.getElementById(id);}).filter(Boolean).map(function(c){return [c.querySelector("h3").textContent.trim(),Number(c.dataset.price)];}));
-function liveCatalogPrice(name,price){return updatedCatalogPrices.has(name)?updatedCatalogPrices.get(name):price;}
-function currentCartName(name){if(name==='ميرو نوجا بالكراميل، علبة 24 حبة')return 'ميرو نوجا بالكراميل، علبة 16 حبة';return name==='أداة مرنة لتنظيف المصارف'?document.querySelector('#tay-p-2fa77848b4 h3').textContent.trim():name;}
-function refreshCartAvailability(){try{var current=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(current))return;var updated=current.filter(function(x){return !x||!unavailableProduct(x.name)}).map(function(x){if(!x)return x;var name=currentCartName(x.name),price=liveCatalogPrice(name,x.price);return name!==x.name||price!==x.price?Object.assign({},x,{name:name,price:price}):x});if(JSON.stringify(current)!==JSON.stringify(updated))localStorage.setItem(CK,JSON.stringify(updated))}catch(e){}}
-function gc(){try{var c=JSON.parse(localStorage.getItem(CK));if(!Array.isArray(c))return [];var out=[];c.forEach(function(x){if(!x||typeof x.name!=='string'||unavailableProduct(x.name)||!Number.isInteger(x.qty)||x.qty<1)return;var name=currentCartName(x.name),chosen=x.chosen===true;var same=out.find(function(y){return y.name===name&&(y.chosen===true)===chosen;});if(same)same.qty=Math.min(chosen?1:limitFor(name),same.qty+x.qty);else{var item={name:name,price:liveCatalogPrice(name,x.price),qty:Math.min(chosen?1:limitFor(name),x.qty)};if(chosen)item.chosen=true;out.push(item);}});return out}catch(e){return[]}}
+var regularById=new Map(),regularByName=new Map(),chosenByName=new Map(),chosenById=new Map();
+for(const card of document.querySelectorAll('#s1grid > .card[data-price]:not([data-stock="sold-out"]):not([data-stock="coming-soon"])')){
+ var title=card.querySelector('h3')?.textContent.trim(), cost=Number(card.dataset.price);if(!title||!Number.isFinite(cost)||cost<=0)continue;
+ var catalogEntry={id:card.id,name:title,price:cost};regularById.set(card.id,catalogEntry);if(!regularByName.has(title))regularByName.set(title,catalogEntry);
+}
+for(const option of document.querySelectorAll('#pkprods .pkchip[data-admin-key]')){
+ var chosenEntry={id:option.dataset.adminKey,name:option.dataset.product||option.textContent.trim()};if(chosenEntry.id==='picker-ring')continue;chosenByName.set(chosenEntry.name,chosenEntry);chosenById.set(chosenEntry.id,chosenEntry);
+}
+function oldCartName(name){if(name==='ميرو نوجا بالكراميل، علبة 24 حبة')return 'ميرو نوجا بالكراميل، علبة 16 حبة';return name==='أداة مرنة لتنظيف المصارف'?regularById.get('tay-p-2fa77848b4')?.name:name;}
+function gc(){
+ var saved=readLocal(CK,[]);if(!Array.isArray(saved))return [];
+ var out=[];for(const x of saved){
+  if(!x||typeof x.name!=='string'||!Number.isInteger(x.qty)||x.qty<1)continue;
+  const chosen=x.chosen===true,c=chosen?(x.id?chosenById.get(x.id):chosenByName.get(x.name)):(x.id?regularById.get(x.id):regularByName.get(oldCartName(x.name)));
+  if(!c||(chosen&&(!Number.isFinite(x.price)||x.price<=0||!Number.isSafeInteger(Math.round(x.price*100)))))continue;
+  const cap=chosen?1:limitFor(c.name),existing=out.find(y=>y.id===c.id);
+  if(existing)existing.qty=Math.min(cap,existing.qty+x.qty);
+  else out.push({id:c.id,name:c.name,price:chosen?x.price:c.price,qty:Math.min(cap,x.qty),...(chosen?{chosen:true}:{})});
+ }return out;
+}
+function refreshCartAvailability(){const current=readLocal(CK,[]),clean=gc();if(JSON.stringify(current)!==JSON.stringify(clean))saveLocal(CK,clean);}
 function sc2(c){localStorage.setItem(CK,JSON.stringify(c));render()}
 function priceOf(h){var m=(h||'').match(/بـ\s*([\d.,]+)/);return m?parseFloat(m[1].replace(',','.')):null}
 function money(v){return new Intl.NumberFormat('en-SA',{maximumFractionDigits:2}).format(v)+' ريال';}
@@ -66,12 +79,12 @@ var rows=c.map(function(x,i){
  q.append(qtyButton('m','−',false),element('b','',x.qty),qtyButton('p','+',x.qty>=(x.chosen?1:limitFor(x.name))));row.append(q);return row;
 });items.replaceChildren(...rows);
 }
-window.tyhAdd=function(name,price){if(unavailableProduct(name))return;price=liveCatalogPrice(name,price);var c=gc(),f=null;for(var i=0;i<c.length;i++)if(!c[i].chosen&&c[i].name===name)f=c[i];if(f&&f.qty>=limitFor(name)){dr.classList.add('on');sc.classList.add('on');return;}if(f)f.qty++;else c.push({name:name,price:price,qty:1});sc2(c);dr.classList.add('on');sc.classList.add('on');};
+window.tyhAdd=function(name,price,id){var product=id?regularById.get(id):regularByName.get(name);if(!product)return;var c=gc(),f=c.find(x=>x.id===product.id);if(f)f.qty=Math.min(limitFor(product.name),f.qty+1);else c.push({...product,qty:1});sc2(c);dr.classList.add('on');sc.classList.add('on');};
 items.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=gc(),i=+b.dataset.i;if(!c[i])return;if(b.dataset.a==='p'){if(c[i].qty>=(c[i].chosen?1:limitFor(c[i].name)))return;c[i].qty++;}else{c[i].qty--;if(c[i].qty<1)c.splice(i,1)}sc2(c)});
 window.tyhAddChosen=function(name,price){
- if(unavailableProduct(name)||!Number.isFinite(price)||price<=0||!Number.isSafeInteger(Math.round(price*100)))return;
- var c=gc(),selected=c.find(function(x){return x.chosen&&x.name===name;});
- if(selected)selected.price=price;else c.push({name:name,price:price,qty:1,chosen:true});
+ var item=chosenByName.get(name);if(!item||!Number.isFinite(price)||price<=0||!Number.isSafeInteger(Math.round(price*100)))return;
+ var c=gc(),selected=c.find(x=>x.id===item.id);
+ if(selected)selected.price=price;else c.push({...item,price,qty:1,chosen:true});
  sc2(c);dr.classList.add('on');sc.classList.add('on');dr.scrollTop=0;document.getElementById('cartx').focus({preventScroll:true});
 };
 fab.onclick=function(){dr.classList.add('on');sc.classList.add('on')};
@@ -125,7 +138,7 @@ var card=a.closest('.card'),h3=card.querySelector('h3'),name=h3?h3.textContent.t
 if(card.parentElement.id==='s1grid'&&!card.dataset.stock){a.classList.add('tay-order');a.hidden=true;}
 var dp=card.getAttribute('data-price'),pr=dp?parseFloat(dp):priceOf(name);
 var b=document.createElement('button');b.type='button';b.className='btn cart';b.textContent='أضف للسلة';
-b.onclick=function(){window.tyhAdd(name,pr)};
+b.onclick=function(){window.tyhAdd(name,pr,card.id)};
 a.parentElement.appendChild(b);
 });
 // Only use this marker for manually verified low stock, with an expiry timestamp.
@@ -143,7 +156,7 @@ refreshCartAvailability();
 render();
 var direct=location.hash.match(/^#tay-add=([a-z-]+)$/);
 if(direct&&tayCatalogPage){
- var product=[...document.querySelectorAll('#s1grid>[data-product-page]')].find(function(c){return c.dataset.productPage===direct[1];});
+ var product=[...document.querySelectorAll('#s1grid>:is([data-product-page],[data-managed-alias])')].find(function(c){return (c.dataset.productPage||c.dataset.managedAlias)===direct[1];});
  history.replaceState(null,'',location.pathname+location.search+(product?'#'+product.id:'#s1'));
  if(product&&!product.dataset.stock){var add=product.querySelector('.btn.cart');if(add){add.click();document.getElementById('cartx').focus({preventScroll:true});}}
 }

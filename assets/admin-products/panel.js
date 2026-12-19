@@ -1,11 +1,10 @@
 (() => {
  'use strict';
  const $=id=>document.getElementById(id), form=$('editor');
- for(const hide of document.querySelectorAll('.unpublish')) hide.addEventListener('submit',event=>{if(!confirm('تبي تخفي هذا المنتج من المتجر؟'))event.preventDefault();});
  if(!form)return;
  $('show-preview').disabled=false;
  const output=$('output'), picker=$('photos'), done=$('done'), preview=$('preview'), keep=$('keep-photos');
- const productId=form.dataset.productId, editing=!!productId;
+ const productId=form.dataset.productId, editing=!!productId, original=form.dataset.static==='1', pickerMode=form.dataset.picker==='1';
  const originalUrls=[...$('thumbs').querySelectorAll('img')].map(img=>img.getAttribute('src'));
  $('pick-photos').addEventListener('click',()=>picker.click());
  let current, photos=[], urls=[], loading=false, generation=0, requestId;
@@ -45,7 +44,7 @@
   event.preventDefault();if(loading)return;
   const data={name:trim('name'),price:number(trim('price')),category:trim('category'),description:trim('description')};
   const price=Number(data.price);
-  const checks=[['name',data.name&&data.name.length<=120,'اكتب اسم المنتج.'],['price',/^\d{1,5}(\.\d{1,2})?$/.test(data.price)&&price>0,'اكتب سعرًا صحيحًا بالريال، مثل ١٢٫٥٠.'],['category',data.category,'اختر القسم.'],['description',data.description&&data.description.length<=1200,'اكتب وصف المنتج.'],['photos',photos.length||originalUrls.length,'اختر صورة واحدة على الأقل.']];
+  const checks=[['name',data.name&&data.name.length<=120,'اكتب اسم المنتج.'],['price',/^\d{1,5}(\.\d{1,2})?$/.test(data.price)&&price>0,'اكتب سعرًا صحيحًا بالريال، مثل ١٢٫٥٠.'],['category',pickerMode||data.category,'اختر القسم.'],['description',(original||data.description)&&data.description.length<=1200,'اكتب وصف المنتج.'],['photos',original||photos.length||originalUrls.length,'اختر صورة واحدة على الأقل.']];
   for(const [field,ok,msg] of checks){if(!ok){status(msg,true);$(field==='photos'?'pick-photos':field).focus();return;}}
   status('');current=data;requestId||=productId||'owner-'+crypto.randomUUID();
   $('preview-name').textContent=data.name;$('preview-price').textContent=new Intl.NumberFormat('ar-SA',{style:'currency',currency:'SAR'}).format(price);$('preview-category').textContent=$('category').selectedOptions[0]?.textContent||'';$('preview-desc').textContent=data.description;showPhotos($('preview-images'));
