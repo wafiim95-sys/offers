@@ -1,3 +1,4 @@
+import {probeOpen,probeState,sendProbe,subject as probeSubject,body as probeBody} from '../_lib/formsubmit-check.js';
 import {categories,escapeHTML as e,priceText,validId,storefrontPath,originFor} from '../_lib/catalog.js';
 import {staticCatalog,staticId,pickerId,productId,combine,savedProductsSQL} from '../_lib/static-products.js';
 import {inventoryView,productControls} from '../_lib/inventory.js';
@@ -130,6 +131,11 @@ export async function onRequest({request,env}){
   }
   try{
     if(request.method==='GET'&&path==='/admin') return go('/admin/products');
+    if(request.method==='GET'&&path==='/admin/order-relay-check'){
+      if(!await owner(request,env)||!probeOpen(Date.now()))return response(null,404);
+      const sent=await probeState(env.CATALOG_DB);
+      return response(frame('اختبار وصول البريد',`<section class="card"><p class="eyebrow">اختبار المالك فقط</p><h1>اختبار وصول البريد</h1><p>${e(probeSubject)}</p><p>${e(probeBody)}</p>${sent?'<p>سُجّلت المحاولة الوحيدة. لا تعِد الإرسال.</p>':'<form action="/admin/order-relay-check" method="post"><button type="submit" class="primary editor-action">أرسل رسالة الاختبار الوحيدة</button></form>'}</section>`,true));
+    }
     if(request.method==='GET'&&path==='/admin/inventory'){
       if(!await owner(request,env)) return response(login(),401);
       return response(frame('سجل المنتجات',await inventoryView(request,env),true,true));
@@ -167,6 +173,7 @@ export async function onRequest({request,env}){
       return go('/admin/products',{'Set-Cookie':cookie(await issue(env),lifetime)});
     }
     if(!await owner(request,env)) return json({error:'انتهت جلستك. سجّل الدخول في تبويب جديد ثم ارجع وحاول مرة ثانية.'},401);
+    if(path==='/admin/order-relay-check'){const result=await sendProbe(env.CATALOG_DB);return json(result,result.state==='provider-accepted'?200:result.state==='unconfirmed'?502:409);}
     if(path==='/admin/logout') return go('/admin/products',{'Set-Cookie':cookie('',0)});
     if(path==='/admin/publish') return await saveProduct(request,env);
     if(path==='/admin/update') return await saveProduct(request,env,true);
