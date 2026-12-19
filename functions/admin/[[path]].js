@@ -1,0 +1,106 @@
+import {categories,escapeHTML as e,priceText,validId,storefrontPath,originFor} from '../_lib/catalog.js';
+const cookieName='__Host-tay_catalog_session', lifetime=3600, maxPhoto=600*1024;
+const encoder=new TextEncoder();
+const heads={'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow','Referrer-Policy':'same-origin','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' blob: data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'"};
+function response(body,status=200,extra={}){return new Response(body,{status,headers:{...heads,...extra}});}
+function json(body,status=200){return response(JSON.stringify(body),status,{'Content-Type':'application/json; charset=utf-8'});}
+function go(path,extra={}){return response(null,303,{Location:path,...extra});}
+function frame(title,body,owner=false){return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${title} | طيحناها</title><link rel="stylesheet" href="/assets/admin-products/panel.css"><script src="/assets/admin-products/panel.js" defer></script></head><body><main><header><div class="brand"><img src="/1-icon-192.png" width="42" height="42" alt=""><span><strong>طيحناها</strong><small>إدارة المتجر</small></span></div>${owner?'<form action="/admin/logout" method="post"><button class="link-button" type="submit">خروج</button></form>':''}</header>${body}<footer><a href="/products/">عرض المتجر</a></footer></main></body></html>`;}
+function login(error=''){return frame('دخول صاحب المتجر',`<section class="card"><p class="eyebrow">خاص بصاحب المتجر</p><h1>دخول لوحة المنتجات</h1><p>أدخل كلمة المرور لإضافة منتجاتك وإدارتها.</p><form action="/admin/login" method="post"><label for="password">كلمة المرور</label><input id="password" name="password" type="password" required autocomplete="current-password" maxlength="128" dir="ltr"><p role="alert" class="error" ${error?'':'hidden'}>${error}</p><button class="primary" type="submit">دخول</button></form></section>`);}
+function panel(products){
+  const options=Object.entries(categories).map(([v,label])=>`<option value="${v}">${e(label)}</option>`).join('');
+  const list=products.map(p=>`<li><div><img src="/product-media/${e(p.id)}/1" alt="" width="52" height="52" loading="lazy"><span><a href="${storefrontPath(p.id)}" target="_blank" rel="noopener">${e(p.name)}</a><small>${priceText(p.price_halalas)} ريال</small></span></div><form action="/admin/unpublish" method="post" class="unpublish"><input type="hidden" name="id" value="${e(p.id)}"><button type="submit" class="link-button">إخفاء</button></form></li>`).join('');
+  return frame('إضافة منتج',`<section class="card"><p class="eyebrow">خاص بصاحب المتجر</p><h1>أضف منتج</h1><p>عبّ البيانات وراجع المعاينة قبل النشر في المتجر.</p><noscript><p class="error">فعّل جافاسكربت لاختيار الصور ونشر المنتج.</p></noscript><form id="editor" novalidate><div class="fields"><div><label for="name">اسم المنتج</label><input id="name" required maxlength="120" placeholder="مثال: كوب حراري" spellcheck="true"></div><div class="row"><div><label for="price">السعر بالريال</label><input id="price" required inputmode="decimal" maxlength="10" placeholder="مثال: ١٢٫٥٠"></div><div><label for="category">القسم</label><select id="category" required><option value="">اختر القسم</option>${options}</select></div></div><div><label for="description">الوصف</label><textarea id="description" required maxlength="1200" rows="4" placeholder="المقاس أو اللون أو محتويات العبوة" spellcheck="true"></textarea></div><div><label for="photos">صور المنتج</label><input id="photos" hidden type="file" accept="image/*" multiple><button class="link-button" id="pick-photos" type="button" aria-describedby="photo-help">اختر صور من جهازك</button><p id="photo-help" class="help">اختر من صورة إلى ٣ صور. الأولى تظهر على بطاقة المنتج.</p><div id="thumbs" aria-live="polite"></div></div></div><button class="primary" id="show-preview" type="submit" disabled>معاينة المنتج</button></form><p id="output" role="status" aria-live="polite" tabindex="-1" hidden></p><section id="preview" aria-labelledby="preview-title" hidden><h2 id="preview-title" tabindex="-1">معاينة قبل النشر</h2><div class="example"><div id="preview-images"></div><strong id="preview-name"></strong><strong id="preview-price"></strong><p id="preview-desc"></p></div><p>بعد النشر، يظهر المنتج للزوار ويمكنهم طلبه بالسعر المكتوب.</p><div class="buttons"><button id="publish" class="primary" type="button">انشر في المتجر</button><button id="back" class="link-button" type="button">رجوع للتعديل</button></div></section><div id="done" hidden><p role="status" id="success" tabindex="-1">تم نشر المنتج في المتجر.</p><a class="primary" id="result-link" target="_blank" rel="noopener">شوف المنتج</a><a class="link-button" href="/admin/products">أضف منتج ثاني</a></div></section><section class="card secondary"><h2>منتجات أضفتها هنا</h2>${list?`<ul>${list}</ul>`:'<p>ما أضفت منتجات من هذه الصفحة للحين.</p>'}</section>`,true);
+}
+const toHex=buffer=>Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('');
+const fromHex=hex=>Uint8Array.from(hex.match(/../g),v=>parseInt(v,16));
+const signingKey=env=>crypto.subtle.importKey('raw',encoder.encode('tayhnaha catalog cookie v1:'+env.CATALOG_PASSWORD),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
+async function issue(env){const payload=`${Math.floor(Date.now()/1000)+lifetime}.${crypto.randomUUID()}`;return `${payload}.${toHex(await crypto.subtle.sign('HMAC',await signingKey(env),encoder.encode(payload)))}`;}
+async function owner(request,env){
+  const cookie=(request.headers.get('Cookie')||'').split(/;\s*/).find(c=>c.startsWith(cookieName+'='))?.slice(cookieName.length+1);
+  if (!cookie || !/^\d{10}\.[0-9a-f-]{36}\.[0-9a-f]{64}$/.test(cookie)) return false;
+  const [expiry,salt,mac]=cookie.split('.'), now=Math.floor(Date.now()/1000);
+  return Number(expiry)>now && Number(expiry)<=now+lifetime && crypto.subtle.verify('HMAC',await signingKey(env),fromHex(mac),encoder.encode(`${expiry}.${salt}`));
+}
+const cookie=(value,life)=>`${cookieName}=${value}; Max-Age=${life}; Path=/; HttpOnly; Secure; SameSite=Strict`;
+async function consume(db, bucket, window) {
+  const row=await db.prepare('INSERT INTO owner_login_limits(bucket,window,attempts) VALUES(?,?,1) ON CONFLICT(bucket,window) DO UPDATE SET attempts=attempts+1 RETURNING attempts').bind(bucket,window).first();
+  return row.attempts;
+}
+async function allowLogin(request,env){
+  const window=Math.floor(Date.now()/600000), db=env.CATALOG_DB, count=await consume(db,'*',window);
+  if (count===1) await db.prepare('DELETE FROM owner_login_limits WHERE window<?').bind(window-1).run();
+  if (count>40) return false;
+  const ip=(request.headers.get('CF-Connecting-IP')||'local').slice(0,80);
+  const hashed=toHex(await crypto.subtle.sign('HMAC', await signingKey(env),encoder.encode('rate:'+ip)));
+  return (await consume(db,hashed,window))<=8;
+}
+function normalized(value){return String(value??'').trim().replace(/[٠-٩۰-۹]/g,v=>String(v.charCodeAt(0)-(v.charCodeAt(0)>=1776?1776:1632))).replace('٫','.');}
+function webp(bytes){return bytes.length>=30&&bytes[0]===82&&bytes[1]===73&&bytes[2]===70&&bytes[3]===70&&bytes[8]===87&&bytes[9]===69&&bytes[10]===66&&bytes[11]===80&&bytes[12]===86&&bytes[13]===80&&bytes[14]===56&&[32,76,88].includes(bytes[15])&&new DataView(bytes.buffer).getUint32(4,true)+8===bytes.length;}
+async function publish(request,env){
+  if (!request.headers.get('Content-Type')?.startsWith('multipart/form-data;')) return json({error:'نوع الطلب غير صالح.'},415);
+  if (Number(request.headers.get('Content-Length'))>3*1024*1024) return json({error:'حجم الصور كبير.'},413);
+  // Bound payload size even if the client streams a request without Content-Length.
+  const reader=request.body?.getReader(); if (!reader) return json({error:'البيانات ناقصة.'},400);
+  let total=0;const chunks=[];
+  try{while(true){const {value,done}=await reader.read();if(done)break;total+=value.length;if(total>3*1024*1024){await reader.cancel();return json({error:'حجم الصور كبير.'},413);}chunks.push(value);}}finally{reader.releaseLock();}
+  const bytes=new Uint8Array(total);let offset=0;for(const part of chunks){bytes.set(part,offset);offset+=part.length;}
+  let form;try{form=await new Response(bytes,{headers:{'Content-Type':request.headers.get('Content-Type')}}).formData();}catch{return json({error:'البيانات ناقصة أو غير صالحة.'},400);}
+  const text=key=>typeof form.get(key)==='string'?form.get(key).trim():'';
+  const [id,name,category,description]=['id','name','category','description'].map(text), price=normalized(text('price'));
+  const priceHal=/^\d{1,5}(\.\d{1,2})?$/.test(price)?Math.round(Number(price)*100):0;
+  if (!validId(id)||!name||name.length>120||!Object.hasOwn(categories,category)||!description||description.length>1200||!priceHal) return json({error:'تحقق من الاسم والسعر والقسم والوصف.'},400);
+  const photos=form.getAll('photo');if(photos.length<1||photos.length>3) return json({error:'اختر من صورة إلى ٣ صور.'},400);
+  const values=[];
+  for(const file of photos){if(typeof file==='string'||file.size>maxPhoto||file.type!=='image/webp') return json({error:'تعذر قراءة إحدى الصور. اختر صورة أخرى.'},400);const data=new Uint8Array(await file.arrayBuffer());if(!webp(data))return json({error:'تعذر قراءة إحدى الصور. اختر صورة أخرى.'},400);values.push(data.buffer);}
+  const db=env.CATALOG_DB;
+  const duplicate=()=>db.prepare('SELECT visible FROM owner_products WHERE id=?').bind(id).first();
+  const existing=await duplicate();
+  if (existing) return existing.visible?json({url:storefrontPath(id)}):json({error:'هذا المنتج مخفي. افتح صفحة الإضافة من جديد.'},409);
+  try{
+    const results=await db.batch([
+      db.prepare('INSERT INTO owner_products(id,name,category,price_halalas,description,photo_count,published_at) VALUES(?,?,?,?,?,?,?)').bind(id,name,category,priceHal,description,values.length,Date.now()),
+      ...values.map((value,index)=>db.prepare('INSERT INTO owner_product_photos(product_id,position,content) VALUES(?,?,?)').bind(id,index+1,value))
+    ]);
+    if (results.some(r=>!r.success)) throw new Error('Write failed');
+  }catch(error){if(!(await duplicate())?.visible) throw error;}
+  return json({url:storefrontPath(id)},201);
+}
+export async function onRequest({request,env}){
+  const path=new URL(request.url).pathname.replace(/\/$/,'');
+  // Do not accept a password on branch previews or an unintended hostname.
+  if(new URL(request.url).origin!==originFor(env)) return response(null,404);
+  if(!env.CATALOG_DB||typeof env.CATALOG_PASSWORD!=='string'||env.CATALOG_PASSWORD.length<24){
+    return response(frame('لوحة المنتجات', '<section class="card"><h1>لوحة المنتجات غير مفعلة</h1><p>المتجر متاح للزوار. ارجع لهذه الصفحة بعد اكتمال الإعداد.</p></section>'),503);
+  }
+  try{
+    if(request.method==='GET'&&path==='/admin') return go('/admin/products');
+    if(request.method==='GET'&&path==='/admin/products'){
+      if(!await owner(request,env)) return response(login());
+      const {results}=await env.CATALOG_DB.prepare('SELECT id,name,price_halalas FROM owner_products WHERE visible=1 ORDER BY published_at DESC').all();
+      return response(panel(results));
+    }
+    if(request.method!=='POST') return response(null,404);
+    if(request.headers.get('Origin')!==originFor(env)) return json({error:'تعذر التحقق من الصفحة. افتح لوحة المتجر من جديد.'},403);
+    if(path==='/admin/login'){
+      const type=request.headers.get('Content-Type');
+      if(!type?.startsWith('application/x-www-form-urlencoded')||!request.headers.has('Content-Length')||Number(request.headers.get('Content-Length'))>1024)return response(login('تعذر تسجيل الدخول.'),400);
+      if(!await allowLogin(request,env)) return response(login('محاولات كثيرة. حاول بعد عشر دقائق.'),429,{'Retry-After':'600'});
+      const value=new URLSearchParams(await request.text()).get('password')||'';
+      const key=await signingKey(env), expected=await crypto.subtle.sign('HMAC',key,encoder.encode(env.CATALOG_PASSWORD));
+      if(!await crypto.subtle.verify('HMAC',key,expected,encoder.encode(value))) return response(login('كلمة المرور غير صحيحة.'),401);
+      return go('/admin/products',{'Set-Cookie':cookie(await issue(env),lifetime)});
+    }
+    if(!await owner(request,env)) return json({error:'انتهت جلستك. سجّل الدخول في تبويب جديد ثم ارجع وحاول مرة ثانية.'},401);
+    if(path==='/admin/logout') return go('/admin/products',{'Set-Cookie':cookie('',0)});
+    if(path==='/admin/publish') return await publish(request,env);
+    if(path==='/admin/unpublish'){
+      if(!request.headers.get('Content-Type')?.startsWith('application/x-www-form-urlencoded')||!request.headers.has('Content-Length')||Number(request.headers.get('Content-Length'))>512)return json({error:'الطلب غير صالح.'},400);
+      const id=new URLSearchParams(await request.text()).get('id');
+      if(!validId(id))return response(null,400);
+      await env.CATALOG_DB.prepare('UPDATE owner_products SET visible=0 WHERE id=?').bind(id).run();
+      return go('/admin/products');
+    }
+    return response(null,404);
+  }catch(error){console.error('Owner panel request failed',error.name);return json({error:'صار خلل مؤقت. حاول مرة ثانية.'},503);}
+}

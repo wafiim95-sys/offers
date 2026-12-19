@@ -6,7 +6,7 @@ const cards=[...document.querySelectorAll('.card')].filter(c=>c.style.display!==
 cards.forEach(c=>{
   const t=(c.querySelector('h3')||{}).textContent||'';
   const m=t.match(/بـ\s*([\d,\.]+)\s*ريال/);
-  if(m&&c.querySelector('.ord')){const p=document.createElement('div');p.className='price';p.textContent=m[1]+' ريال';c.insertBefore(p,c.querySelector('h3'));}
+  if(m&&!c.dataset.tayOwnerPhotoCount&&c.querySelector('.ord')){const p=document.createElement('div');p.className='price';p.textContent=m[1]+' ريال';c.insertBefore(p,c.querySelector('h3'));}
   const o=c.querySelector('.ord');
   if(o && c.dataset.stock !== 'sold-out'){for(const k in PAY){if(t.includes(k)){const a=document.createElement('a');a.className='btn pay';a.href=PAY[k];a.target='_blank';a.rel='noopener';a.textContent='ادفع الآن';o.appendChild(a);}}}
   c.querySelectorAll('img').forEach(i=>i.loading='lazy');
