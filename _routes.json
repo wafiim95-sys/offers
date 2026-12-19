@@ -1,1 +1,1 @@
-{"version":1,"include":["/","/products","/products/","/products/oil-sprayer/","/products/motion-sensor-lamp/","/products/blue-teardrop-set/","/oil","/bags","/softener","/admin","/admin/*","/product-media/*"],"exclude":[]}
+{"version":1,"include":["/","/products","/products/","/products/oil-sprayer/","/products/motion-sensor-lamp/","/products/blue-teardrop-set/","/oil","/bags","/softener","/admin","/admin/*","/product-media/*","/api/cart-check"],"exclude":[]}

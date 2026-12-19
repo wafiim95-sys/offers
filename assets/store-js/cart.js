@@ -98,7 +98,17 @@ function normalizeSaudiPhone(value){
 var phoneError=document.getElementById('cphone-error'),nameError=document.getElementById('cname-error');
 nameField.addEventListener('input',function(){nameError.hidden=true;nameField.removeAttribute('aria-invalid');});
 phoneField.addEventListener('input',function(){phoneError.hidden=true;phoneField.removeAttribute('aria-invalid');});
-document.getElementById('sendord').onclick=function(){
+async function cartIsCurrent(cart){
+ // Only product IDs, quantities and prices leave the browser for this check.
+ // A temporary validation outage must not interrupt the existing order channel.
+ var controller=new AbortController(),timer=setTimeout(function(){controller.abort();},2200);
+ try{
+  var r=await fetch('/api/cart-check',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json',Accept:'application/json'},signal:controller.signal,body:JSON.stringify({items:cart.map(x=>({id:x.id,qty:x.qty,halalas:Math.round(x.price*100)}))})});
+  if(r.status!==409)return true;
+  var result=await r.json();return !(result?.checked===true&&result?.cartChanged===true);
+ }catch{return true;}finally{clearTimeout(timer);}
+}
+document.getElementById('sendord').onclick=async function(){
 if(this.disabled)return;
 var c=gc();if(!c.length)return;
 var nm=nameField.value.trim().replace(/\s+/g,' ').slice(0,100),ph=normalizeSaudiPhone(phoneField.value);
@@ -117,6 +127,7 @@ var oid='T'+Date.now().toString(36).toUpperCase();
 lines.unshift('رقم الطلب: '+oid);lines.push('الوقت: '+new Date().toLocaleString('ar-SA'));
 var txt=lines.join('\n');
 var btn=document.getElementById('sendord');btn.disabled=true;btn.textContent='جاري إرسال الطلب...';
+if(!await cartIsCurrent(c)){btn.textContent='تغيّر سعر أو توفر منتج. حدّث الصفحة وراجع السلة.';btn.disabled=false;return;}
 fetch('https://formsubmit.co/ajax/'+EM,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'طلب جديد '+oid+' - طيحناها',message:txt})}).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(result){
 if(!result||(result.success!==true&&result.success!=='true'))throw 0;
 if(remember.checked&&nm&&ph){saveLocal(detailsKey,{name:nm,phone:ph,until:Date.now()+90*day});forget.hidden=!readLocal(detailsKey,null);}
