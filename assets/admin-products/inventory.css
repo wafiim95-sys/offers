@@ -1,0 +1,6 @@
+.inventory-section summary{cursor:pointer;min-height:40px;padding:4px 0}
+.inventory-section summary h2{display:inline;font-size:1.12rem}
+.inventory-section summary bdi{background:var(--teal-soft);color:var(--teal);margin-inline-start:4px;padding:2px 7px;border-radius:999px;font-size:.82rem}
+.inventory-section li{display:block;padding:11px 0}.inventory-section .inventory-item{display:block}
+.inventory-meta{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:.86rem;margin-top:3px}
+.inventory-meta bdi{color:var(--teal);font-weight:720}.inventory-item details{margin-top:3px;font-size:.88rem}.inventory-item details summary{min-height:0}.inventory-item details p{white-space:pre-wrap}
