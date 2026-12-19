@@ -4,7 +4,7 @@ const stockLabels={'coming-soon':'قريب','sold-out':'نفد','':'متاح ل�
 export function productControls(p){
  const a=(route,text,action='',label=text)=>`<a class="link-button ${action}" href="/admin/${route}/${p.id}" aria-label="${e(label)} ${e(p.name)}">${text}</a>`;
  if(p.archived)return `<div class="buttons item-actions">${a('confirm-restore','استرجاع','','استرجاع')}</div>`;
- return `<div class="buttons item-actions">${a('edit',p.picker?'تغيير الصورة':'تعديل البيانات والصور','','تعديل')}${p.visible?a('confirm-hide','إخفاء'):a('confirm-show','إظهار')}${a('confirm-delete','حذف','remove-action')}</div>`;
+ return `<div class="buttons item-actions">${a('edit','تعديل البيانات والصور','','تعديل')}${p.visible?a('confirm-hide','إخفاء'):a('confirm-show','إظهار')}${a('confirm-delete','حذف','remove-action')}</div>`;
 }
 function row(p,state,price,description=''){
  return `<li><div class="inventory-item"><strong>${e(p.name)}</strong><span class="inventory-meta"><span>${e(categories[p.category]||(p.picker?'العميل يختار السعر':'المتجر'))}</span><span>${e(state)}</span>${price===null?'':`<bdi>${e(price)} ريال</bdi>`}</span>${description?`<details><summary>الوصف المحفوظ</summary><p>${e(description)}</p></details>`:''}${productControls(p)}</div></li>`;

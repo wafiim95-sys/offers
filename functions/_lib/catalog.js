@@ -49,7 +49,7 @@ export async function storefront(context){
   if(!published.length&&!overlays.length)return base;
   const r=new HTMLRewriter();if(published.length)r.on('#s1grid',{element(el){el.prepend(published.map(card).join(''),{html:true});}});
   for(const p of overlays){
-   if(pickerId(p.id)){r.on(`#pkprods > [data-admin-key="${p.id}"]`,{element(el){if(!p.visible)el.remove();else if(p.managed_photos)el.setAttribute('data-admin-photo',publicPhoto(p.id,1));}});}
+   if(pickerId(p.id)){r.on(`#pkprods > [data-admin-key="${p.id}"]`,{element(el){if(!p.visible){el.remove();return;}if(p.name){el.setInnerContent(p.name);el.setAttribute('data-admin-description',encodeURIComponent(p.description));}if(p.managed_photos)el.setAttribute('data-admin-photo',publicPhoto(p.id,1));}});}
    else changeStatic(r,p);
   }
   const headers=new Headers(base.headers);headers.delete('etag');headers.delete('content-length');headers.set('cache-control','no-store');

@@ -81,8 +81,8 @@ var rows=c.map(function(x,i){
 }
 window.tyhAdd=function(name,price,id){var product=id?regularById.get(id):regularByName.get(name);if(!product)return;var c=gc(),f=c.find(x=>x.id===product.id);if(f)f.qty=Math.min(limitFor(product.name),f.qty+1);else c.push({...product,qty:1});sc2(c);dr.classList.add('on');sc.classList.add('on');};
 items.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var c=gc(),i=+b.dataset.i;if(!c[i])return;if(b.dataset.a==='p'){if(c[i].qty>=(c[i].chosen?1:limitFor(c[i].name)))return;c[i].qty++;}else{c[i].qty--;if(c[i].qty<1)c.splice(i,1)}sc2(c)});
-window.tyhAddChosen=function(name,price){
- var item=chosenByName.get(name);if(!item||!Number.isFinite(price)||price<=0||!Number.isSafeInteger(Math.round(price*100)))return;
+window.tyhAddChosen=function(name,price,id){
+ var item=id?chosenById.get(id):chosenByName.get(name);if(!item||!Number.isFinite(price)||price<=0||!Number.isSafeInteger(Math.round(price*100)))return;
  var c=gc(),selected=c.find(x=>x.id===item.id);
  if(selected)selected.price=price;else c.push({...item,price,qty:1,chosen:true});
  sc2(c);dr.classList.add('on');sc.classList.add('on');dr.scrollTop=0;document.getElementById('cartx').focus({preventScroll:true});

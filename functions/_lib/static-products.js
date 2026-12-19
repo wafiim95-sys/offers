@@ -16,7 +16,7 @@ export async function staticCatalog(request, env){
  .on(root+' > h3',{text(t){products.at(-1).name+=t.text;}})
  .on(root+' > p:first-of-type',{text(t){products.at(-1).description+=t.text;}})
  .on(root+' > img',{element(el){products.at(-1).photo=displaySrc(request,el.getAttribute('src'));}})
- .on('#pkprods > .pkchip[data-admin-key]',{element(el){const id=el.getAttribute('data-admin-key');if(!pickerId(id))throw new Error('Picker catalog index unavailable');picker.push({id,name:'',category:'',price_halalas:1,description:'',stock:'',visible:1,managed_photos:0,...pickerItems[id],picker:true});},text(t){picker.at(-1).name+=t.text;}}).transform(res).text();
+ .on('#pkprods > .pkchip[data-admin-key]',{element(el){const id=el.getAttribute('data-admin-key');if(!pickerId(id))throw new Error('Picker catalog index unavailable');picker.push({id,name:'',category:'',price_halalas:1,description:cleanText(el.getAttribute('data-default-description')),stock:'',visible:1,managed_photos:0,...pickerItems[id],picker:true});},text(t){picker.at(-1).name+=t.text;}}).transform(res).text();
  if(!products.length||products.some(p=>!staticId(p.id)||!cleanText(p.name)||!Number.isSafeInteger(p.price_halalas)||p.price_halalas<1))throw new Error('Catalog index unavailable');
  for(const p of products){p.name=cleanText(p.name);p.description=cleanText(p.description);}
  return {products,picker:picker.filter(p=>cleanText(p.name))};
