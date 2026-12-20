@@ -26,7 +26,10 @@
     var panel=document.getElementById('tay-live-stack'),deck=document.getElementById('tay-live-deck');
     var cards=Array.from(document.querySelectorAll('#s1grid>.card[data-cat]')).filter(function(c){return c.id&&c.querySelector('h3')&&c.querySelector('.price');});
     if(!cards.length)return;
-    var active=Math.max(0,cards.findIndex(function(c){return c.id==='tay-p-9dd027bdc5';}));
+    var featured=['tay-p-a1d8367f67','philips-s1151-00','tay-coming-philips-bg3480-15','tay-p-6a6cc1a940','tay-p-908d5de3b6','tay-p-eac556d65f'];
+    var front=featured.map(function(id){return cards.find(function(c){return c.id===id;});}).filter(Boolean);
+    cards=front.concat(cards.filter(function(c){return featured.indexOf(c.id)===-1;}));
+    var active=front.length?Math.min(2,front.length-1):Math.max(0,cards.findIndex(function(c){return c.id==='tay-p-9dd027bdc5';}));
     try{var stored=sessionStorage.getItem('tay-stack-active');var match=cards.findIndex(function(c){return c.id===stored;});if(match>=0)active=match;}catch(_){}
     var count=document.getElementById('tay-stack-count'),prev=document.getElementById('tay-stack-prev'),next=document.getElementById('tay-stack-next');
     function arabic(str){return String(str).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];});}
