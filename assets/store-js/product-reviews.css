@@ -1,0 +1,7 @@
+.tay-product-reviews{display:grid;gap:9px;margin-block:12px 0;color:#0a1e32;text-align:start}
+.tay-product-reviews:empty{display:none}
+.tay-product-reviews section{min-width:0;padding:10px 12px;border:1px solid #d2e5e4;border-radius:10px;background:#f2f9f8}
+.tay-product-reviews section+section{background:#fff}
+.tay-product-reviews section h2{font-size:.94rem;line-height:1.45;margin:0 0 3px;font-weight:800;color:#133a38}
+.tay-product-reviews section p,.tay-product-reviews section ul{font-size:.88rem;line-height:1.7;margin:0;color:#355060;overflow-wrap:anywhere}
+.tay-product-reviews section ul{padding-inline-start:1.25rem}

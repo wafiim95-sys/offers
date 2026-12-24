@@ -72,6 +72,7 @@ options=options.filter(function(b){
   previewPhoto.classList.toggle('pk-official-img',!!item.brand);
   previewPhoto.src=photo;previewPhoto.alt=title;previewTitle.textContent=title;
   previewText.textContent=detailsFor(b);previewText.hidden=!previewText.textContent;
+  if(window.tayRenderReviews)window.tayRenderReviews(document.getElementById('tay-picker-reviews'),b.dataset.adminKey,title);
   preview.showModal();
  });
  return true;
