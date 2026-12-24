@@ -48,7 +48,7 @@ avail.hidden=!(sold||soon);avail.textContent=sold?'نفدت الكمية':soon?'
 var note=document.getElementById('pd-opt-note'),foot=soon?c.querySelector(':scope>p:last-child'):null;note.textContent=foot&&foot!==d?foot.textContent.trim():'';note.hidden=!note.textContent;
 var path=sharePath(c);shareBtn.hidden=!path;shareField.value=path?new URL(path,location.origin).href:'';shareField.hidden=true;shareStatus.textContent='';
 if(window.tayRenderBundle)window.tayRenderBundle(c);
-if(window.tayRenderReviews)window.tayRenderReviews(document.getElementById('tay-detail-reviews'),c.id,h.textContent.trim());
+if(window.tayRenderReviews)window.tayRenderReviews(document.getElementById('tay-detail-reviews'),c.id,h.textContent.trim(),d&&d.textContent.trim());
 m.classList.add('on');document.body.style.overflow='hidden';m.querySelector('.tay-product-body').scrollTop=0;closeBtn.focus({preventScroll:true});
 }
 document.querySelectorAll('#s1grid > .card[data-cat]').forEach(function(c){
